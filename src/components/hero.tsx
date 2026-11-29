@@ -40,8 +40,51 @@ function useParallaxLayer(
 export function Hero() {
   const t = useTranslations("hero");
   const sectionRef = useRef<HTMLElement>(null);
+  const nameRef = useRef<HTMLSpanElement>(null);
   const ready = useSiteReady();
   const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const letters = nameRef.current?.querySelectorAll("text");
+    if (!letters) return;
+    const words = ["hafiz", "aryan"];
+    const restore = () => letters.forEach((element, index) => {
+      element.textContent = words[index];
+    });
+    if (!ready || reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      restore();
+      return;
+    }
+
+    const characters = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let started = performance.now();
+    let timer: number;
+    const tick = () => {
+      const elapsed = performance.now() - started;
+      letters.forEach((element, wordIndex) => {
+        element.textContent = Array.from(words[wordIndex], (letter, index) =>
+          elapsed >= 500 + (wordIndex * 5 + index) * (1500 / 9)
+            ? letter
+            : characters[Math.floor(Math.random() * characters.length)],
+        ).join("");
+      });
+      if (elapsed >= 2000) {
+        restore();
+        timer = window.setTimeout(() => {
+          started = performance.now();
+          tick();
+        }, 2400);
+      } else {
+        timer = window.setTimeout(tick, 60);
+      }
+    };
+    tick();
+
+    return () => {
+      window.clearTimeout(timer);
+      restore();
+    };
+  }, [ready, reduceMotion]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -135,13 +178,12 @@ export function Hero() {
 
       {/* Wordmark and portrait have separate layers to keep the lettering behind the photo. */}
       <div className="hero-title-layout relative z-[10] mx-auto flex h-[100svh] max-w-[1120px] flex-col justify-end px-5 pb-[max(7rem,calc(6rem+env(safe-area-inset-bottom)))] pt-24 md:px-8 md:pb-10">
-        {/* Layer belakang (z-0): wordmark "hafiz aryan" dengan editorial mask reveal */}
         <m.h1
           style={{ x: wordmark.x, y: wordmark.y, opacity: reduceMotion ? 1 : wordmarkOpacity }}
           aria-label={t("name")}
           className="hero-wordmark relative z-[10] select-none whitespace-nowrap font-semibold lowercase text-accent"
         >
-          <span aria-hidden="true" className={ready ? "hero-writing is-ready" : "hero-writing"}>
+          <span ref={nameRef} aria-hidden="true" className="hero-writing">
             {["hafiz", "aryan"].map((word, wordIndex) => (
               <span key={word}>
                 {wordIndex > 0 && " "}
@@ -149,9 +191,7 @@ export function Hero() {
                   <span className="hero-writing-measure">{word}</span>
                   <svg className="hero-writing-svg" width="100%" height="100%">
                     <text x="0" y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">
-                      {Array.from(word).map((letter, index) => (
-                        <tspan key={index} style={{ animationDelay: `${(wordIndex * 5 + index) * 0.18}s` }}>{letter}</tspan>
-                      ))}
+                      {word}
                     </text>
                   </svg>
                 </span>

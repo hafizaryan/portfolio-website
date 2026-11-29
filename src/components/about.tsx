@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { MotionReveal } from "./motion-reveal";
+import { NameHighlight } from "./name-highlight";
+import { CountUp } from "./count-up";
 
 const HIGHLIGHT_KEYS = ["experience", "programs", "scope"] as const;
 
@@ -24,7 +26,9 @@ export function About() {
             delay={0.08}
             className="text-base font-medium leading-7 text-ink md:text-lg"
           >
-            {t("intro")}
+            {t.rich("intro", {
+              name: (chunks) => <NameHighlight>{chunks}</NameHighlight>,
+            })}
           </MotionReveal>
           <p className="mt-4 text-base leading-7 text-muted">
             {t("focus")}
@@ -38,7 +42,9 @@ export function About() {
                 className="border-t border-rule pt-4"
               >
                 <dt className="text-base font-semibold tracking-tight text-ink md:text-lg">
-                  {t(`highlights.${key}.value`)}
+                  {key === "scope" ? t(`highlights.${key}.value`) : (
+                    <CountUp value={t(`highlights.${key}.value`)} />
+                  )}
                 </dt>
                 <dd className="mt-1 text-xs text-muted md:text-sm">
                   {t(`highlights.${key}.label`)}

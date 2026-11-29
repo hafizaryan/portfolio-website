@@ -49,7 +49,7 @@ export function Education() {
                 {!isLast && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-[11px] -bottom-[11px] w-px -translate-x-1/2 bg-rule"
+                    className="absolute left-0 top-[11px] -bottom-[35px] w-px -translate-x-1/2 bg-rule sm:-bottom-[11px]"
                   />
                 )}
                 <span

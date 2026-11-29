@@ -17,7 +17,7 @@
     "title": "About",
     "location": "Indonesia",
     "role": "Web Developer · PT Pertamina Patra Niaga",
-    "intro": "I'm Hafiz Aryan Siregar, a web developer focused on building practical applications for people and teams.",
+    "intro": "I'm <name>Hafiz Aryan Siregar</name>, a web developer focused on building practical applications for people and teams.",
     "focus": "My work spans web development, cloud computing, data, and computer vision, from early ideas to production-ready projects.",
     "highlights": {
       "experience": {
@@ -135,6 +135,10 @@
     }
   },
   "contact": {
+    "copy": "Copy",
+    "copyEmail": "Copy email address",
+    "copied": "Copied!",
+    "copyError": "Could not copy. Please select and copy the email address.",
     "title": "Let's talk.",
     "lead": "Have a project in mind, or just want to say hello? Reach out directly."
   },

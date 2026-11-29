@@ -1,5 +1,8 @@
 import { useTranslations } from "next-intl";
 import { MotionReveal } from "./motion-reveal";
+import { CopyEmail } from "./copy-email";
+
+const EMAIL = "contact@hafizaryansiregar.my.id";
 
 export function Contact() {
   const t = useTranslations("contact");
@@ -9,20 +12,25 @@ export function Contact() {
       id="contact"
       className="mx-auto max-w-[1120px] scroll-mt-0 px-5 py-12 md:px-8 md:py-16"
     >
-      <div className="contact-card rounded-2xl p-8 md:p-12">
+      <div className="contact-card rounded-2xl p-6 sm:p-8 md:p-12">
         <MotionReveal className="flex flex-col">
           <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
             {t("title")}
           </h2>
           <p className="mt-3 max-w-[46ch] text-muted">{t("lead")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="mailto:mail@hafizaryansiregar.my.id"
-              className="inline-flex items-center gap-2 rounded-md border border-rule px-4 py-2 text-sm transition-colors hover:border-accent hover:text-accent"
-            >
-              <i className="fa-solid fa-envelope" aria-hidden="true" />
-              mail@hafizaryansiregar.my.id
-            </a>
+            <div className="relative flex max-w-full items-center rounded-md border border-rule">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-md py-2 pl-3 pr-10 text-xs transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current sm:pl-4 sm:pr-11 sm:text-sm"
+              >
+                <i className="fa-solid fa-envelope shrink-0" aria-hidden="true" />
+                <span className="min-w-0">
+                  contact@<wbr /><span className="whitespace-nowrap">hafizaryansiregar.my.id</span>
+                </span>
+              </a>
+              <CopyEmail email={EMAIL} />
+            </div>
             <a
               href="https://github.com/hafizaryan"
               target="_blank"
