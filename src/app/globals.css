@@ -191,34 +191,6 @@ body {
   stroke-linejoin: round;
   filter: drop-shadow(0 -1px 0 rgba(250, 249, 238, 0.8));
 }
-/* Dash harus lebih panjang dari outline huruf terpanjang ("h" > 3em),
-   kalau tidak sisa outline-nya tidak pernah tergambar. */
-.hero-writing-svg tspan {
-  stroke-dasharray: 6em;
-  stroke-dashoffset: 6em;
-  opacity: 0;
-}
-/* Siklus 7s per huruf: tulis (0-20%), tahan, hapus (60-78%), jeda, ulang.
-   Delay per huruf (inline di hero.tsx) membuat tulis & hapus berjalan berurutan. */
-.hero-writing.is-ready tspan {
-  animation: hero-write 7s var(--ease-out) infinite both;
-}
-@keyframes hero-write {
-  0% { stroke-dashoffset: 6em; opacity: 1; }
-  20% { stroke-dashoffset: 0; opacity: 1; }
-  60% { stroke-dashoffset: 0; opacity: 1; }
-  78% { stroke-dashoffset: -6em; opacity: 1; }
-  100% { stroke-dashoffset: -6em; opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-writing-svg tspan,
-  .hero-writing.is-ready tspan {
-    animation: none;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
 /* Desktop: tagline dan jaraknya ikut tinggi layar, wordmark dapat sisa ruang */
 @media (min-width: 768px) {
   .hero-wordmark {
@@ -323,8 +295,7 @@ body {
 }
 
 .project-header {
-  position: sticky;
-  top: 46px;
+  position: relative;
   z-index: 1;
   width: calc(100% - 2.5rem);
   max-width: 1056px;
@@ -344,8 +315,7 @@ body {
   width: calc(100% - 2.5rem);
   max-width: 1056px;
   margin-inline: auto;
-  /* Keep mobile sticky offset below wrapped 2-line header lead on 390px viewports */
-  --stack-top-base: 184px;
+  --stack-top-base: 80px;
   --stack-step: 0px;
 }
 
@@ -353,7 +323,7 @@ body {
 .project-card {
   position: sticky;
   top: calc(
-    var(--stack-top-base, 184px) + var(--card-index, 0) * var(--stack-step, 0px)
+    var(--stack-top-base, 80px) + var(--card-index, 0) * var(--stack-step, 0px)
   );
   width: 100%;
   max-width: 100%;
@@ -368,23 +338,6 @@ body {
   transform: scale(var(--stack-scale, 1));
   will-change: transform;
   transition: border-color 300ms var(--ease-out);
-}
-
-/* Top-edge shading reinforces card stacking order. */
-.project-card::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 110px;
-  pointer-events: none;
-  z-index: 10;
-  background: linear-gradient(
-    to bottom,
-    rgba(40, 48, 28, 0.28) 0%,
-    rgba(40, 48, 28, 0.10) 55%,
-    transparent 100%
-  );
-  opacity: var(--stack-shade, 0);
 }
 
 /* Mobile 1.25rem padding keeps card content comfortable on short viewports */
@@ -460,6 +413,8 @@ body {
   }
 
   .project-header {
+    position: sticky;
+    top: 46px;
     padding-top: 24px;
     padding-bottom: 20px;
     margin-bottom: 0.5rem;
@@ -625,8 +580,5 @@ body {
   }
   .project-card {
     transform: none;
-  }
-  .project-card::after {
-    opacity: 0;
   }
 }

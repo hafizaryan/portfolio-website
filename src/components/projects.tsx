@@ -83,7 +83,6 @@ export function Projects() {
       }
       for (const card of cards) {
         card.style.setProperty("--stack-scale", "1");
-        card.style.setProperty("--stack-shade", "0");
       }
     };
 
@@ -105,7 +104,9 @@ export function Projects() {
         const lastIdx = cards.length - 1;
         const overflow = rects[lastIdx].top - stickyTops[lastIdx];
         header.style.transform =
-          overflow < 0 ? `translate3d(0, ${overflow}px, 0)` : "";
+          window.matchMedia("(min-width: 768px)").matches && overflow < 0
+            ? `translate3d(0, ${overflow}px, 0)`
+            : "";
       }
 
       // Compute each card j's covering progress in [0, 1] as it travels from
@@ -125,7 +126,6 @@ export function Projects() {
 
         if (isLast) {
           card.style.setProperty("--stack-scale", "1");
-          card.style.setProperty("--stack-shade", "0");
           continue;
         }
 
@@ -134,7 +134,6 @@ export function Projects() {
           coverDepth += progress[j];
         }
 
-        // Scale and top-edge shading provide a sequential depth cue as newer cards cover older ones.
         // Progressive scale:
         // depth 0 -> 1.000, depth 1 -> 0.979 (~0.98), depth 2 -> 0.946 (~0.945),
         // depth 3 -> 0.901, gently floored at 0.88.
@@ -143,15 +142,7 @@ export function Projects() {
           1 - 0.015 * coverDepth - 0.006 * coverDepth * coverDepth,
         );
 
-        // Top-edge dark gradient opacity: 0 uncovered -> 0.7 at 1 card -> 1.0 at 2+ cards.
-        const nextProgress = progress[i + 1] ?? 0;
-        const shade = Math.min(
-          1,
-          0.7 * nextProgress + 0.3 * Math.max(0, coverDepth - 1),
-        );
-
         card.style.setProperty("--stack-scale", scale.toFixed(4));
-        card.style.setProperty("--stack-shade", shade.toFixed(4));
       }
     };
 
@@ -221,7 +212,6 @@ export function Projects() {
               {
                 "--card-index": idx,
                 "--stack-scale": "1",
-                "--stack-shade": "0",
                 zIndex: idx + 1,
               } as React.CSSProperties
             }

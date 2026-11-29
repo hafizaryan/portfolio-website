@@ -17,7 +17,7 @@
     "title": "Tentang",
     "location": "Indonesia",
     "role": "Web Developer · PT Pertamina Patra Niaga",
-    "intro": "Saya Hafiz Aryan Siregar, web developer yang berfokus membangun aplikasi praktis untuk orang dan tim.",
+    "intro": "Saya <name>Hafiz Aryan Siregar</name>, web developer yang berfokus membangun aplikasi praktis untuk orang dan tim.",
     "focus": "Pekerjaan saya mencakup pengembangan web, cloud computing, data, dan computer vision, dari ide awal hingga proyek siap digunakan.",
     "highlights": {
       "experience": {
@@ -135,6 +135,10 @@
     }
   },
   "contact": {
+    "copy": "Salin",
+    "copyEmail": "Salin alamat email",
+    "copied": "Tersalin!",
+    "copyError": "Gagal menyalin. Silakan pilih dan salin alamat email.",
     "title": "Mari bicara.",
     "lead": "Punya proyek, atau sekadar ingin menyapa? Hubungi langsung melalui tautan di bawah."
   },
