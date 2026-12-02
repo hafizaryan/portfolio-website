@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
@@ -40,51 +40,8 @@ function useParallaxLayer(
 export function Hero() {
   const t = useTranslations("hero");
   const sectionRef = useRef<HTMLElement>(null);
-  const nameRef = useRef<HTMLSpanElement>(null);
   const ready = useSiteReady();
   const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const letters = nameRef.current?.querySelectorAll("text");
-    if (!letters) return;
-    const words = ["hafiz", "aryan"];
-    const restore = () => letters.forEach((element, index) => {
-      element.textContent = words[index];
-    });
-    if (!ready || reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      restore();
-      return;
-    }
-
-    const characters = "abcdefghijklmnopqrstuvwxyz0123456789";
-    let started = performance.now();
-    let timer: number;
-    const tick = () => {
-      const elapsed = performance.now() - started;
-      letters.forEach((element, wordIndex) => {
-        element.textContent = Array.from(words[wordIndex], (letter, index) =>
-          elapsed >= 500 + (wordIndex * 5 + index) * (1500 / 9)
-            ? letter
-            : characters[Math.floor(Math.random() * characters.length)],
-        ).join("");
-      });
-      if (elapsed >= 2000) {
-        restore();
-        timer = window.setTimeout(() => {
-          started = performance.now();
-          tick();
-        }, 2400);
-      } else {
-        timer = window.setTimeout(tick, 60);
-      }
-    };
-    tick();
-
-    return () => {
-      window.clearTimeout(timer);
-      restore();
-    };
-  }, [ready, reduceMotion]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -103,14 +60,34 @@ export function Hero() {
     // Hanya perangkat dengan mouse; layar sentuh cukup parallax scroll.
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
+    const spots = section.querySelectorAll<HTMLElement>("[data-binary-spot]");
+    let lastTick = 0;
+
     const onMove = (e: PointerEvent) => {
       const rect = section.getBoundingClientRect();
       pointerX.set((e.clientX - rect.left) / rect.width - 0.5);
       pointerY.set((e.clientY - rect.top) / rect.height - 0.5);
+      const shift = e.timeStamp - lastTick > 60;
+      if (shift) lastTick = e.timeStamp;
+      const bx = shift ? `${Math.floor(Math.random() * 120)}px` : "";
+      const by = shift ? `${Math.floor(Math.random() * 72)}px` : "";
+      spots.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+        if (shift) {
+          el.style.setProperty("--bx", bx);
+          el.style.setProperty("--by", by);
+        }
+        el.dataset.active = "true";
+      });
     };
     const onLeave = () => {
       pointerX.set(0);
       pointerY.set(0);
+      spots.forEach((el) => {
+        el.dataset.active = "false";
+      });
     };
 
     section.addEventListener("pointermove", onMove);
@@ -166,13 +143,27 @@ export function Hero() {
           transition={{ duration: 0.8, ease: EASE_OUT }}
           className="flex justify-center"
         >
-          <Image
-            src={silhouette}
-            alt=""
-            priority
-            sizes="(min-width: 768px) 720px, 85vw"
-            className="hero-silhouette h-auto -scale-x-100 w-[min(145vw,78svh)] max-w-none md:w-[min(720px,88svh)] md:translate-x-[8%] md:translate-y-[8%]"
-          />
+          <div className="hero-silhouette relative w-[min(145vw,78svh)] max-w-none md:w-[min(720px,88svh)] md:translate-x-[8%] md:translate-y-[8%]">
+            <Image
+              src={silhouette}
+              alt=""
+              priority
+              sizes="(min-width: 768px) 720px, 85vw"
+              className="block h-auto w-full -scale-x-100"
+            />
+            {/* Mask clips binary to the flipped silhouette; child un-flips pattern back to LTR. */}
+            <div
+              className="pointer-events-none absolute inset-0 -scale-x-100"
+              style={{
+                maskImage: `url(${silhouette.src})`,
+                WebkitMaskImage: `url(${silhouette.src})`,
+                maskSize: "100% 100%",
+                WebkitMaskSize: "100% 100%",
+              }}
+            >
+              <div data-binary-spot className="hero-binary-spot -scale-x-100" />
+            </div>
+          </div>
         </m.div>
       </m.div>
 
@@ -181,21 +172,24 @@ export function Hero() {
         <m.h1
           style={{ x: wordmark.x, y: wordmark.y, opacity: reduceMotion ? 1 : wordmarkOpacity }}
           aria-label={t("name")}
-          className="hero-wordmark relative z-[10] select-none whitespace-nowrap font-semibold lowercase text-accent"
+          className="hero-wordmark relative z-[10] select-none whitespace-nowrap font-semibold lowercase text-ink"
         >
-          <span ref={nameRef} aria-hidden="true" className="hero-writing">
-            {["hafiz", "aryan"].map((word, wordIndex) => (
-              <span key={word}>
-                {wordIndex > 0 && " "}
-                <span className="hero-writing-word">
-                  <span className="hero-writing-measure">{word}</span>
-                  <svg className="hero-writing-svg" width="100%" height="100%">
-                    <text x="0" y="0.8em" textLength="100%" lengthAdjust="spacingAndGlyphs">
-                      {word}
-                    </text>
-                  </svg>
+          <span aria-hidden="true" className="hero-writing">
+            {["hafiz", "aryan"].map((word, i) => (
+              <Fragment key={word}>
+                {i > 0 && " "}
+                <m.span
+                initial={{ opacity: 0, y: 28 }}
+                animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+                transition={{ duration: 0.9, ease: EASE_OUT, delay: i * 0.12 }}
+                className="relative inline-block"
+              >
+                {word}
+                <span data-binary-spot className="hero-binary-spot hero-word-binary">
+                  {word}
                 </span>
-              </span>
+              </m.span>
+              </Fragment>
             ))}
           </span>
         </m.h1>

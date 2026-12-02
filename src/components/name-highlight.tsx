@@ -10,7 +10,7 @@ export function NameHighlight({ children }: { children: ReactNode }) {
     <mark className="relative isolate inline-block whitespace-nowrap bg-transparent px-1 text-inherit">
       <m.span
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-[0.08em] top-[0.2em] -z-10 origin-left bg-[#d2cf9a]"
+        className="absolute inset-x-0 bottom-[0.08em] top-[0.2em] -z-10 origin-left bg-[#c7eeff]"
         initial={{ scaleX: reduceMotion ? 1 : 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, amount: 1 }}
