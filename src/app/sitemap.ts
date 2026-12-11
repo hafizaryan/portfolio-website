@@ -7,13 +7,13 @@ const baseUrl = "https://hafizaryan.github.io";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: `${baseUrl}/en/`,
+      url: `${baseUrl}/`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
       alternates: {
         languages: {
-          en: `${baseUrl}/en/`,
+          en: `${baseUrl}/`,
           id: `${baseUrl}/id/`,
         },
       },
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: {
         languages: {
-          en: `${baseUrl}/en/`,
+          en: `${baseUrl}/`,
           id: `${baseUrl}/id/`,
         },
       },

@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { MotionReveal } from "./motion-reveal";
 import { CopyEmail } from "./copy-email";
 
-const EMAIL = "contact@hafizaryansiregar.my.id";
+const EMAIL = "hi@hafizaryan.cv";
 
 export function Contact() {
   const t = useTranslations("contact");
@@ -26,7 +26,7 @@ export function Contact() {
               >
                 <i className="fa-solid fa-envelope shrink-0" aria-hidden="true" />
                 <span className="min-w-0">
-                  contact@<wbr /><span className="whitespace-nowrap">hafizaryansiregar.my.id</span>
+                  hi@<wbr /><span className="whitespace-nowrap">hafizaryan.cv</span>
                 </span>
               </a>
               <CopyEmail email={EMAIL} />

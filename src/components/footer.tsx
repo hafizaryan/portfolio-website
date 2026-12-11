@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, m } from "motion/react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { localePath } from "@/i18n/paths";
 
 export function Footer() {
   const t = useTranslations("footer");
   const locale = useLocale();
-  const pathname = usePathname();
-  const router = useRouter();
   const nextLocale = locale === "en" ? "id" : "en";
   const [showBackToTop, setShowBackToTop] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
@@ -65,7 +63,7 @@ export function Footer() {
       </footer>
       <button
         type="button"
-        onClick={() => router.replace(pathname, { locale: nextLocale })}
+        onClick={() => window.location.replace(localePath(nextLocale))}
         aria-label={
           nextLocale === "id"
             ? "Ganti ke Bahasa Indonesia"

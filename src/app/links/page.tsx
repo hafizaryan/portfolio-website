@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LinkCopyEmail } from "@/components/link-copy-email";
 import "./link.css";
 
-const EMAIL = "contact@hafizaryansiregar.my.id";
+const EMAIL = "hi@hafizaryan.cv";
 
 export const metadata: Metadata = {
   title: "Hafiz Aryan Siregar · Links",
@@ -37,7 +37,6 @@ const riseStyle = (index: number): CSSProperties =>
   ({ "--i": index }) as CSSProperties;
 
 export default function LinkPage() {
-  const year = new Date().getFullYear();
 
   return (
     <>
@@ -58,16 +57,6 @@ export default function LinkPage() {
           <h1 className="link-name link-rise" style={riseStyle(1)}>
             Hafiz Aryan Siregar
           </h1>
-          <div className="link-meta link-rise" style={riseStyle(2)}>
-            <span>
-              <i className="fa-solid fa-code" aria-hidden="true" />
-              Web Developer
-            </span>
-            <span>
-              <i className="fa-solid fa-location-dot" aria-hidden="true" />
-              Indonesia
-            </span>
-          </div>
         </header>
 
         <p className="link-section-label link-rise" style={riseStyle(3)}>
@@ -142,7 +131,7 @@ export default function LinkPage() {
         <div className="link-cta-wrap link-rise" style={riseStyle(8)}>
           <Link
             className="link-cta"
-            href="/en/"
+            href="/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -151,10 +140,6 @@ export default function LinkPage() {
           </Link>
         </div>
         </div>
-
-        <footer className="link-footer">
-          © {year} · Hafiz Aryan Siregar
-        </footer>
       </main>
     </>
   );

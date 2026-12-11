@@ -13,8 +13,7 @@ type SiteWindow = Window & { __siteReady?: boolean };
 export function SiteSkeleton() {
   const pathname = usePathname();
   const isPortfolioHome =
-    pathname === "/en" ||
-    pathname === "/en/" ||
+    pathname === "/" ||
     pathname === "/id" ||
     pathname === "/id/";
   const isRootRedirect = !isPortfolioHome;
