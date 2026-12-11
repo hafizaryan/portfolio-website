@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, m } from "motion/react";
 import { localePath } from "@/i18n/paths";
+import icon from "../app/icon.png";
 
 export function Footer() {
   const t = useTranslations("footer");
+  const nav = useTranslations("nav");
+  const hero = useTranslations("hero");
   const locale = useLocale();
   const nextLocale = locale === "en" ? "id" : "en";
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -17,18 +21,23 @@ export function Footer() {
     if (!footer) return;
 
     const updateHeight = () => {
+      const height = Math.ceil(footer.getBoundingClientRect().height);
+      const fits = height <= window.innerHeight;
+      footer.toggleAttribute("data-footer-in-flow", !fits);
       document.documentElement.style.setProperty(
         "--footer-height",
-        `${footer.getBoundingClientRect().height}px`,
+        fits ? `${height}px` : "0px",
       );
     };
 
     updateHeight();
     const observer = new ResizeObserver(updateHeight);
     observer.observe(footer);
+    window.addEventListener("resize", updateHeight);
 
     return () => {
       observer.disconnect();
+      window.removeEventListener("resize", updateHeight);
       document.documentElement.style.removeProperty("--footer-height");
     };
   }, []);
@@ -54,12 +63,37 @@ export function Footer() {
     <>
       <footer
         ref={footerRef}
-        className="site-footer fixed inset-x-0 bottom-0 z-10 w-full border-t border-ink bg-ink text-ink-invert"
+        className="site-footer fixed inset-x-0 bottom-0 z-10 w-full border-t border-ink-invert/15"
+        onFocus={(event) => {
+          const footer = event.currentTarget;
+          if (!event.target.matches(":focus-visible") || footer.hasAttribute("data-footer-in-flow")) return;
+          const content = footer.previousElementSibling;
+          if (content && content.getBoundingClientRect().bottom > event.target.getBoundingClientRect().top) {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+          }
+        }}
       >
-      <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-5 py-10 text-sm text-muted pb-28 md:flex-row md:items-center md:justify-end md:px-8 md:pb-10">
-        <p>© 2026 Hafiz Aryan Siregar. {t("rights")}</p>
-      </div>
-
+        <div className="mx-auto max-w-[1120px] px-5 pt-7 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-8 md:pt-9 md:pb-6">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
+            <a href="#top" className="inline-flex w-fit min-h-11 items-center gap-3 rounded-control text-lg font-semibold tracking-tight transition-colors md:text-xl">
+              <Image src={icon} alt="" width={36} height={36} className="size-9 rounded-full" />
+              {hero("name")}
+            </a>
+            <nav aria-label={t("navigation")} className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium md:gap-x-7">
+              <a href="#about" className="inline-flex min-h-11 items-center rounded-control transition-colors">{nav("about")}</a>
+              <a href="#projects" className="inline-flex min-h-11 items-center rounded-control transition-colors">{nav("projects")}</a>
+              <a href="#contact" className="footer-contact inline-flex min-h-11 items-center gap-2 rounded-control border border-ink-invert/25 px-3 text-surface transition-colors md:px-4">
+                {nav("contact")} <span aria-hidden="true">↗</span>
+              </a>
+            </nav>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 border-t border-ink-invert/15 pt-3 md:mt-6 md:pt-5">
+            <p className="text-xs leading-relaxed text-muted">© 2026 {hero("name")}. {t("rights")}</p>
+            <a href="#top" className="inline-flex min-h-11 items-center gap-2 rounded-control text-xs font-medium text-surface transition-colors md:hidden">
+              {t("backToTop")} <span aria-hidden="true">↑</span>
+            </a>
+          </div>
+        </div>
       </footer>
       <button
         type="button"

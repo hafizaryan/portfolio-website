@@ -29,7 +29,7 @@ export function CopyEmail({ email }: { email: string }) {
         onClick={copy}
         aria-label={t("copyEmail")}
         title={status === "copied" ? t("copied") : t("copyEmail")}
-        className="group absolute right-0 top-0 inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-xs transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        className="group absolute right-0 top-0 inline-flex size-9 cursor-pointer items-center justify-center rounded-control text-xs transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
       >
         <i className={status === "copied" ? "fa-solid fa-check" : "fa-regular fa-copy rotate-12 transition-transform duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:rotate-0 group-focus-visible:rotate-0 motion-reduce:transition-none"} aria-hidden="true" />
       </button>

@@ -51,142 +51,106 @@ const projects: Project[] = [
 
 export function Projects() {
   const t = useTranslations("projects");
-  const headerRef = useRef<HTMLDivElement>(null);
-  const stackRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = stackRef.current;
-    if (!root) return;
+    const gallery = galleryRef.current;
+    const stage = gallery?.querySelector<HTMLElement>(".project-stage");
+    const viewport = gallery?.querySelector<HTMLElement>(".project-viewport");
+    const track = gallery?.querySelector<HTMLElement>(".project-track");
+    if (!gallery || !stage || !viewport || !track) return;
 
-    const cards = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-stack-card]"),
-    );
-    if (cards.length === 0) return;
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    let stickyTops: number[] = [];
-    let cardHeights: number[] = [];
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    let travel = 0;
+    let stickyTop = 0;
     let frame = 0;
+    let offset = 0;
+    let previousTime = 0;
 
-    const measure = () => {
-      stickyTops = cards.map((card) => {
-        const parsed = Number.parseFloat(window.getComputedStyle(card).top);
-        return Number.isFinite(parsed) ? parsed : 0;
-      });
-      cardHeights = cards.map((card) => card.offsetHeight);
+    const scrollOffset = () =>
+      Math.max(0, Math.min(travel, stickyTop - gallery.getBoundingClientRect().top));
+
+    const render = (position: number) => {
+      offset = position;
+      track.style.transform = `translateX(${-offset}px)`;
+      gallery.style.setProperty("--project-progress", String(offset / travel));
     };
 
-    const resetStackStyles = () => {
-      if (headerRef.current) {
-        headerRef.current.style.transform = "";
-      }
-      for (const card of cards) {
-        card.style.setProperty("--stack-scale", "1");
-      }
-    };
-
-    const update = () => {
+    const update = (time: number) => {
       frame = 0;
-
-      // Skip scroll-linked transforms under reduced motion to respect user motion preferences.
-      if (motionQuery.matches) {
-        resetStackStyles();
+      if (!travel) return;
+      const target = scrollOffset();
+      // Ease toward the scroll position at the same rate across refresh rates.
+      const remaining = target - offset;
+      const elapsed = Math.max(0, time - previousTime);
+      previousTime = time;
+      if (Math.abs(remaining) < 0.5) {
+        render(target);
         return;
       }
+      render(offset + remaining * (1 - Math.exp(-elapsed / 65)));
+      frame = window.requestAnimationFrame(update);
+    };
 
-      // Batch all DOM geometry reads before writing CSS custom properties.
-      const rects = cards.map((card) => card.getBoundingClientRect());
-
-      // Keep the sticky header moving up with the last card once the stack unsticks.
-      const header = headerRef.current;
-      if (header) {
-        const lastIdx = cards.length - 1;
-        const overflow = rects[lastIdx].top - stickyTops[lastIdx];
-        header.style.transform =
-          window.matchMedia("(min-width: 768px)").matches && overflow < 0
-            ? `translate3d(0, ${overflow}px, 0)`
-            : "";
-      }
-
-      // Compute each card j's covering progress in [0, 1] as it travels from
-      // the bottom of card j - 1 up to its own computed sticky top.
-      const progress = new Array<number>(cards.length).fill(0);
-      for (let j = 1; j < cards.length; j++) {
-        const start = stickyTops[j - 1] + cardHeights[j - 1];
-        const end = stickyTops[j];
-        const distance = Math.max(1, start - end);
-        const raw = (start - rects[j].top) / distance;
-        progress[j] = Math.min(1, Math.max(0, raw));
-      }
-
-      for (let i = 0; i < cards.length; i++) {
-        const card = cards[i];
-        const isLast = i === cards.length - 1;
-
-        if (isLast) {
-          card.style.setProperty("--stack-scale", "1");
-          continue;
-        }
-
-        let coverDepth = 0;
-        for (let j = i + 1; j < cards.length; j++) {
-          coverDepth += progress[j];
-        }
-
-        // Progressive scale:
-        // depth 0 -> 1.000, depth 1 -> 0.979 (~0.98), depth 2 -> 0.946 (~0.945),
-        // depth 3 -> 0.901, gently floored at 0.88.
-        const scale = Math.max(
-          0.88,
-          1 - 0.015 * coverDepth - 0.006 * coverDepth * coverDepth,
-        );
-
-        card.style.setProperty("--stack-scale", scale.toFixed(4));
+    const measure = () => {
+      gallery.toggleAttribute("data-horizontal", motionQuery.matches);
+      stickyTop = Number.parseFloat(getComputedStyle(stage).top);
+      const bottomClearance = mobileQuery.matches ? 80 : 16;
+      const fits = stickyTop + stage.offsetHeight + bottomClearance <= window.innerHeight;
+      gallery.toggleAttribute("data-horizontal", motionQuery.matches && fits);
+      travel = motionQuery.matches && fits
+        ? Math.max(0, track.scrollWidth - viewport.clientWidth)
+        : 0;
+      gallery.style.setProperty("--project-travel", `${travel}px`);
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      if (travel) {
+        render(scrollOffset());
+      } else {
+        offset = 0;
+        track.style.removeProperty("transform");
+        gallery.style.removeProperty("--project-progress");
       }
     };
 
     const scheduleUpdate = () => {
-      if (frame) return;
+      if (frame || !travel) return;
+      previousTime = performance.now();
       frame = window.requestAnimationFrame(update);
     };
 
-    const onResize = () => {
-      measure();
-      scheduleUpdate();
+    const revealFocusedCard = (event: FocusEvent) => {
+      if (!travel || !(event.target instanceof HTMLElement) || !event.target.matches(":focus-visible")) return;
+      const card = event.target.closest<HTMLElement>(".project-card");
+      if (!card) return;
+      const bounds = viewport.getBoundingClientRect();
+      const target = event.target.getBoundingClientRect();
+      if (target.left >= bounds.left && target.right <= bounds.right) return;
+      const offset = Math.min(travel, card.offsetLeft);
+      window.scrollTo({
+        top: window.scrollY + gallery.getBoundingClientRect().top - stickyTop + offset,
+        behavior: "instant",
+      });
+      render(offset);
     };
 
-    const onMotionChange = () => {
-      scheduleUpdate();
-    };
-
-    measure();
-    update();
-
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(track);
+    motionQuery.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", onResize, { passive: true });
-    motionQuery.addEventListener("change", onMotionChange);
-
-    const resizeObserver =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => {
-            measure();
-            scheduleUpdate();
-          })
-        : null;
-    if (resizeObserver) {
-      for (const card of cards) {
-        resizeObserver.observe(card);
-      }
-    }
+    gallery.addEventListener("focusin", revealFocusedCard);
+    measure();
 
     return () => {
+      observer.disconnect();
+      motionQuery.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", onResize);
-      motionQuery.removeEventListener("change", onMotionChange);
-      resizeObserver?.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-      if (headerRef.current) headerRef.current.style.transform = "";
+      gallery.removeEventListener("focusin", revealFocusedCard);
+      window.cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -195,101 +159,102 @@ export function Projects() {
       id="projects"
       className="projects-section scroll-mt-0 py-12 md:py-20"
     >
-      <div ref={headerRef} className="project-header">
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          {t("title")}
-        </h2>
-        <p className="mt-4 max-w-[44ch] text-muted">{t("lead")}</p>
-      </div>
+      <div ref={galleryRef} className="project-gallery">
+        <div className="project-stage">
+          <div className="project-header">
+            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+              {t("title")}
+            </h2>
+            <p className="mt-4 max-w-[44ch] text-muted">{t("lead")}</p>
+          </div>
 
-      <div ref={stackRef} className="project-stack">
-        {projects.map((p, idx) => (
-          <article
-            key={p.key}
-            data-stack-card
-            className={`project-card project-card--${p.key}`}
-            style={
-              {
-                "--card-index": idx,
-                "--stack-scale": "1",
-                zIndex: idx + 1,
-              } as React.CSSProperties
-            }
-          >
-            <div className="project-card-inner">
-              <div className="project-card-content">
-                <div className="project-card-header">
-                  <h3 className="project-card-title">{t(`${p.key}.name`)}</h3>
-                  {(p.repo || p.demo) && (
-                    <div className="flex shrink-0 flex-wrap gap-2">
-                      {p.repo && (
-                        <a
-                          href={p.repo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-card-action inline-flex min-h-[44px] items-center rounded-md border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-                        >
-                          <i
-                            className="fa-brands fa-github mr-2"
-                            aria-hidden="true"
-                          />
-                          {t("repo")}
-                        </a>
-                      )}
-                      {p.demo && (
-                        <a
-                          href={p.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-card-action inline-flex min-h-[44px] items-center rounded-md border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-                        >
-                          <i
-                            className="fa-solid fa-globe mr-2"
-                            aria-hidden="true"
-                          />
-                          {t("demo")}
-                        </a>
+          <div className="project-viewport">
+            <div className="project-track">
+              {projects.map((p) => (
+                <article
+                  key={p.key}
+                  className={`project-card project-card--${p.key}`}
+                >
+                  <div className="project-card-inner">
+                    <div className="project-card-content">
+                      <div className="project-card-header">
+                        <h3 className="project-card-title">{t(`${p.key}.name`)}</h3>
+                        {(p.repo || p.demo) && (
+                          <div className="flex shrink-0 flex-wrap gap-2">
+                            {p.repo && (
+                              <a
+                                href={p.repo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="project-card-action inline-flex min-h-[44px] items-center rounded-control border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                              >
+                                <i
+                                  className="fa-brands fa-github mr-2"
+                                  aria-hidden="true"
+                                />
+                                {t("repo")}
+                              </a>
+                            )}
+                            {p.demo && (
+                              <a
+                                href={p.demo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="project-card-action inline-flex min-h-[44px] items-center rounded-control border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                              >
+                                <i
+                                  className="fa-solid fa-globe mr-2"
+                                  aria-hidden="true"
+                                />
+                                {t("demo")}
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="project-card-body">
+                        <p className="max-w-[54ch] text-sm leading-6 text-muted md:text-[1rem] md:leading-7">
+                          {t(`${p.key}.desc`)}
+                        </p>
+                        <div className="mt-5 flex flex-wrap gap-1.5">
+                          {p.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-tag border border-rule bg-base px-2 py-0.5 font-mono text-[11px] text-muted"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="project-card-media">
+                      {p.image ? (
+                        <img
+                          src={p.image}
+                          alt={t(`${p.key}.name`)}
+                          width={1280}
+                          height={720}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <i
+                          className="fa-regular fa-image text-3xl opacity-50"
+                          aria-hidden="true"
+                        />
                       )}
                     </div>
-                  )}
-                </div>
-
-                <div className="project-card-body">
-                  <p className="max-w-[54ch] text-sm leading-6 text-muted md:text-[1rem] md:leading-7">
-                    {t(`${p.key}.desc`)}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {p.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded border border-rule bg-base px-2 py-0.5 font-mono text-[11px] text-muted"
-                      >
-                        {tag}
-                      </span>
-                    ))}
                   </div>
-                </div>
-              </div>
-
-              <div className="project-card-media">
-                {p.image ? (
-                  <img
-                    src={p.image}
-                    alt={t(`${p.key}.name`)}
-                    width={1280}
-                    height={720}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <i
-                    className="fa-regular fa-image text-3xl opacity-50"
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
+                </article>
+              ))}
             </div>
-          </article>
-        ))}
+          </div>
+          <div className="project-progress" aria-hidden="true">
+            <span />
+          </div>
+        </div>
       </div>
     </section>
   );

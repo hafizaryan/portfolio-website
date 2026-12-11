@@ -157,7 +157,7 @@ export function Skills() {
                   <m.span
                     key={item.name}
                     variants={reveal}
-                    className="inline-flex cursor-default items-center gap-2 rounded-md border border-rule px-2.5 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex cursor-default items-center gap-2 rounded-tag border border-rule px-2.5 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
                   >
                     {item.image ? (
                       <img
