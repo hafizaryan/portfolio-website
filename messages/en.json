@@ -41,8 +41,10 @@
     "getInTouch": "Get in touch",
     "portfolio": "Personal portfolio",
     "name": "Hafiz Aryan Siregar",
-    "taglineLead": "Building web applications",
-    "taglineAccent": "people rely on at work."
+    "role": "Web Developer",
+    "viewProjects": "View projects",
+    "taglineLead": "I build web applications",
+    "taglineAccent": "that make everyday work simpler."
   },
   "achievements": {
     "title": "Achievements",

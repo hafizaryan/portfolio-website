@@ -41,8 +41,10 @@
     "getInTouch": "Hubungi saya",
     "portfolio": "Portofolio pribadi",
     "name": "Hafiz Aryan Siregar",
-    "taglineLead": "Membangun aplikasi web",
-    "taglineAccent": "yang diandalkan orang di tempat kerja."
+    "role": "Web Developer",
+    "viewProjects": "Lihat proyek",
+    "taglineLead": "Saya membuat aplikasi web",
+    "taglineAccent": "yang memudahkan pekerjaan sehari-hari."
   },
   "achievements": {
     "title": "Pencapaian",

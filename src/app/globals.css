@@ -80,26 +80,9 @@ body {
 /* Paper folds frame the portrait and fade into the next section. */
 .hero-poster {
   --hero-bg: var(--base);
+  --hero-nav-bottom: calc(max(1rem, env(safe-area-inset-top)) + 3rem);
   background: var(--hero-bg);
   color: var(--ink);
-}
-
-.hero-paper {
-  position: absolute;
-  inset: -24px;
-  z-index: -1;
-  pointer-events: none;
-  animation: hero-paper-drift 20s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
-  will-change: transform;
-}
-
-@keyframes hero-paper-drift {
-  from {
-    transform: translate3d(-1%, -1.5%, 0) scale(1.015);
-  }
-  to {
-    transform: translate3d(1%, 1.5%, 0) scale(1.03);
-  }
 }
 
 .hero-paper::before,
@@ -127,83 +110,21 @@ body {
     repeating-linear-gradient(93deg, transparent 0, transparent 4px, rgba(0, 119, 192, 0.04) 4px, transparent 5px);
 }
 
-/* Siluet PNG berlatar transparan: tampil normal tanpa blend, sehingga
-   seluruh badan (termasuk baju abu-abu) menutup wordmark di belakangnya. */
+.hero-silhouette {
+  /* The visible portrait begins 12.06% down the square PNG. */
+  width: calc((95svh - var(--hero-nav-bottom)) / 0.879375);
+}
 
-
-/* Wordmark "hafiz aryan" satu baris: dibatasi lebar (≈4.3em per baris)
-   DAN tinggi layar, supaya seluruh hero muat tanpa scroll. Angka px =
-   tinggi elemen lain di hero; line-height 0.8 sehingga dikali 1.25. */
-.hero-wordmark {
-  font-size: clamp(2.5rem, min(18vw, 16svh), 14.5rem);
-  line-height: 0.8;
-  /* Sama dengan heading lain (semibold, tracking rapat), diperketat untuk ukuran display */
-  letter-spacing: -0.05em;
+@media (min-width: 768px) {
+  .hero-poster {
+    --hero-nav-bottom: calc(1rem + 50px);
+  }
 }
 
 @media (max-width: 767px) {
-  .hero-title-layout {
-    justify-content: flex-start;
-    padding-top: max(90px, 12svh);
-    padding-inline: 28px;
-  }
-
-  .hero-wordmark {
-    font-size: clamp(64px, min(30vw, 15svh), 150px);
-    line-height: 0.88;
-  }
-
-  .hero-writing {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.06em;
-  }
-
-  .hero-writing > span:last-child {
-    align-self: flex-end;
-  }
-
   .hero-silhouette-wrap {
-    bottom: 0;
     left: 8%;
   }
-
-  .hero-silhouette {
-    width: min(142vw, 71svh);
-  }
-}
-
-.hero-binary-spot {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='72'%3E%3Crect width='120' height='72' fill='%231d242b'/%3E%3Cg fill='%23c7eeff' font-family='monospace' font-size='11' letter-spacing='2'%3E%3Ctext x='2' y='10'%3E10110010100110%3C/text%3E%3Ctext x='2' y='22'%3E01001101011001%3C/text%3E%3Ctext x='2' y='34'%3E11010010110010%3C/text%3E%3Ctext x='2' y='46'%3E00101101001101%3C/text%3E%3Ctext x='2' y='58'%3E10011010010110%3C/text%3E%3Ctext x='2' y='70'%3E01100101101001%3C/text%3E%3C/g%3E%3C/svg%3E");
-  background-position: var(--bx, 0px) var(--by, 0px);
-  opacity: 0;
-  transition: opacity 200ms var(--ease-out);
-  -webkit-mask-image: radial-gradient(circle 84px at var(--mx, -999px) var(--my, -999px), #000 35%, transparent 100%);
-  mask-image: radial-gradient(circle 84px at var(--mx, -999px) var(--my, -999px), #000 35%, transparent 100%);
-}
-
-.hero-binary-spot[data-active="true"] {
-  opacity: 1;
-}
-
-.hero-word-binary {
-  inset: -0.15em 0;
-  padding-block: 0.15em;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-/* Desktop: tagline dan jaraknya ikut tinggi layar, wordmark dapat sisa ruang */
-@media (min-width: 768px) {
-  .hero-wordmark {
-    font-size: clamp(2.5rem, min((100vw - 64px) / 4.6, (100svh - 160px - 16svh) * 1.25), 14.5rem);
-  }
-
 }
 
 /* Offset light and shade give the lettering a shallow paper-embossed edge. */
@@ -302,63 +223,88 @@ body {
 }
 
 .project-header {
-  position: relative;
-  z-index: 1;
   width: calc(100% - 2.5rem);
   max-width: 1056px;
   margin-inline: auto;
-  padding-top: 16px;
-  padding-bottom: 16px;
-  margin-bottom: 0.5rem;
+  margin-bottom: clamp(1rem, 4svh, 2.5rem);
 }
 
-.project-stack {
-  position: relative;
-  z-index: 2;
-  isolation: isolate;
+.project-viewport,
+.project-progress {
+  width: calc(100% - 2.5rem);
+  max-width: 1056px;
+  margin-inline: auto;
+}
+
+.project-track {
   display: grid;
-  grid-auto-rows: 1fr;
-  gap: 20px;
-  width: calc(100% - 2.5rem);
-  max-width: 1056px;
-  margin-inline: auto;
-  --stack-top-base: 80px;
-  --stack-step: 0px;
+  gap: 1rem;
 }
 
-/* Raised surface separates project cards from the cream background. */
 .project-card {
-  position: sticky;
-  top: calc(
-    var(--stack-top-base, 80px) + var(--card-index, 0) * var(--stack-step, 0px)
-  );
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  min-height: 300px;
+  display: grid;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius-2xl);
   border: 1px solid var(--rule);
   background-color: var(--surface-raised);
   color: var(--ink);
-  overflow: hidden;
-  transform-origin: top center;
-  transform: scale(var(--stack-scale, 1));
-  will-change: transform;
-  transition: border-color 300ms var(--ease-out);
 }
 
-/* Mobile 1.25rem padding keeps card content comfortable on short viewports */
-.project-card-inner {
+.project-progress {
+  display: none;
+}
+
+.project-gallery[data-horizontal]::after {
+  content: "";
+  display: block;
+  height: var(--project-travel, 0px);
+}
+
+.project-gallery[data-horizontal] .project-stage {
+  position: sticky;
+  top: 76px;
+  overflow: clip;
+}
+
+.project-gallery[data-horizontal] .project-viewport {
+  container-type: inline-size;
+}
+
+.project-gallery[data-horizontal] .project-track {
   position: relative;
-  z-index: 1;
+  display: flex;
+  width: max-content;
+}
+
+.project-gallery[data-horizontal] .project-card {
+  flex: 0 0 auto;
+  width: 88cqw;
+}
+
+.project-gallery[data-horizontal] .project-progress {
+  display: block;
+  height: 2px;
+  margin-top: clamp(0.75rem, 3svh, 1.5rem);
+  background: var(--rule-subtle);
+}
+
+.project-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--project-progress, 0));
+  transform-origin: left;
+}
+
+.project-card-inner {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  height: 100%;
   padding: 1.25rem;
 }
 
 .project-card-content {
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -367,6 +313,8 @@ body {
 }
 
 .project-card-media {
+  flex: none;
+  order: -1;
   position: relative;
   display: flex;
   align-items: center;
@@ -415,54 +363,25 @@ body {
 
 @media (min-width: 768px) {
   .project-header,
-  .project-stack {
+  .project-viewport,
+  .project-progress {
     width: calc(100% - 4rem);
   }
 
-  .project-header {
-    position: sticky;
-    top: 46px;
-    padding-top: 24px;
-    padding-bottom: 20px;
-    margin-bottom: 0.5rem;
+  .project-track {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   }
 
-  .project-stack {
-    display: flex;
-    flex-direction: column;
-    --stack-top-base: 176px;
+  .project-gallery[data-horizontal] .project-stage {
+    top: 100px;
   }
 
-  .project-card,
-  .project-card-inner {
-    height: 340px;
-    min-height: 340px;
-  }
-
-  .project-card {
-    transform-origin: center center;
-  }
-
-  .project-card-media {
-    width: 100%;
-    height: auto;
-    align-self: center;
-    aspect-ratio: 16 / 9;
-  }
-
-  .project-card-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(260px, 45%, 434px);
-    align-items: stretch;
-    gap: 2.5rem;
-    padding: 3rem;
-  }
-
-  .project-card-header {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+  .project-gallery[data-horizontal] .project-track {
     gap: 1.5rem;
+  }
+
+  .project-gallery[data-horizontal] .project-card {
+    width: min(24rem, 52cqw);
   }
 
   .project-card-title {
@@ -563,11 +482,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-paper {
-    animation: none;
-    transform: none;
-  }
-
   html {
     scroll-behavior: auto;
   }
@@ -584,9 +498,6 @@ body {
   }
   .site-skeleton {
     transition-duration: 0.001ms !important;
-  }
-  .project-card {
-    transform: none;
   }
 }
 
