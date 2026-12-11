@@ -37,7 +37,7 @@ export default function NotFound() {
           </p>
 
           <div className="nf-actions nf-rise" style={riseStyle(4)}>
-            <Link className="nf-btn nf-btn--primary" href="/en/">
+            <Link className="nf-btn nf-btn--primary" href="/">
               <span>Back to portfolio</span>
               <i className="fa-solid fa-arrow-right" aria-hidden="true" />
             </Link>

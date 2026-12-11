@@ -1,13 +1,11 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { localePath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
 
 export function LocaleSwitch() {
   const locale = useLocale();
-  const pathname = usePathname();
-  const router = useRouter();
 
   return (
     <div
@@ -21,7 +19,9 @@ export function LocaleSwitch() {
           <button
             key={l}
             type="button"
-            onClick={() => router.replace(pathname, { locale: l })}
+            onClick={() => {
+              if (!active) window.location.replace(localePath(l));
+            }}
             aria-current={active ? "true" : undefined}
             className={
               "rounded-md px-2 py-1 transition-colors " +

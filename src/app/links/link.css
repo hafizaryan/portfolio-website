@@ -291,13 +291,6 @@
   color: var(--muted);
 }
 
-.link-section-label::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: rgba(29, 36, 43, 0.1);
-}
-
 .link-section-label + .link-list {
   margin-top: 14px;
 }
