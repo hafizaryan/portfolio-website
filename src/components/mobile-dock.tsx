@@ -79,7 +79,7 @@ export function MobileDock() {
     <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 px-4 md:hidden">
       <nav
         aria-label="Section navigation"
-        className="navbar-glass mx-auto grid max-w-[420px] grid-cols-4 gap-1 rounded-full p-1.5 text-ink-invert"
+        className="navbar-glass mx-auto grid max-w-[420px] grid-cols-4 gap-1 p-1.5 text-ink-invert"
       >
         {ids.map((id) => {
           const isActive = active === id;
@@ -89,7 +89,7 @@ export function MobileDock() {
               href={`#${id}`}
               aria-current={isActive ? "true" : undefined}
               className={
-                "flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 transition-colors duration-200 " +
+                "flex flex-col items-center justify-center gap-0.5 rounded-control py-1.5 transition-colors duration-200 " +
                 (isActive
                   ? "bg-ink-invert/15 text-ink-invert"
                   : "text-ink-invert/60 active:bg-ink-invert/10")

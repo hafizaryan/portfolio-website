@@ -164,7 +164,7 @@ export function SiteSkeleton() {
 
       {/* Desktop top navbar skeleton (floating pill) */}
       <div className="fixed inset-x-0 top-4 z-10 hidden px-4 md:block">
-        <div className="mx-auto flex h-[50px] max-w-[1120px] items-center justify-between rounded-full border border-rule/80 bg-surface/85 px-4">
+        <div className="mx-auto flex h-[50px] max-w-[1120px] items-center justify-between rounded-panel border border-rule/80 bg-surface/85 px-4">
           <div className="sk-block h-8 w-8 rounded-full" />
           <div className="flex items-center gap-5">
             <div className="sk-block h-3 w-11" />
@@ -173,8 +173,8 @@ export function SiteSkeleton() {
             <div className="sk-block h-3 w-14" />
             <div className="sk-block h-3 w-12" />
             <div className="flex items-center gap-2 border-l border-rule/80 pl-3">
-              <div className="sk-block h-6 w-14 rounded-lg" />
-              <div className="sk-block h-7 w-20 rounded-full" />
+              <div className="sk-block h-6 w-14 rounded-inset" />
+              <div className="sk-block h-7 w-20 rounded-control" />
             </div>
           </div>
         </div>
@@ -186,27 +186,27 @@ export function SiteSkeleton() {
           aria-hidden="true"
           className="relative z-0 flex w-full shrink-0 items-end gap-[3%]"
         >
-          <div className="sk-block h-[clamp(2rem,min(15.2vw,(100svh-390px)),5rem)] w-[44%] rounded-xl" />
-          <div className="sk-block h-[clamp(2rem,min(15.2vw,(100svh-390px)),5rem)] w-[49%] rounded-xl" />
+          <div className="sk-block h-[clamp(2rem,min(15.2vw,(100svh-390px)),5rem)] w-[44%] rounded-inset" />
+          <div className="sk-block h-[clamp(2rem,min(15.2vw,(100svh-390px)),5rem)] w-[49%] rounded-inset" />
         </div>
 
       </div>
       <div className="sk-block fixed top-[max(1rem,env(safe-area-inset-top))] right-5 h-12 w-12 rounded-full md:hidden" />
       <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] px-4 md:hidden">
-        <div className="mx-auto grid h-[60px] max-w-[420px] grid-cols-4 gap-1 rounded-full border border-rule/80 bg-surface/90 p-1.5">
-          <div className="flex flex-col items-center justify-center gap-1 rounded-full bg-base/60 py-1">
+        <div className="mx-auto grid h-[60px] max-w-[420px] grid-cols-4 gap-1 rounded-panel border border-rule/80 bg-surface/90 p-1.5">
+          <div className="flex flex-col items-center justify-center gap-1 rounded-control bg-base/60 py-1">
             <div className="sk-block h-4 w-4 rounded-full" />
             <div className="sk-block h-2 w-8" />
           </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-full py-1">
+          <div className="flex flex-col items-center justify-center gap-1 rounded-control py-1">
             <div className="sk-block h-4 w-4 rounded-full" />
             <div className="sk-block h-2 w-10" />
           </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-full py-1">
+          <div className="flex flex-col items-center justify-center gap-1 rounded-control py-1">
             <div className="sk-block h-4 w-4 rounded-full" />
             <div className="sk-block h-2 w-9" />
           </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-full py-1">
+          <div className="flex flex-col items-center justify-center gap-1 rounded-control py-1">
             <div className="sk-block h-4 w-4 rounded-full" />
             <div className="sk-block h-2 w-9" />
           </div>
@@ -219,8 +219,8 @@ export function SiteSkeleton() {
           aria-hidden="true"
           className="relative z-0 flex w-full shrink-0 items-end gap-[3%]"
         >
-          <div className="sk-block h-[clamp(2rem,min((100vw-64px)/5.75,(100svh-160px-16svh)),11.6rem)] w-[43%] rounded-2xl" />
-          <div className="h-[clamp(2rem,min((100vw-64px)/5.75,(100svh-160px-16svh)),11.6rem)] w-[50%] rounded-2xl border-2 border-[var(--sk-base)] bg-base/40" />
+          <div className="sk-block h-[clamp(2rem,min((100vw-64px)/5.75,(100svh-160px-16svh)),11.6rem)] w-[43%] rounded-panel" />
+          <div className="h-[clamp(2rem,min((100vw-64px)/5.75,(100svh-160px-16svh)),11.6rem)] w-[50%] rounded-panel border-2 border-[var(--sk-base)] bg-base/40" />
         </div>
 
       </div>

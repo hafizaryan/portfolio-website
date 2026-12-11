@@ -186,7 +186,7 @@ export function Projects() {
                                 href={p.repo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="project-card-action inline-flex min-h-[44px] items-center rounded-md border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                                className="project-card-action inline-flex min-h-[44px] items-center rounded-control border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
                               >
                                 <i
                                   className="fa-brands fa-github mr-2"
@@ -200,7 +200,7 @@ export function Projects() {
                                 href={p.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="project-card-action inline-flex min-h-[44px] items-center rounded-md border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                                className="project-card-action inline-flex min-h-[44px] items-center rounded-control border border-rule bg-base px-3.5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
                               >
                                 <i
                                   className="fa-solid fa-globe mr-2"
@@ -221,7 +221,7 @@ export function Projects() {
                           {p.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded border border-rule bg-base px-2 py-0.5 font-mono text-[11px] text-muted"
+                              className="rounded-tag border border-rule bg-base px-2 py-0.5 font-mono text-[11px] text-muted"
                             >
                               {tag}
                             </span>

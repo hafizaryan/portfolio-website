@@ -41,7 +41,10 @@
     "getInTouch": "Hubungi saya",
     "portfolio": "Portofolio pribadi",
     "name": "Hafiz Aryan Siregar",
-    "role": "Web Developer",
+    "role": "Full-Stack Developer",
+    "roleAi": "AI Enthusiast",
+    "pauseRoles": "Jeda pergantian judul",
+    "resumeRoles": "Lanjutkan pergantian judul",
     "viewProjects": "Lihat proyek",
     "taglineLead": "Saya membuat aplikasi web",
     "taglineAccent": "yang memudahkan pekerjaan sehari-hari."
@@ -145,6 +148,7 @@
     "lead": "Punya proyek, atau sekadar ingin menyapa? Hubungi langsung melalui tautan di bawah."
   },
   "footer": {
+    "navigation": "Navigasi bagian bawah",
     "rights": "Hak cipta dilindungi.",
     "backToTop": "Kembali ke atas"
   }

@@ -61,7 +61,7 @@ export function Navbar() {
         (hidden ? " pointer-events-none" : "")
       }
     >
-      <nav className="navbar-glass mx-auto flex h-[50px] max-w-[1120px] items-center justify-between rounded-full px-4 text-ink-invert">
+      <nav className="navbar-glass mx-auto flex h-[50px] max-w-[1120px] items-center justify-between px-4 text-ink-invert">
         <a href="#top" className="shrink-0" aria-label="Hafiz Aryan Siregar">
           <img
             src={icon.src}
@@ -95,7 +95,7 @@ export function Navbar() {
             <LocaleSwitch />
             <a
               href="#contact"
-              className="rounded-full bg-ink-invert px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-accent hover:text-ink-invert"
+              className="rounded-control bg-ink-invert px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-accent hover:text-ink-invert"
             >
               {t("contact")}
             </a>
