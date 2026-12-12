@@ -59,6 +59,7 @@ export function Projects() {
     const viewport = gallery?.querySelector<HTMLElement>(".project-viewport");
     const track = gallery?.querySelector<HTMLElement>(".project-track");
     if (!gallery || !stage || !viewport || !track) return;
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-card"));
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const mobileQuery = window.matchMedia("(max-width: 767px)");
@@ -67,14 +68,52 @@ export function Projects() {
     let frame = 0;
     let offset = 0;
     let previousTime = 0;
+    let centers: number[] = [];
+    let step = 1;
+    let active = -1;
+
+    // Depth effect: each card knows how far (in card widths) it is from the focus line.
+    const paintCards = () => {
+      if (!centers.length) return;
+      const progress = travel ? offset / travel : 0;
+      const first = centers[0];
+      const last = centers[centers.length - 1] - travel;
+      const focus = first + (last - first) * progress;
+      let nearest = 0;
+      let best = Infinity;
+      cards.forEach((card, i) => {
+        const distance = (centers[i] - offset - focus) / step;
+        const p = Math.max(-2, Math.min(2, distance));
+        card.style.setProperty("--p", p.toFixed(4));
+        card.style.setProperty("--ap", Math.abs(p).toFixed(4));
+        if (Math.abs(distance) < best) {
+          best = Math.abs(distance);
+          nearest = i;
+        }
+      });
+      if (nearest !== active) {
+        active = nearest;
+        cards.forEach((card, i) => card.toggleAttribute("data-active", i === nearest));
+      }
+    };
+
+    const clearCards = () => {
+      centers = [];
+      active = -1;
+      cards.forEach((card) => {
+        card.style.removeProperty("--p");
+        card.style.removeProperty("--ap");
+        card.removeAttribute("data-active");
+      });
+    };
 
     const scrollOffset = () =>
       Math.max(0, Math.min(travel, stickyTop - gallery.getBoundingClientRect().top));
 
     const render = (position: number) => {
       offset = position;
-      track.style.transform = `translateX(${-offset}px)`;
-      gallery.style.setProperty("--project-progress", String(offset / travel));
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      paintCards();
     };
 
     const update = (time: number) => {
@@ -94,14 +133,20 @@ export function Projects() {
     };
 
     const measure = () => {
-      gallery.toggleAttribute("data-horizontal", motionQuery.matches);
-      stickyTop = Number.parseFloat(getComputedStyle(stage).top);
-      const bottomClearance = mobileQuery.matches ? 80 : 16;
-      const fits = stickyTop + stage.offsetHeight + bottomClearance <= window.innerHeight;
-      gallery.toggleAttribute("data-horizontal", motionQuery.matches && fits);
-      travel = motionQuery.matches && fits
+      // The pinned stage is always one screen tall; only skip on very short screens.
+      const fits = window.innerHeight >= (mobileQuery.matches ? 540 : 500);
+      const horizontal = motionQuery.matches && fits;
+      gallery.toggleAttribute("data-horizontal", horizontal);
+      stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
+      travel = horizontal
         ? Math.max(0, track.scrollWidth - viewport.clientWidth)
         : 0;
+      if (horizontal) {
+        centers = cards.map((card) => card.offsetLeft + card.offsetWidth / 2);
+        step = centers.length > 1 ? centers[1] - centers[0] : viewport.clientWidth;
+      } else {
+        clearCards();
+      }
       gallery.style.setProperty("--project-travel", `${travel}px`);
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
@@ -110,7 +155,6 @@ export function Projects() {
       } else {
         offset = 0;
         track.style.removeProperty("transform");
-        gallery.style.removeProperty("--project-progress");
       }
     };
 
@@ -162,10 +206,12 @@ export function Projects() {
       <div ref={galleryRef} className="project-gallery">
         <div className="project-stage">
           <div className="project-header">
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-              {t("title")}
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-muted">{t("lead")}</p>
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                {t("title")}
+              </h2>
+              <p className="mt-4 max-w-[44ch] text-muted">{t("lead")}</p>
+            </div>
           </div>
 
           <div className="project-viewport">
@@ -249,10 +295,24 @@ export function Projects() {
                   </div>
                 </article>
               ))}
+              <a
+                href="https://github.com/hafizaryan?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-card project-card--github"
+              >
+                <span className="project-card-github-icon" aria-hidden="true">
+                  <i className="fa-brands fa-github" />
+                </span>
+                <span className="project-card-github-label">
+                  {t("viewMoreGithub")}
+                </span>
+                <i
+                  className="fa-solid fa-arrow-right project-card-github-arrow"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
-          </div>
-          <div className="project-progress" aria-hidden="true">
-            <span />
           </div>
         </div>
       </div>
