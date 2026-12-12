@@ -229,14 +229,17 @@ body {
 }
 
 .project-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
   width: calc(100% - 2.5rem);
   max-width: 1056px;
   margin-inline: auto;
   margin-bottom: clamp(1rem, 4svh, 2.5rem);
 }
 
-.project-viewport,
-.project-progress {
+.project-viewport {
   width: calc(100% - 2.5rem);
   max-width: 1056px;
   margin-inline: auto;
@@ -250,14 +253,12 @@ body {
 .project-card {
   display: grid;
   aspect-ratio: 4 / 5;
+  min-height: 0;
+  overflow: hidden;
   border-radius: var(--radius-panel);
   border: 1px solid var(--rule);
   background-color: var(--surface-raised);
   color: var(--ink);
-}
-
-.project-progress {
-  display: none;
 }
 
 .project-gallery[data-horizontal]::after {
@@ -268,42 +269,99 @@ body {
 
 .project-gallery[data-horizontal] .project-stage {
   position: sticky;
-  top: 76px;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  /* Room for the fixed navbar (top) and the mobile dock (bottom). */
+  padding-block: 72px 100px;
   overflow: clip;
 }
 
+.project-gallery[data-horizontal] .project-header {
+  margin-bottom: clamp(0.75rem, 2.5svh, 1.75rem);
+}
+
 .project-gallery[data-horizontal] .project-viewport {
-  container-type: inline-size;
+  flex: none;
 }
 
 .project-gallery[data-horizontal] .project-track {
   position: relative;
   display: flex;
+  /* Every card grows to the tallest content, so the row stays even. */
+  align-items: stretch;
   width: max-content;
+  will-change: transform;
 }
 
 .project-gallery[data-horizontal] .project-card {
+  --p: 0;
+  --ap: 0;
   flex: 0 0 auto;
-  width: 88cqw;
+  width: min(25rem, calc(100vw - 3.5rem));
+  aspect-ratio: auto;
+  transform-origin: center;
+  transform:
+    perspective(1400px)
+    translate3d(0, calc(var(--ap) * 14px), calc(var(--ap) * -60px))
+    rotateY(calc(var(--p) * -16deg))
+    scale(calc(1 - var(--ap) * 0.05));
+  opacity: max(0.45, calc(1 - var(--ap) * 0.3));
+  transition: border-color 300ms var(--ease-out);
+  will-change: transform, opacity;
 }
 
-.project-gallery[data-horizontal] .project-progress {
-  display: block;
-  height: 2px;
-  margin-top: clamp(0.75rem, 3svh, 1.5rem);
-  background: var(--rule-subtle);
+.project-gallery[data-horizontal] .project-card[data-active] {
+  border-color: var(--accent);
 }
 
-.project-progress span {
-  display: block;
+.project-gallery[data-horizontal] .project-card-inner {
   height: 100%;
-  background: var(--accent);
-  transform: scaleX(var(--project-progress, 0));
-  transform-origin: left;
+  gap: 1rem;
+}
+
+.project-gallery[data-horizontal] .project-card-content {
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.project-gallery[data-horizontal] .project-card-header {
+  gap: 0.75rem;
+}
+
+/* Text follows the title; tags sit on the bottom edge of every card. */
+.project-gallery[data-horizontal] .project-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.project-gallery[data-horizontal] .project-card-body > div {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+/* Image drifts against the card movement for a subtle parallax feel. */
+.project-gallery[data-horizontal] .project-card-media img {
+  object-position: center top;
+  transform-origin: center top;
+  transform: translate3d(calc(var(--p) * -3%), 0, 0) scale(1.08);
+  will-change: transform;
+}
+
+.project-gallery[data-horizontal] .project-card--github {
+  transform:
+    perspective(1400px)
+    translate3d(0, calc(var(--ap) * 14px), calc(var(--ap) * -60px))
+    rotateY(calc(var(--p) * -16deg))
+    scale(calc(1 - var(--ap) * 0.05));
 }
 
 .project-card-inner {
   display: flex;
+  min-height: 0;
   flex-direction: column;
   gap: 1.25rem;
   padding: 1.25rem;
@@ -316,6 +374,7 @@ body {
   justify-content: space-between;
   gap: 1.25rem;
   min-width: 0;
+  min-height: 0;
 }
 
 .project-card-media {
@@ -367,10 +426,67 @@ body {
   color: var(--accent);
 }
 
+.project-card--github {
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.project-card--github:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.project-card-github-icon {
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--base);
+  font-size: 2rem;
+}
+
+.project-card-github-label {
+  max-width: 18ch;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.project-card-github-arrow {
+  font-size: 1rem;
+  transition: transform 160ms ease;
+}
+
+.project-card--github:hover .project-card-github-arrow {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card--github,
+  .project-card-github-arrow {
+    transition: none;
+  }
+
+  .project-card--github:hover {
+    transform: none;
+  }
+}
+
 @media (min-width: 768px) {
   .project-header,
-  .project-viewport,
-  .project-progress {
+  .project-viewport {
     width: calc(100% - 4rem);
   }
 
@@ -379,21 +495,37 @@ body {
   }
 
   .project-gallery[data-horizontal] .project-stage {
-    top: 100px;
+    padding-block: 80px 24px;
   }
 
   .project-gallery[data-horizontal] .project-track {
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .project-gallery[data-horizontal] .project-card {
-    width: min(24rem, 52cqw);
+    width: 26rem;
   }
 
   .project-card-title {
     font-size: 1.875rem;
     line-height: 1.2;
     letter-spacing: -0.025em;
+  }
+}
+
+/* Short screens (laptops, phones): a flatter image keeps the card in view. */
+@media (max-height: 860px) {
+  .project-gallery[data-horizontal] .project-card-media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .project-gallery[data-horizontal] .project-card-body p {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+  }
+
+  .project-gallery[data-horizontal] .project-card-title {
+    font-size: 1.5rem;
   }
 }
 
