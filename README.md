@@ -1,9 +1,9 @@
 # Hafiz Aryan Siregar — Portfolio
 
-Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App Router, static export) and deployed to GitHub Pages.
+Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App Router, static export).
 
-- **Primary Domain:** `https://hafizaryansiregar.my.id` (visitors on `hafizaryan.github.io` are redirected client-side via `GithubIoRedirect`)
-- **Locales:** English (`/en/`) and Indonesian (`/id/`)
+- **Primary domain** — `https://hafizaryan.cv`, configured in `src/lib/site.ts`
+- **Locales** — English (`/`) and Indonesian (`/id/`)
 - **Theme:** Light mode only
 
 ---
@@ -16,7 +16,7 @@ Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App 
 | UI Library | React `^19.1.1` | Server Components by default; `"use client"` only where interactivity/browser APIs are needed |
 | Language | TypeScript `^5.7.3` | Strict mode enabled (`tsconfig.json`), `@/*` path alias mapped to `./src/*` |
 | Styling | Tailwind CSS `^4.1.13` | Configured via `@tailwindcss/postcss` and CSS tokens in `src/app/globals.css` |
-| i18n | `next-intl` `^4.3.4` | Static routing for `en` (default) and `id` with `localePrefix: "always"` |
+| i18n | `next-intl` `^4.3.4` | Static routing for `en` (default) and `id` with `localePrefix: "as-needed"` |
 | Animations | `aos` `^2.3.4` | Initialized in `src/components/aos-provider.tsx` |
 | Typography & Icons | `next/font/google`, Font Awesome 6.7.2, Devicon | `Schibsted_Grotesk` (sans) + `JetBrains_Mono` (mono) |
 
@@ -26,7 +26,6 @@ Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App 
 
 ```text
 .
-├── .github/workflows/deploy.yml   # GitHub Actions: Node 22 -> npm ci -> npm run build -> deploy out/
 ├── messages/
 │   ├── en.json                    # English copy & metadata
 │   └── id.json                    # Indonesian copy & metadata
@@ -37,14 +36,14 @@ Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App 
 ├── src/
 │   ├── app/
 │   │   ├── [locale]/
-│   │   │   ├── layout.tsx         # Locale validation, generateStaticParams, metadata, NextIntlClientProvider, AosProvider
-│   │   │   └── page.tsx           # Main landing page composing all sections + JSON-LD Person schema
+│   │   │   ├── layout.tsx         # Locale validation, generateStaticParams, localized metadata
+│   │   │   └── page.tsx           # Non-default locale home pages
 │   │   ├── globals.css            # Tailwind v4 import, CSS theme tokens, custom component styles
 │   │   ├── icon.png               # App icon (also imported by Navbar)
 │   │   ├── layout.tsx             # Root HTML shell, Google Fonts, icon CDNs, SiteSkeleton, GithubIoRedirect
-│   │   ├── page.tsx               # Root "/" meta-refresh redirect to /en/
+│   │   ├── page.tsx               # English portfolio at "/"
 │   │   ├── robots.ts              # Static robots.txt generator
-│   │   └── sitemap.ts             # Static sitemap.xml generator (/en/, /id/)
+│   │   └── sitemap.ts             # Static sitemap.xml generator (/, /id/, /links/)
 │   ├── assets/
 │   │   └── foto-profil-siluet-hero.png
 │   ├── components/
@@ -55,7 +54,9 @@ Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App 
 │   │   ├── education.tsx          # Education section
 │   │   ├── experience.tsx         # Work experience section
 │   │   ├── footer.tsx             # Fixed reveal footer + desktop Back-to-Top + mobile EN/ID toggle
-│   │   ├── github-io-redirect.tsx # Redirects hafizaryan.github.io -> hafizaryansiregar.my.id
+│   │   ├── github-io-redirect.tsx # Redirects the legacy GitHub Pages host to the primary domain
+│   │   ├── locale-home.tsx        # Portfolio sections and JSON-LD for both languages
+│   │   ├── localized-html.tsx     # Document language for each exported page
 │   │   ├── hero.tsx               # Full-height hero poster with silhouette, wordmark, and tagline
 │   │   ├── locale-switch.tsx      # Desktop EN/ID switcher used inside Navbar
 │   │   ├── mobile-dock.tsx        # Bottom navigation dock (mobile only, < 768px)
@@ -65,9 +66,10 @@ Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App 
 │   │   ├── site-skeleton.tsx      # Initial loading overlay tailored for mobile and desktop layouts
 │   │   └── skills.tsx             # Categorized tech & AI tools grid
 │   └── i18n/
-│       ├── navigation.ts          # next-intl navigation helpers (usePathname, useRouter)
+│       ├── metadata.ts            # Localized metadata and WebSite, ProfilePage and Person JSON-LD
+│       ├── paths.ts               # Canonical URLs and hreflang links shared with the sitemap
 │       ├── request.ts             # next-intl request config loading messages/<locale>.json
-│       └── routing.ts             # Locale list (["en", "id"]), defaultLocale: "en", localePrefix: "always"
+│       └── routing.ts             # Locale list (["en", "id"]), defaultLocale: "en", localePrefix: "as-needed"
 ├── next.config.ts
 ├── package.json
 ├── postcss.config.mjs
@@ -80,7 +82,7 @@ Personal portfolio website for **Hafiz Aryan Siregar**, built with Next.js (App 
 
 ### Prerequisites
 
-- **Node.js 22** (matches CI in `.github/workflows/deploy.yml`)
+- **Node.js 22**
 - **npm**
 
 ### Commands
@@ -121,17 +123,13 @@ npm run build
 
 - Translation strings live in `messages/en.json` and `messages/id.json`.
 - Both files should keep identical key structures.
-- Static pages are generated for every locale in `src/i18n/routing.ts` via `generateStaticParams()` in `src/app/[locale]/layout.tsx` and `src/app/[locale]/page.tsx`.
+- The default locale is served at `/` and is the `x-default` fallback. Other locales are generated by `generateStaticParams()` under `src/app/[locale]/`.
 
 ---
 
 ## Deployment
 
-Pushing to the `main` branch triggers `.github/workflows/deploy.yml`:
-
-1. Checks out the repository and sets up Node.js 22 with npm cache.
-2. Runs `npm ci` and `npm run build` to generate the static site in `out/`.
-3. Uploads `out/` (including `public/CNAME`) and deploys to GitHub Pages.
+Run `npm run build` to generate the static site in `out/`. If the primary domain changes, update `SITE_ORIGIN` in `src/lib/site.ts` before building. Check the canonical links in the exported HTML against `out/sitemap.xml` and the sitemap URL in `out/robots.txt`.
 
 ---
 

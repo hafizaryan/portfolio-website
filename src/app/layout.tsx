@@ -1,8 +1,17 @@
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import { Schibsted_Grotesk, JetBrains_Mono } from "next/font/google";
+import { LocalizedHtml } from "@/components/localized-html";
 import { SiteSkeleton } from "@/components/site-skeleton";
 import { GithubIoRedirect } from "@/components/github-io-redirect";
+import { PROFILE_NAME, SITE_ORIGIN } from "@/lib/site";
 import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
+  authors: [{ name: PROFILE_NAME, url: `${SITE_ORIGIN}/` }],
+  creator: PROFILE_NAME,
+};
 
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -18,7 +27,7 @@ const jetbrains = JetBrains_Mono({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${schibsted.variable} ${jetbrains.variable}`}>
+    <LocalizedHtml className={`${schibsted.variable} ${jetbrains.variable}`}>
       <head>
         <link
           rel="stylesheet"
@@ -39,6 +48,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <style>{".site-skeleton{display:none!important}"}</style>
         </noscript>
       </body>
-    </html>
+    </LocalizedHtml>
   );
 }
