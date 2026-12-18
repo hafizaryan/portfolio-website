@@ -2,34 +2,30 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LinkCopyEmail } from "@/components/link-copy-email";
+import { LINKS_URL, PROFILE_IMAGE, PROFILE_NAME } from "@/lib/site";
 import "./link.css";
 
 const EMAIL = "hi@hafizaryan.cv";
+const title = `${PROFILE_NAME} | Links & Contact`;
+const description = `Find ${PROFILE_NAME} on GitHub and LinkedIn, visit his full-stack development portfolio, or contact him by email.`;
 
 export const metadata: Metadata = {
-  title: "Hafiz Aryan Siregar · Links",
-  description:
-    "Hafiz Aryan Siregar is a web developer who builds enterprise web applications people rely on at work. Portfolio, GitHub, LinkedIn, and contact.",
-  alternates: {
-    canonical: "https://hafizaryansiregar.my.id/links/",
-  },
+  title,
+  description,
+  alternates: { canonical: LINKS_URL },
   openGraph: {
     type: "profile",
-    title: "Hafiz Aryan Siregar · Links",
-    description: "Building web applications people rely on at work.",
-    url: "https://hafizaryansiregar.my.id/links/",
-    images: [
-      {
-        url: "https://hafizaryansiregar.my.id/avatar.png",
-        width: 512,
-        height: 512,
-        alt: "Hafiz Aryan Siregar",
-      },
-    ],
+    title,
+    description,
+    siteName: PROFILE_NAME,
+    url: LINKS_URL,
+    images: [PROFILE_IMAGE],
   },
   twitter: {
     card: "summary",
-    images: ["https://hafizaryansiregar.my.id/avatar.png"],
+    title,
+    description,
+    images: [PROFILE_IMAGE],
   },
 };
 
@@ -49,13 +45,13 @@ export default function LinkPage() {
               <img
                 className="link-avatar-img"
                 src="/avatar.png"
-                alt="Hafiz Aryan Siregar"
+                alt={PROFILE_NAME}
                 width={96}
                 height={96}
               />
             </div>
           <h1 className="link-name link-rise" style={riseStyle(1)}>
-            Hafiz Aryan Siregar
+            {PROFILE_NAME}
           </h1>
         </header>
 

@@ -14,11 +14,12 @@ import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { MobileDock } from "@/components/mobile-dock";
 import { MotionProvider } from "@/components/motion-provider";
-import { localePath } from "@/i18n/paths";
+import { buildProfileJsonLd } from "@/i18n/metadata";
 
 /** Full portfolio page for one locale, wrapped in its i18n + motion providers. */
-export function LocaleHome({ locale }: { locale: string }) {
+export async function LocaleHome({ locale }: { locale: string }) {
   setRequestLocale(locale);
+  const profile = await buildProfileJsonLd(locale);
 
   return (
     <NextIntlClientProvider>
@@ -28,23 +29,7 @@ export function LocaleHome({ locale }: { locale: string }) {
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Person",
-                name: "Hafiz Aryan Siregar",
-                url: `https://hafizaryan.github.io${localePath(locale)}`,
-                jobTitle: "Web Developer",
-                sameAs: [
-                  "https://github.com/hafizaryan",
-                  "https://www.linkedin.com/in/hafizaryan/",
-                ],
-                knowsAbout: [
-                  "Web development",
-                  "Cloud computing",
-                  "Data",
-                  "Computer vision",
-                ],
-              }),
+              __html: JSON.stringify(profile).replace(/</g, "\\u003c"),
             }}
           />
           <Hero />
