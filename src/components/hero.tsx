@@ -22,18 +22,17 @@ export function Hero() {
   const ready = useSiteReady();
   const reduceMotion = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
-  const [rolesPaused, setRolesPaused] = useState(false);
   const activeRole = reduceMotion ? ROLE_KEYS[0] : ROLE_KEYS[roleIndex];
 
   useEffect(() => {
-    if (!ready || reduceMotion || rolesPaused) return;
+    if (!ready || reduceMotion) return;
 
     const interval = window.setInterval(() => {
       setRoleIndex((index) => (index + 1) % ROLE_KEYS.length);
     }, ROLE_INTERVAL_MS);
 
     return () => window.clearInterval(interval);
-  }, [ready, reduceMotion, rolesPaused]);
+  }, [ready, reduceMotion]);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -108,14 +107,6 @@ export function Hero() {
                 </m.span>
               </span>
             </h1>
-            <button
-              type="button"
-              aria-label={rolesPaused ? t("resumeRoles") : t("pauseRoles")}
-              onClick={() => setRolesPaused((paused) => !paused)}
-              className="mt-2 grid size-8 place-items-center rounded-full border border-ink/15 bg-surface text-xs text-ink transition-colors hover:bg-ink hover:text-ink-invert focus-visible:bg-ink focus-visible:text-ink-invert motion-reduce:hidden"
-            >
-              <span aria-hidden="true">{rolesPaused ? "▶" : "Ⅱ"}</span>
-            </button>
           </div>
           <p className="mt-4 hidden max-w-[28ch] text-base leading-relaxed text-muted md:block lg:text-lg">
             {t("taglineLead")} {t("taglineAccent")}

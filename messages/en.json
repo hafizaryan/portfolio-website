@@ -44,10 +44,8 @@
     "getInTouch": "Get in touch",
     "portfolio": "Personal portfolio",
     "name": "Hafiz Aryan Siregar",
-    "role": "Full-Stack Developer",
+    "role": "Full Stack Developer",
     "roleAi": "AI Enthusiast",
-    "pauseRoles": "Pause rotating titles",
-    "resumeRoles": "Resume rotating titles",
     "viewProjects": "View projects",
     "taglineLead": "I build web applications",
     "taglineAccent": "that make everyday work simpler."

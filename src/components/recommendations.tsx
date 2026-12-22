@@ -145,7 +145,7 @@ export function Recommendations() {
               setManualHold(false);
             }}
             aria-label={userPaused ? t("resume") : t("pause")}
-            className="ml-2 grid size-8 cursor-pointer place-items-center rounded-full border border-ink/15 text-xs text-ink transition-colors hover:bg-ink hover:text-ink-invert"
+            className="ml-2 hidden size-8 cursor-pointer place-items-center rounded-full border border-ink/15 text-xs text-ink transition-colors hover:bg-ink hover:text-ink-invert"
           >
             <span aria-hidden="true">{userPaused ? "\u25B6" : "\u2161"}</span>
           </button>
