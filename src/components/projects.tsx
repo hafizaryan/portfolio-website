@@ -18,33 +18,33 @@ const projects: Project[] = [
   {
     // Repo privat & demo sistem internal: tanpa tombol Repo/Demo.
     key: "aurora",
-    image: "/projects/aurora.png",
+    image: "/projects/aurora.webp",
     tags: ["Vue 3", "FastAPI", "MediaPipe", "Docker"],
   },
   {
     key: "foodinary",
     repo: "https://github.com/foodinary-project",
     demo: "https://foodinary.vercel.app/",
-    image: "/projects/foodinary.jpg",
+    image: "/projects/foodinary.webp",
     tags: ["React", "FastAPI", "TensorFlow", "Cloud Run"],
   },
   {
     // Repo privat: tanpa tombol Repo/Demo.
     key: "lab",
-    image: "/projects/ilmis-sso.png",
+    image: "/projects/ilmis-sso.webp",
     tags: ["PHP", "CodeIgniter", "MySQL", "RBAC Architecture"],
   },
   {
     key: "daisy",
     repo: "https://github.com/daisy-team",
     demo: "https://daisy-ai-system.vercel.app/",
-    image: "/projects/daisy.jpg",
+    image: "/projects/daisy.webp",
     tags: ["Mobile", "TFLite", "FastAPI", "Computer Vision"],
   },
   {
     // Repo privat: tanpa tombol Repo/Demo.
     key: "sitaris",
-    image: "/projects/sitaris.jpg",
+    image: "/projects/sitaris.webp",
     tags: ["PHP", "CodeIgniter 4", "MySQL"],
   },
 ];
@@ -283,6 +283,8 @@ export function Projects() {
                           alt={t(`${p.key}.name`)}
                           width={1280}
                           height={720}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover"
                         />
                       ) : (

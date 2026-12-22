@@ -7,11 +7,13 @@ import { MotionReveal } from "./motion-reveal";
 type Entry = {
   key: string;
   period: string;
+  // Akhir periode "sekarang" diterjemahkan lewat messages.
+  current?: boolean;
 };
 
 // Ordered newest to oldest.
 const entries: Entry[] = [
-  { key: "pertaminaCurrent", period: "Sep 2026 - Present" },
+  { key: "pertaminaCurrent", period: "Sep 2026", current: true },
   { key: "pertamina", period: "Aug 2025 - Aug 2026" },
   { key: "lab", period: "2023 - 2025" },
 ];
@@ -42,7 +44,9 @@ export function Experience() {
               className="grid grid-cols-1 gap-2 sm:grid-cols-[9rem_1fr] sm:gap-8"
             >
               <div className="pl-6 font-mono text-xs text-muted sm:pl-0 sm:pt-1.5 sm:text-right">
-                {entry.period}
+                {entry.current
+                  ? `${entry.period} - ${t("present")}`
+                  : entry.period}
               </div>
 
               <div

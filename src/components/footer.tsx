@@ -97,7 +97,7 @@ export function Footer() {
       </footer>
       <button
         type="button"
-        onClick={() => window.location.replace(localePath(nextLocale))}
+        onClick={() => window.location.replace(localePath(nextLocale) + window.location.hash)}
         aria-label={
           nextLocale === "id"
             ? "Ganti ke Bahasa Indonesia"

@@ -18,7 +18,7 @@ const skillGroups: {
       { name: "Blazor", icon: "devicon-blazor-original colored" },
       {
         name: "Next.js",
-        image: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/nextdotjs.svg",
+        image: "/skills/nextdotjs.svg",
       },
     ],
   },
@@ -50,16 +50,16 @@ const skillGroups: {
       { name: "Azure", icon: "devicon-azure-plain colored" },
       {
         name: "Azure DevOps",
-        image: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/azuredevops.svg",
+        image: "/skills/azuredevops.svg",
       },
       { name: "Docker", icon: "devicon-docker-plain colored" },
       { name: "Postman", icon: "devicon-postman-plain colored" },
       { name: "Jira", icon: "devicon-jira-plain colored" },
       {
         name: "Vercel",
-        image: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/vercel.svg",
+        image: "/skills/vercel.svg",
       },
-      { name: "Laragon", image: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/laragon.svg" },
+      { name: "Laragon", image: "/skills/laragon.svg" },
       {
         name: "VS Code",
         image: "/skills/vscode.svg",
@@ -72,10 +72,10 @@ const skillGroups: {
   {
     key: "ai",
     items: [
-      { name: "Kiro", image: "https://kiro.dev/icon.svg" },
+      { name: "Kiro", image: "/skills/kiro.svg" },
       {
         name: "Claude",
-        image: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/claude.svg",
+        image: "/skills/claude.svg",
       },
       { name: "Copilot", icon: "fa-brands fa-github text-purple-500" },
       { name: "MCP", icon: "fa-solid fa-plug text-blue-500" },
@@ -86,16 +86,16 @@ const skillGroups: {
       {
         name: "Hermes",
         image:
-          "https://raw.githubusercontent.com/NousResearch/hermes-agent/main/assets/icon-master.svg",
+          "/skills/hermes.svg",
       },
       {
         name: "OpenCode",
         image:
-          "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/opencode.svg",
+          "/skills/opencode.svg",
       },
       {
         name: "Antigravity",
-        image: "https://antigravity.google/favicon.svg",
+        image: "/skills/antigravity.svg",
       },
     ],
   },

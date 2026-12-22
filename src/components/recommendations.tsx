@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, m } from "motion/react";
 import { MotionReveal } from "./motion-reveal";
 
@@ -44,17 +44,31 @@ const RECOMMENDERS: Recommender[] = [
 // Ketiganya bergantian tampil satu-persatu, transisi tiap 5 detik.
 const ROTATE_INDS = [0, 1, 2];
 const ROTATE_MS = 5000;
+// Setelah klik manual, rotasi otomatis ditahan selama ini.
+const MANUAL_HOLD_MS = 30000;
 
 export function Recommendations() {
   const t = useTranslations("recommendations");
+  const locale = useLocale();
   const [pos, setPos] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [manualHold, setManualHold] = useState(false);
+  const rotating = !userPaused && !manualHold;
 
   useEffect(() => {
+    if (!rotating) return;
     const id = window.setInterval(() => {
       setPos((v) => (v + 1) % ROTATE_INDS.length);
     }, ROTATE_MS);
     return () => window.clearInterval(id);
-  }, [pos]);
+  }, [pos, rotating]);
+
+  // Tahan rotasi sementara setelah pilihan manual; lanjut otomatis sesudahnya.
+  useEffect(() => {
+    if (!manualHold) return;
+    const id = window.setTimeout(() => setManualHold(false), MANUAL_HOLD_MS);
+    return () => window.clearTimeout(id);
+  }, [manualHold, pos]);
 
   const activePerson = RECOMMENDERS[ROTATE_INDS[pos]];
 
@@ -69,7 +83,7 @@ export function Recommendations() {
       </MotionReveal>
 
       <div className="mt-12">
-        <figure className="min-h-[110px]" aria-live="polite">
+        <figure className="min-h-[110px]" aria-live={rotating ? "off" : "polite"}>
           <AnimatePresence mode="wait">
             <m.blockquote
               key={activePerson.name}
@@ -80,7 +94,9 @@ export function Recommendations() {
               className="mx-auto max-w-[60ch] px-5 text-center text-ink md:px-0"
             >
               <div className="quote-text text-sm leading-relaxed md:text-[1rem]">
-                <p>&ldquo;{activePerson.quote}&rdquo;</p>
+                <p lang={locale === "en" ? undefined : "en"}>
+                  &ldquo;{activePerson.quote}&rdquo;
+                </p>
               </div>
               <figcaption className="mt-4 text-xs">
                 <span className="font-medium text-ink">{activePerson.name}</span>
@@ -91,7 +107,7 @@ export function Recommendations() {
           </AnimatePresence>
         </figure>
         {/* Penanda rotasi: garis kecil, bisa diklik untuk pindah kutipan */}
-        <div className="mt-8 flex justify-center gap-2">
+        <div className="mt-8 flex items-center justify-center gap-2">
           {ROTATE_INDS.map((idx, i) => {
             const person = RECOMMENDERS[idx];
             const isActive = i === pos;
@@ -99,10 +115,13 @@ export function Recommendations() {
               <button
                 key={i}
                 type="button"
-                onClick={() => setPos(i)}
-                aria-label={`Show recommendation from ${person.name}`}
+                onClick={() => {
+                  setPos(i);
+                  setManualHold(true);
+                }}
+                aria-label={t("showFrom", { name: person.name })}
                 aria-pressed={isActive}
-                className="relative cursor-pointer p-2"
+                className="relative grid min-h-6 min-w-10 cursor-pointer place-items-center px-2 py-2.5"
               >
                 <span
                   aria-hidden="true"
@@ -119,6 +138,17 @@ export function Recommendations() {
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              setUserPaused((v) => !v);
+              setManualHold(false);
+            }}
+            aria-label={userPaused ? t("resume") : t("pause")}
+            className="ml-2 grid size-8 cursor-pointer place-items-center rounded-full border border-ink/15 text-xs text-ink transition-colors hover:bg-ink hover:text-ink-invert"
+          >
+            <span aria-hidden="true">{userPaused ? "\u25B6" : "\u2161"}</span>
+          </button>
         </div>
       </div>
     </section>

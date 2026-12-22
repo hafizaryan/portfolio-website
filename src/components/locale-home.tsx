@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { MarqueeStrip } from "@/components/marquee-strip";
@@ -20,12 +20,19 @@ import { buildProfileJsonLd } from "@/i18n/metadata";
 export async function LocaleHome({ locale }: { locale: string }) {
   setRequestLocale(locale);
   const profile = await buildProfileJsonLd(locale);
+  const nav = await getTranslations({ locale, namespace: "nav" });
 
   return (
     <NextIntlClientProvider>
       <MotionProvider>
+        <a
+          href="#main"
+          className="fixed left-4 top-4 z-[70] -translate-y-[200%] rounded-control bg-ink px-4 py-2 text-sm font-semibold text-ink-invert focus-visible:translate-y-0"
+        >
+          {nav("skipToContent")}
+        </a>
         <Navbar />
-        <main className="site-content">
+        <main id="main" className="site-content">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{

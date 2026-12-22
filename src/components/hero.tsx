@@ -10,7 +10,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useSiteReady } from "@/lib/use-site-ready";
-import silhouette from "../assets/foto-profil-siluet-hero.png";
+import silhouette from "../assets/foto-profil-siluet-hero.webp";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const ROLE_KEYS = ["role", "roleAi"] as const;
@@ -112,7 +112,7 @@ export function Hero() {
               type="button"
               aria-label={rolesPaused ? t("resumeRoles") : t("pauseRoles")}
               onClick={() => setRolesPaused((paused) => !paused)}
-              className="sr-only rounded-full text-sm text-ink focus-visible:not-sr-only focus-visible:absolute focus-visible:right-0 focus-visible:top-full focus-visible:z-10 focus-visible:grid focus-visible:size-11 focus-visible:place-items-center focus-visible:bg-surface motion-reduce:hidden"
+              className="mt-2 grid size-8 place-items-center rounded-full border border-ink/15 bg-surface text-xs text-ink transition-colors hover:bg-ink hover:text-ink-invert focus-visible:bg-ink focus-visible:text-ink-invert motion-reduce:hidden"
             >
               <span aria-hidden="true">{rolesPaused ? "▶" : "Ⅱ"}</span>
             </button>

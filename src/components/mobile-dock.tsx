@@ -78,7 +78,7 @@ export function MobileDock() {
   return (
     <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 px-4 md:hidden">
       <nav
-        aria-label="Section navigation"
+        aria-label={t("sectionNavigation")}
         className="navbar-glass mx-auto grid max-w-[420px] grid-cols-4 gap-1 p-1.5 text-ink-invert"
       >
         {ids.map((id) => {

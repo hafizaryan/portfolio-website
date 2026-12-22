@@ -4,6 +4,9 @@
     "description": "Hafiz Aryan Siregar is a full-stack developer in Indonesia. Explore his work at PT Pertamina Patra Niaga and his web and computer vision projects."
   },
   "nav": {
+    "sectionNavigation": "Section navigation",
+    "language": "Language",
+    "skipToContent": "Skip to content",
     "about": "About",
     "projects": "Projects",
     "experience": "Experience",
@@ -58,7 +61,10 @@
   },
   "recommendations": {
     "title": "Recommendations",
-    "lead": "A few words from people who worked with me closely."
+    "lead": "A few words from people who worked with me closely.",
+    "showFrom": "Show recommendation from {name}",
+    "pause": "Pause rotating recommendations",
+    "resume": "Resume rotating recommendations"
   },
   "projects": {
     "title": "Projects",
@@ -90,6 +96,7 @@
   "experience": {
     "title": "Experience",
     "lead": "My professional experience building useful web applications.",
+    "present": "Present",
     "items": {
       "pertamina": {
         "role": "Web Developer Intern",

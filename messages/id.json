@@ -4,6 +4,9 @@
     "description": "Hafiz Aryan Siregar adalah full-stack developer di Indonesia. Lihat pengalamannya di PT Pertamina Patra Niaga serta proyek web dan computer vision yang ia buat."
   },
   "nav": {
+    "sectionNavigation": "Navigasi bagian",
+    "language": "Bahasa",
+    "skipToContent": "Lewati ke konten",
     "about": "Tentang",
     "projects": "Proyek",
     "experience": "Pengalaman",
@@ -58,7 +61,10 @@
   },
   "recommendations": {
     "title": "Rekomendasi",
-    "lead": "Beberapa kata dari orang yang pernah bekerja sama dengan saya."
+    "lead": "Beberapa kata dari orang yang pernah bekerja sama dengan saya.",
+    "showFrom": "Tampilkan rekomendasi dari {name}",
+    "pause": "Jeda pergantian rekomendasi",
+    "resume": "Lanjutkan pergantian rekomendasi"
   },
   "projects": {
     "title": "Proyek",
@@ -90,6 +96,7 @@
   "experience": {
     "title": "Pengalaman",
     "lead": "Pengalaman profesional saya dalam membangun aplikasi web yang bermanfaat.",
+    "present": "Sekarang",
     "items": {
       "pertamina": {
         "role": "Web Developer Intern",

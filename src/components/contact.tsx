@@ -22,6 +22,7 @@ export function Contact() {
             <div className="relative flex max-w-full items-center rounded-control border border-rule">
               <a
                 href={`mailto:${EMAIL}`}
+                aria-label={EMAIL}
                 className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-control py-2 pl-3 pr-10 text-xs transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current sm:pl-4 sm:pr-11 sm:text-sm"
               >
                 <i className="fa-solid fa-envelope shrink-0" aria-hidden="true" />

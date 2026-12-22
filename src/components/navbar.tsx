@@ -81,7 +81,7 @@ export function Navbar() {
                 href={l.href}
                 aria-current={isActive ? "true" : undefined}
                 className={
-                  "text-xs transition-colors " +
+                  "inline-flex min-h-6 items-center py-1.5 text-xs transition-colors " +
                   (isActive
                     ? "font-semibold text-ink-invert"
                     : "text-ink-invert/65 hover:text-accent")

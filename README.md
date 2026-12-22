@@ -142,3 +142,9 @@ When modifying this repository, keep these invariants in mind:
 3. **Light mode only:** Dark mode (`next-themes` and `.dark` CSS rules) was intentionally removed; do not reintroduce `dark:` variants unless dark mode support is explicitly requested.
 4. **Skeleton parity:** `src/components/site-skeleton.tsx` mirrors both the mobile layout (no top bar, bottom dock + floating language button) and the desktop layout (floating pill top bar + full-height hero). Update it if the above-the-fold layout changes.
 5. **Verify before finishing:** Run `npx tsc --noEmit` (and `npm run build` when `next dev` is not running) to confirm static export succeeds cleanly.
+
+### Security and external assets
+
+- Font Awesome and Devicon load from npm packages (pinned) and skill icons live in `public/skills/`. The site makes no third-party asset requests, apart from fonts that `next/font/google` self-hosts at build time.
+- GitHub Pages cannot send custom HTTP headers. `src/app/layout.tsx` sets a Content-Security-Policy and a referrer policy through `<meta>` tags in production builds. `frame-ancestors`, `X-Frame-Options`, and `X-Content-Type-Options` cannot be set this way. To get them, put a proxy such as Cloudflare in front of the site.
+- `/en/` redirects to `/` through a static meta refresh page (`src/app/en/page.tsx`).
