@@ -10,9 +10,9 @@ import { Bootcamp } from "@/components/bootcamp";
 import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Recommendations } from "@/components/recommendations";
-import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 import { MobileDock } from "@/components/mobile-dock";
+import { PullToRefresh } from "@/components/pull-to-refresh";
 import { MotionProvider } from "@/components/motion-provider";
 import { buildProfileJsonLd } from "@/i18n/metadata";
 
@@ -32,6 +32,7 @@ export async function LocaleHome({ locale }: { locale: string }) {
           {nav("skipToContent")}
         </a>
         <Navbar />
+        <PullToRefresh />
         <main id="main" className="site-content">
           <script
             type="application/ld+json"
@@ -41,14 +42,18 @@ export async function LocaleHome({ locale }: { locale: string }) {
           />
           <Hero />
           <MarqueeStrip />
-          <About />
-          <Experience />
-          <Education />
-          <Bootcamp />
-          <Projects />
-          <Skills />
-          <Recommendations />
-          <Contact />
+          <div className="hero-curtain">
+            <About />
+            <Experience />
+            <Education />
+            <Bootcamp />
+            <Projects />
+            <Skills />
+            <Recommendations />
+            {/* Anchor sentinel: #contact can't live on the fixed footer, so
+                scrolling here reveals the unified Contact + Footer curtain. */}
+            <div id="contact" className="h-px" aria-hidden="true" />
+          </div>
         </main>
         <Footer />
         <MobileDock />

@@ -1,6 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import { m } from "motion/react";
 import { MotionReveal } from "./motion-reveal";
 
@@ -27,10 +29,10 @@ export function Experience() {
       className="mx-auto max-w-[1120px] scroll-mt-0 px-5 py-10 md:px-8 md:py-14"
     >
       <MotionReveal>
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          {t("title")}
-        </h2>
-        <p className="mt-3 max-w-[52ch] text-muted">{t("lead")}</p>
+        <Heading level={2}>{t("title")}</Heading>
+        <Text as="p" type="body" color="secondary" className="mt-3 max-w-[52ch]">
+          {t("lead")}
+        </Text>
       </MotionReveal>
 
       <ol className="mt-12">
@@ -43,10 +45,12 @@ export function Experience() {
               delay={Math.min(i * 0.06, 0.24)}
               className="grid grid-cols-1 gap-2 sm:grid-cols-[9rem_1fr] sm:gap-8"
             >
-              <div className="pl-6 font-mono text-xs text-muted sm:pl-0 sm:pt-1.5 sm:text-right">
-                {entry.current
-                  ? `${entry.period} - ${t("present")}`
-                  : entry.period}
+              <div className="pl-6 sm:pl-0 sm:pt-1.5 sm:text-right">
+                <Text type="supporting" color="secondary" hasTabularNumbers>
+                  {entry.current
+                    ? `${entry.period} - ${t("present")}`
+                    : entry.period}
+                </Text>
               </div>
 
               <div
@@ -81,13 +85,18 @@ export function Experience() {
 
                 <div className="group">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <h3 className="font-medium transition-colors group-hover:text-accent">
+                    <Text
+                      as="h3"
+                      type="label"
+                      color="primary"
+                      className="transition-colors group-hover:text-accent"
+                    >
                       {t(`items.${entry.key}.role`)}
-                    </h3>
+                    </Text>
                   </div>
-                  <p className="mt-1 text-sm text-muted">
+                  <Text as="p" display="block" type="body" color="secondary" className="mt-1">
                     {t(`items.${entry.key}.org`)}
-                  </p>
+                  </Text>
                 </div>
               </div>
             </MotionReveal>

@@ -10,7 +10,7 @@ export function LocalizedHtml({
   className,
 }: {
   children: ReactNode;
-  className: string;
+  className?: string;
 }) {
   const { locale } = useParams<{ locale?: string }>();
 

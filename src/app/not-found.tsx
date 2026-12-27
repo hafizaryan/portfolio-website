@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { LinkButton } from "@/components/link-button";
 import "./not-found.css";
 
 export const metadata: Metadata = {
@@ -37,13 +37,8 @@ export default function NotFound() {
           </p>
 
           <div className="nf-actions nf-rise" style={riseStyle(4)}>
-            <Link className="nf-btn nf-btn--primary" href="/">
-              <span>Back to portfolio</span>
-              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-            </Link>
-            <Link className="nf-btn nf-btn--secondary" href="/links/">
-              View links
-            </Link>
+            <LinkButton variant="primary" size="md" href="/" label="Back to portfolio" />
+            <LinkButton variant="secondary" size="md" href="/links/" label="View links" />
           </div>
         </div>
 

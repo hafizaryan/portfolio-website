@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { SKELETON_MAX_WAIT_MS } from "@/lib/use-site-ready";
 
 const MIN_VISIBLE_MS = 250;
@@ -149,6 +150,7 @@ export function SiteSkeleton() {
     <div
       role="status"
       aria-live="polite"
+      aria-busy={!hidden}
       onTransitionEnd={(e) => {
         if (
           e.target === e.currentTarget &&
@@ -162,67 +164,58 @@ export function SiteSkeleton() {
     >
       <span className="sr-only">Loading</span>
 
-      {/* Desktop top navbar skeleton (floating pill) */}
       <div className="fixed inset-x-0 top-4 z-10 hidden px-4 md:block">
-        <div className="mx-auto flex h-[50px] max-w-[1120px] items-center justify-between rounded-panel border border-rule/80 bg-surface/85 px-4">
-          <div className="sk-block h-8 w-8 rounded-full" />
-          <div className="flex items-center gap-5">
-            <div className="sk-block h-3 w-11" />
-            <div className="sk-block h-3 w-16" />
-            <div className="sk-block h-3 w-14" />
-            <div className="sk-block h-3 w-14" />
-            <div className="sk-block h-3 w-12" />
-            <div className="flex items-center gap-2 border-l border-rule/80 pl-3">
-              <div className="sk-block h-6 w-14 rounded-inset" />
-              <div className="sk-block h-7 w-20 rounded-control" />
-            </div>
+        <div className="mx-auto flex h-[50px] max-w-[1120px] items-center justify-between rounded-[var(--radius-container)] border border-rule bg-surface-raised px-4">
+          <Skeleton width={32} height={32} radius="rounded" index={0} />
+          <div className="flex items-center gap-4">
+            <Skeleton width={44} height={14} radius={2} index={1} />
+            <Skeleton width={68} height={14} radius={2} index={2} />
+            <Skeleton width={60} height={14} radius={2} index={3} />
+            <Skeleton width={60} height={14} radius={2} index={4} />
+            <Skeleton width={52} height={14} radius={2} index={5} />
+          </div>
+          <div className="flex items-center gap-2">
+            <Skeleton width={82} height={28} radius={3} index={6} />
+            <Skeleton width={72} height={28} radius={3} index={7} />
           </div>
         </div>
       </div>
 
-      {/* Mobile skeleton: wordmark, tombol bahasa, dan bottom dock */}
-      <div className="relative isolate mx-auto flex h-[100svh] max-w-[1120px] flex-col justify-end overflow-hidden px-5 pb-28 pt-24 md:hidden">
-        <div
-          aria-hidden="true"
-          className="relative z-0 flex w-full shrink-0 items-end gap-[3%]"
-        >
-          <div className="sk-block h-[clamp(2rem,min(15.2vw,(100svh-390px)),5rem)] w-[44%] rounded-inset" />
-          <div className="sk-block h-[clamp(2rem,min(15.2vw,(100svh-390px)),5rem)] w-[49%] rounded-inset" />
+      <div className="mx-auto hidden h-[100svh] max-w-[1120px] items-center justify-between gap-12 px-8 pt-20 md:flex">
+        <div className="flex max-w-md flex-col gap-5">
+          <div className="flex flex-col gap-3">
+            <Skeleton width={320} height={48} radius={3} index={1} />
+            <Skeleton width={240} height={48} radius={3} index={2} />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Skeleton width={300} height={16} radius={2} index={3} />
+            <Skeleton width={220} height={16} radius={2} index={4} />
+          </div>
+          <div className="mt-2 flex items-center gap-3">
+            <Skeleton width={116} height={32} radius={3} index={5} />
+            <Skeleton width={104} height={32} radius={3} index={6} />
+          </div>
         </div>
-
+        <Skeleton width={360} height={460} radius={4} index={2} />
       </div>
-      <div className="sk-block fixed top-[max(1rem,env(safe-area-inset-top))] right-5 h-12 w-12 rounded-full md:hidden" />
-      <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] px-4 md:hidden">
-        <div className="mx-auto grid h-[60px] max-w-[420px] grid-cols-4 gap-1 rounded-panel border border-rule/80 bg-surface/90 p-1.5">
-          <div className="flex flex-col items-center justify-center gap-1 rounded-control bg-base/60 py-1">
-            <div className="sk-block h-4 w-4 rounded-full" />
-            <div className="sk-block h-2 w-8" />
-          </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-control py-1">
-            <div className="sk-block h-4 w-4 rounded-full" />
-            <div className="sk-block h-2 w-10" />
-          </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-control py-1">
-            <div className="sk-block h-4 w-4 rounded-full" />
-            <div className="sk-block h-2 w-9" />
-          </div>
-          <div className="flex flex-col items-center justify-center gap-1 rounded-control py-1">
-            <div className="sk-block h-4 w-4 rounded-full" />
-            <div className="sk-block h-2 w-9" />
+
+      <div className="mx-auto flex h-[100svh] flex-col justify-end px-5 pb-28 pt-24 md:hidden">
+        <div className="flex max-w-xs flex-col gap-4 rounded-[var(--radius-container)] border border-rule bg-surface-raised p-5">
+          <Skeleton width="85%" height={32} radius={3} index={1} />
+          <div className="flex items-center gap-3">
+            <Skeleton width={116} height={44} radius={3} index={2} />
+            <Skeleton width={96} height={44} radius={3} index={3} />
           </div>
         </div>
       </div>
-
-      {/* Desktop hero skeleton: wordmark */}
-      <div className="relative isolate mx-auto hidden h-[100svh] max-w-[1120px] flex-col justify-end overflow-hidden px-8 pb-10 pt-24 md:flex">
-        <div
-          aria-hidden="true"
-          className="relative z-0 flex w-full shrink-0 items-end gap-[3%]"
-        >
-          <div className="sk-block h-[clamp(2rem,min((100vw-64px)/5.75,(100svh-160px-16svh)),11.6rem)] w-[43%] rounded-panel" />
-          <div className="h-[clamp(2rem,min((100vw-64px)/5.75,(100svh-160px-16svh)),11.6rem)] w-[50%] rounded-panel border-2 border-[var(--sk-base)] bg-base/40" />
+      <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] flex justify-center px-5 md:hidden">
+        <div className="grid w-full max-w-[420px] grid-cols-5 gap-1 rounded-[var(--radius-container)] border border-rule bg-surface-raised p-1.5">
+          <Skeleton width="100%" height={44} radius={3} index={0} />
+          <Skeleton width="100%" height={44} radius={3} index={1} />
+          <Skeleton width="100%" height={44} radius={3} index={2} />
+          <Skeleton width="100%" height={44} radius={3} index={3} />
+          <Skeleton width="100%" height={44} radius={3} index={4} />
         </div>
-
       </div>
     </div>
   );

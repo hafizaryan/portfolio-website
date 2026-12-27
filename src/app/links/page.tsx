@@ -1,6 +1,9 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ClickableCard } from "@astryxdesign/core/ClickableCard";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { LinkButton } from "@/components/link-button";
 import { LinkCopyEmail } from "@/components/link-copy-email";
 import { LINKS_URL, PROFILE_IMAGE, PROFILE_NAME } from "@/lib/site";
 import "./link.css";
@@ -50,9 +53,9 @@ export default function LinkPage() {
                 height={96}
               />
             </div>
-          <h1 className="link-name link-rise" style={riseStyle(1)}>
+          <Heading level={1} className="link-name link-rise" style={riseStyle(1)}>
             {PROFILE_NAME}
-          </h1>
+          </Heading>
         </header>
 
         <p className="link-section-label link-rise" style={riseStyle(3)}>
@@ -60,44 +63,50 @@ export default function LinkPage() {
         </p>
         <ul className="link-list">
           <li className="link-rise" style={riseStyle(4)}>
-            <a
-              className="link-card"
+            <ClickableCard
+              label="LinkedIn"
               href="https://www.linkedin.com/in/hafizaryan/"
               target="_blank"
-              rel="noopener noreferrer"
+              width="100%"
+              padding={3}
             >
-              <span className="link-card-icon">
-                <i className="fa-brands fa-linkedin-in" aria-hidden="true" />
+              <span className="link-card-body">
+                <span className="link-card-icon">
+                  <i className="fa-brands fa-linkedin-in" aria-hidden="true" />
+                </span>
+                <span className="link-card-text">
+                  <Text type="body" weight="bold">LinkedIn</Text>
+                  <Text type="supporting" color="secondary">in/hafizaryan</Text>
+                </span>
+                <i
+                  className="link-card-arrow fa-solid fa-arrow-right"
+                  aria-hidden="true"
+                />
               </span>
-              <span className="link-card-text">
-                <span className="link-card-title">LinkedIn</span>
-                <span className="link-card-sub">in/hafizaryan</span>
-              </span>
-              <i
-                className="link-card-arrow fa-solid fa-arrow-right"
-                aria-hidden="true"
-              />
-            </a>
+            </ClickableCard>
           </li>
           <li className="link-rise" style={riseStyle(5)}>
-            <a
-              className="link-card"
+            <ClickableCard
+              label="GitHub"
               href="https://github.com/hafizaryan"
               target="_blank"
-              rel="noopener noreferrer"
+              width="100%"
+              padding={3}
             >
-              <span className="link-card-icon">
-                <i className="fa-brands fa-github" aria-hidden="true" />
+              <span className="link-card-body">
+                <span className="link-card-icon">
+                  <i className="fa-brands fa-github" aria-hidden="true" />
+                </span>
+                <span className="link-card-text">
+                  <Text type="body" weight="bold">GitHub</Text>
+                  <Text type="supporting" color="secondary">github.com/hafizaryan</Text>
+                </span>
+                <i
+                  className="link-card-arrow fa-solid fa-arrow-right"
+                  aria-hidden="true"
+                />
               </span>
-              <span className="link-card-text">
-                <span className="link-card-title">GitHub</span>
-                <span className="link-card-sub">github.com/hafizaryan</span>
-              </span>
-              <i
-                className="link-card-arrow fa-solid fa-arrow-right"
-                aria-hidden="true"
-              />
-            </a>
+            </ClickableCard>
           </li>
         </ul>
 
@@ -106,34 +115,35 @@ export default function LinkPage() {
         </p>
         <ul className="link-list">
           <li className="link-email-item link-rise" style={riseStyle(7)}>
-            <a
-              className="link-card link-card--email"
+            <ClickableCard
+              label="Email"
               href={`mailto:${EMAIL}`}
               target="_blank"
-              rel="noopener noreferrer"
+              width="100%"
+              padding={3}
             >
-              <span className="link-card-icon">
-                <i className="fa-solid fa-envelope" aria-hidden="true" />
+              <span className="link-card-body link-card-body--email">
+                <span className="link-card-icon">
+                  <i className="fa-solid fa-envelope" aria-hidden="true" />
+                </span>
+                <span className="link-card-text">
+                  <Text type="body" weight="bold">Email</Text>
+                  <Text type="supporting" color="secondary">{EMAIL}</Text>
+                </span>
               </span>
-              <span className="link-card-text">
-                <span className="link-card-title">Email</span>
-                <span className="link-card-sub">{EMAIL}</span>
-              </span>
-            </a>
+            </ClickableCard>
             <LinkCopyEmail email={EMAIL} />
           </li>
         </ul>
 
         <div className="link-cta-wrap link-rise" style={riseStyle(8)}>
-          <Link
-            className="link-cta"
+          <LinkButton
+            variant="primary"
+            size="md"
+            width="100%"
             href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>Visit portfolio</span>
-            <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-          </Link>
+            label="Visit portfolio"
+          />
         </div>
         </div>
       </main>

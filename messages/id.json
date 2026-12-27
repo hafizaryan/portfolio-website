@@ -67,8 +67,10 @@
   "projects": {
     "title": "Proyek",
     "lead": "Beberapa yang pernah saya bangun, dari ide sampai produksi.",
-    "repo": "Repo",
-    "demo": "Demo",
+    "repo": "Kode sumber",
+    "demo": "Demo langsung",
+    "internalSystem": "Sistem internal",
+    "privateRepo": "Repositori privat",
     "viewMoreGithub": "Lihat Proyek Lainnya di GitHub",
     "foodinary": {
       "name": "Foodinary",

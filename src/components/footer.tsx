@@ -2,17 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, m } from "motion/react";
-import { localePath } from "@/i18n/paths";
+import { Button } from "@astryxdesign/core/Button";
+import { Heading } from "@astryxdesign/core/Heading";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Text } from "@astryxdesign/core/Text";
+import { AstryxProvider } from "./astryx-provider";
 import icon from "../app/icon.png";
+
+const EMAIL = "hi@hafizaryan.cv";
 
 export function Footer() {
   const t = useTranslations("footer");
-  const nav = useTranslations("nav");
   const hero = useTranslations("hero");
-  const locale = useLocale();
-  const nextLocale = locale === "en" ? "id" : "en";
+  const contact = useTranslations("contact");
   const [showBackToTop, setShowBackToTop] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
 
@@ -73,70 +77,115 @@ export function Footer() {
           }
         }}
       >
-        <div className="mx-auto max-w-[1120px] px-5 pt-7 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-8 md:pt-9 md:pb-6">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
-            <a href="#top" className="inline-flex w-fit min-h-11 items-center gap-3 rounded-control text-lg font-semibold tracking-tight transition-colors md:text-xl">
-              <Image src={icon} alt="" width={36} height={36} className="size-9 rounded-full" />
-              {hero("name")}
-            </a>
-            <nav aria-label={t("navigation")} className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium md:gap-x-7">
-              <a href="#about" className="inline-flex min-h-11 items-center rounded-control transition-colors">{nav("about")}</a>
-              <a href="#projects" className="inline-flex min-h-11 items-center rounded-control transition-colors">{nav("projects")}</a>
-              <a href="#contact" className="footer-contact inline-flex min-h-11 items-center gap-2 rounded-control border border-ink-invert/25 px-3 text-surface transition-colors md:px-4">
-                {nav("contact")} <span aria-hidden="true">↗</span>
-              </a>
-            </nav>
+        <AstryxProvider mode="dark">
+          <div className="mx-auto max-w-[1120px] px-5 pt-8 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:px-8 md:pt-12 md:pb-8">
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-12">
+              <div className="flex flex-col gap-1.5">
+                <Heading level={2} color="inherit">{contact("title")}</Heading>
+                <Text as="p" type="body" color="secondary">{contact("lead")}</Text>
+              </div>
+              <div className="flex items-center gap-2 md:gap-3">
+                <Button
+                  variant="primary"
+                  size="md"
+                  href={`mailto:${EMAIL}`}
+                  label={EMAIL}
+                  className="flex-1 md:flex-none"
+                  icon={<i className="fa-solid fa-envelope" aria-hidden="true" />}
+                />
+                <IconButton
+                  variant="secondary"
+                  size="md"
+                  href="https://github.com/hafizaryan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  label="GitHub"
+                  className="shrink-0 md:hidden"
+                  icon={<i className="fa-brands fa-github" aria-hidden="true" />}
+                />
+                <IconButton
+                  variant="secondary"
+                  size="md"
+                  href="https://www.linkedin.com/in/hafizaryan/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  label="LinkedIn"
+                  className="shrink-0 md:hidden"
+                  icon={<i className="fa-brands fa-linkedin" aria-hidden="true" />}
+                />
+                <Button
+                  variant="secondary"
+                  size="md"
+                  href="https://github.com/hafizaryan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  label="GitHub"
+                  className="hidden md:inline-flex"
+                  icon={<i className="fa-brands fa-github" aria-hidden="true" />}
+                />
+                <Button
+                  variant="secondary"
+                  size="md"
+                  href="https://www.linkedin.com/in/hafizaryan/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  label="LinkedIn"
+                  className="hidden md:inline-flex"
+                  icon={<i className="fa-brands fa-linkedin" aria-hidden="true" />}
+                />
+              </div>
+            </div>
+            <div className="mt-7 border-t border-white/10 pt-5 md:mt-10 md:pt-6">
+              <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-8">
+                <a href="#top" className="inline-flex w-fit items-center gap-2.5 rounded-[var(--radius-element)] py-1 transition-opacity hover:opacity-80">
+                  <Image src={icon} alt="" width={28} height={28} className="size-7 rounded-full md:size-8" />
+                  <Text type="label" color="primary">{hero("name")}</Text>
+                </a>
+                <Text as="p" type="supporting" color="secondary">
+                  © 2026 {hero("name")}. {t("rights")}
+                </Text>
+              </div>
+            </div>
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 border-t border-ink-invert/15 pt-3 md:mt-6 md:pt-5">
-            <p className="text-xs leading-relaxed text-muted">© 2026 {hero("name")}. {t("rights")}</p>
-            <a href="#top" className="inline-flex min-h-11 items-center gap-2 rounded-control text-xs font-medium text-surface transition-colors md:hidden">
-              {t("backToTop")} <span aria-hidden="true">↑</span>
-            </a>
-          </div>
-        </div>
+        </AstryxProvider>
       </footer>
-      <button
-        type="button"
-        onClick={() => window.location.replace(localePath(nextLocale) + window.location.hash)}
-        aria-label={
-          nextLocale === "id"
-            ? "Ganti ke Bahasa Indonesia"
-            : "Switch to English"
-        }
-        className="fixed top-[max(1rem,env(safe-area-inset-top))] right-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-ink-invert/25 bg-ink font-mono text-xs font-semibold uppercase text-ink-invert shadow-lg transition-colors active:scale-95 hover:border-accent hover:text-accent md:hidden"
-      >
-        {locale.toUpperCase()}
-      </button>
       <AnimatePresence>
         {showBackToTop && (
-          <m.a
+          <m.div
             key="back-to-top"
-            href="#top"
-            aria-label={t("backToTop")}
             initial={{ opacity: 0, y: 14, scale: 0.85 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.85 }}
             transition={{ type: "spring", stiffness: 360, damping: 26 }}
             whileHover={{ scale: 1.07 }}
             whileTap={{ scale: 0.94 }}
-            className="fixed bottom-6 right-6 z-[60] hidden h-12 w-12 items-center justify-center rounded-full border border-ink-invert/25 bg-ink text-ink-invert shadow-lg transition-colors hover:border-accent hover:text-accent md:flex"
+            className="fixed bottom-6 right-6 z-[60] hidden md:block"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 19V5M6 11l6-6 6 6"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </m.a>
+            <IconButton
+              variant="primary"
+              size="sm"
+              elevation="low"
+              href="#top"
+              label={t("backToTop")}
+              icon={
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 19V5M6 11l6-6 6 6"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              }
+            />
+          </m.div>
         )}
       </AnimatePresence>
     </>

@@ -1,6 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Badge } from "@astryxdesign/core/Badge";
 import { m, useReducedMotion } from "motion/react";
 import { MotionReveal } from "./motion-reveal";
 
@@ -119,9 +122,7 @@ export function Skills() {
       className="mx-auto max-w-[1120px] scroll-mt-0 px-5 py-10 md:px-8 md:py-14"
     >
       <MotionReveal>
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-          {t("title")}
-        </h2>
+        <Heading level={2}>{t("title")}</Heading>
       </MotionReveal>
 
       <div className="mt-10">
@@ -143,8 +144,10 @@ export function Skills() {
               }}
               className="grid grid-cols-1 gap-3 sm:grid-cols-[10rem_1fr] sm:gap-8"
             >
-              <m.dt variants={reveal} className="font-medium">
-                {t(`groups.${g.key}`)}
+              <m.dt variants={reveal} className="pt-0.5">
+                <Text type="label" color="primary">
+                  {t(`groups.${g.key}`)}
+                </Text>
               </m.dt>
               <m.dd
                 variants={{
@@ -154,25 +157,26 @@ export function Skills() {
                 className="flex flex-wrap gap-2"
               >
                 {g.items.map((item) => (
-                  <m.span
-                    key={item.name}
-                    variants={reveal}
-                    className="inline-flex cursor-default items-center gap-2 rounded-tag border border-rule px-2.5 py-1.5 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
-                  >
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt=""
-                        width="16"
-                        height="16"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-4 w-4 object-contain"
-                      />
-                    ) : (
-                      <i className={`${item.icon} text-base`} aria-hidden="true" />
-                    )}
-                    {item.name}
+                  <m.span key={item.name} variants={reveal} className="inline-flex">
+                    <Badge
+                      variant="neutral"
+                      icon={
+                        item.image ? (
+                          <img
+                            src={item.image}
+                            alt=""
+                            width="14"
+                            height="14"
+                            loading="lazy"
+                            decoding="async"
+                            className="h-3.5 w-3.5 object-contain"
+                          />
+                        ) : (
+                          <i className={`${item.icon} text-sm leading-none`} aria-hidden="true" />
+                        )
+                      }
+                      label={item.name}
+                    />
                   </m.span>
                 ))}
               </m.dd>

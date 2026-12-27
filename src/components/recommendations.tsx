@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, m } from "motion/react";
+import { Blockquote } from "@astryxdesign/core/Blockquote";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Text } from "@astryxdesign/core/Text";
 import { MotionReveal } from "./motion-reveal";
 
 type Recommender = {
@@ -79,13 +82,15 @@ export function Recommendations() {
     >
       <MotionReveal>
         <h2 className="sr-only">{t("title")}</h2>
-        <p className="mx-auto text-center text-muted md:text-lg">{t("lead")}</p>
+        <Text as="p" type="body" color="secondary" className="mx-auto text-center md:text-lg">
+          {t("lead")}
+        </Text>
       </MotionReveal>
 
       <div className="mt-12">
         <figure className="min-h-[110px]" aria-live={rotating ? "off" : "polite"}>
           <AnimatePresence mode="wait">
-            <m.blockquote
+            <m.div
               key={activePerson.name}
               initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -93,17 +98,22 @@ export function Recommendations() {
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="mx-auto max-w-[60ch] px-5 text-center text-ink md:px-0"
             >
-              <div className="quote-text text-sm leading-relaxed md:text-[1rem]">
-                <p lang={locale === "en" ? undefined : "en"}>
-                  &ldquo;{activePerson.quote}&rdquo;
-                </p>
-              </div>
-              <figcaption className="mt-4 text-xs">
-                <span className="font-medium text-ink">{activePerson.name}</span>
-                {", "}
-                <time className="text-muted">{activePerson.date}</time>
-              </figcaption>
-            </m.blockquote>
+              <Blockquote
+                cite={
+                  <>
+                    <span className="font-medium text-ink">{activePerson.name}</span>
+                    {", "}
+                    <time className="text-muted">{activePerson.date}</time>
+                  </>
+                }
+              >
+                <div className="quote-text text-sm leading-relaxed md:text-[1rem]">
+                  <p lang={locale === "en" ? undefined : "en"}>
+                    &ldquo;{activePerson.quote}&rdquo;
+                  </p>
+                </div>
+              </Blockquote>
+            </m.div>
           </AnimatePresence>
         </figure>
         {/* Penanda rotasi: garis kecil, bisa diklik untuk pindah kutipan */}
@@ -121,7 +131,7 @@ export function Recommendations() {
                 }}
                 aria-label={t("showFrom", { name: person.name })}
                 aria-pressed={isActive}
-                className="relative grid min-h-6 min-w-10 cursor-pointer place-items-center px-2 py-2.5"
+                className="relative grid min-h-11 min-w-11 cursor-pointer place-items-center px-2 py-2.5"
               >
                 <span
                   aria-hidden="true"
@@ -138,17 +148,17 @@ export function Recommendations() {
               </button>
             );
           })}
-          <button
-            type="button"
+          <IconButton
+            variant="secondary"
+            size="sm"
             onClick={() => {
               setUserPaused((v) => !v);
               setManualHold(false);
             }}
-            aria-label={userPaused ? t("resume") : t("pause")}
-            className="ml-2 hidden size-8 cursor-pointer place-items-center rounded-full border border-ink/15 text-xs text-ink transition-colors hover:bg-ink hover:text-ink-invert"
-          >
-            <span aria-hidden="true">{userPaused ? "\u25B6" : "\u2161"}</span>
-          </button>
+            label={userPaused ? t("resume") : t("pause")}
+            className="ml-2 hidden"
+            icon={<span aria-hidden="true">{userPaused ? "\u25B6" : "\u2161"}</span>}
+          />
         </div>
       </div>
     </section>

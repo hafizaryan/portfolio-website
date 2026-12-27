@@ -2,16 +2,19 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
+import { AstryxProvider } from "./astryx-provider";
 
 const iconProps = {
-  width: 20,
-  height: 20,
+  width: 22,
+  height: 22,
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.6,
+  strokeWidth: 1.75,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
+  className: "size-[22px] shrink-0",
   "aria-hidden": true,
 };
 
@@ -26,6 +29,12 @@ const icons: Record<string, ReactNode> = {
     <svg {...iconProps}>
       <rect x="3.5" y="7" width="17" height="12.5" rx="2.5" />
       <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17" />
+    </svg>
+  ),
+  education: (
+    <svg {...iconProps}>
+      <path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z" />
+      <path d="M6 11.5v4.5c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.5" />
     </svg>
   ),
   projects: (
@@ -44,7 +53,7 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-const ids = ["about", "experience", "projects", "contact"];
+const ids = ["about", "experience", "education", "projects", "contact"];
 
 export function MobileDock() {
   const t = useTranslations("nav");
@@ -54,16 +63,18 @@ export function MobileDock() {
   // ~40% tinggi layar. Di dasar halaman, Contact selalu aktif.
   useEffect(() => {
     const onScroll = () => {
-      const line = window.innerHeight * 0.4;
+      const line = Math.min(180, window.innerHeight * 0.22);
       let current = "";
       for (const id of ids) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
+        if (!el) continue;
+        const { top, bottom } = el.getBoundingClientRect();
+        if (top <= line && bottom > line) current = id;
       }
       const atBottom =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 2;
-      if (atBottom && current) current = "contact";
+      if (atBottom) current = "contact";
       setActive(current);
     };
     onScroll();
@@ -76,38 +87,31 @@ export function MobileDock() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 px-4 md:hidden">
-      <nav
-        aria-label={t("sectionNavigation")}
-        className="navbar-glass mx-auto grid max-w-[420px] grid-cols-4 gap-1 p-1.5 text-ink-invert"
-      >
-        {ids.map((id) => {
-          const isActive = active === id;
-          return (
-            <a
-              key={id}
-              href={`#${id}`}
-              aria-current={isActive ? "true" : undefined}
-              className={
-                "flex flex-col items-center justify-center gap-0.5 rounded-control py-1.5 transition-colors duration-200 " +
-                (isActive
-                  ? "bg-ink-invert/15 text-ink-invert"
-                  : "text-ink-invert/60 active:bg-ink-invert/10")
-              }
-            >
-              {icons[id]}
-              <span
-                className={
-                  "text-[10px] leading-tight " +
-                  (isActive ? "font-semibold" : "font-medium")
-                }
-              >
-                {t(id)}
-              </span>
-            </a>
-          );
-        })}
-      </nav>
+    <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-5 md:hidden">
+      <AstryxProvider mode="dark">
+        <nav
+          aria-label={t("sectionNavigation")}
+          className="navbar-glass grid w-full max-w-[420px] grid-cols-5 items-center gap-1 p-1.5 !rounded-[var(--radius-container)]"
+        >
+          {ids.map((id) => {
+            const isActive = active === id;
+            return (
+              <Button
+                key={id}
+                href={`#${id}`}
+                variant={isActive ? "primary" : "ghost"}
+                size="sm"
+                isIconOnly
+                width="100%"
+                className="!px-0 !py-1"
+                icon={icons[id]}
+                label={t(id)}
+                aria-current={isActive ? "true" : undefined}
+              />
+            );
+          })}
+        </nav>
+      </AstryxProvider>
     </div>
   );
 }
