@@ -199,16 +199,53 @@ export function SiteSkeleton() {
         <Skeleton width={360} height={460} radius={4} index={2} />
       </div>
 
-      <div className="mx-auto flex h-[100svh] flex-col justify-end px-5 pb-28 pt-24 md:hidden">
-        <div className="flex max-w-xs flex-col gap-4 rounded-[var(--radius-container)] border border-rule bg-surface-raised p-5">
-          <Skeleton width="85%" height={32} radius={3} index={1} />
-          <div className="flex items-center gap-3">
-            <Skeleton width={116} height={44} radius={3} index={2} />
-            <Skeleton width={96} height={44} radius={3} index={3} />
+      <div className="relative flex min-h-[100svh] flex-col md:hidden">
+        <div className="relative z-30 flex items-center justify-between px-5 pt-[max(0.75rem,env(safe-area-inset-top))]">
+          <div className="flex min-h-[44px] items-center">
+            <Skeleton width={112} height={13} radius={2} index={0} />
+          </div>
+          <div className="flex min-h-[44px] items-center gap-2">
+            <Skeleton width={32} height={12} radius={2} index={1} />
+            <Skeleton width={3} height={12} radius={1} index={2} />
+            <Skeleton width={32} height={12} radius={2} index={3} />
+          </div>
+        </div>
+
+        <div className="relative z-30 mx-auto w-full max-w-[1120px] px-5 pt-4">
+          <div className="flex flex-col gap-[5px]">
+            <Skeleton
+              width="66%"
+              height="clamp(2.5rem,11.8vw,3.3rem)"
+              radius={3}
+              index={4}
+            />
+            <Skeleton
+              width="60%"
+              height="clamp(2.5rem,11.8vw,3.3rem)"
+              radius={3}
+              index={5}
+            />
+          </div>
+          <div className="mt-3 flex max-w-[30ch] flex-col gap-2">
+            <Skeleton width="88%" height={13} radius={2} index={6} />
+            <Skeleton width="60%" height={13} radius={2} index={7} />
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Skeleton width={112} height={44} radius={3} index={8} />
+            <Skeleton width={102} height={44} radius={3} index={9} />
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center">
+          <div
+            className="hero-silhouette shrink-0 translate-x-[6%]"
+            style={{ aspectRatio: "1 / 0.879375" }}
+          >
+            <Skeleton width="100%" height="100%" radius={4} index={10} />
           </div>
         </div>
       </div>
-      <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] flex justify-center px-5 md:hidden">
+      <div className="fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-5 md:hidden">
         <div className="grid w-full max-w-[420px] grid-cols-5 gap-1 rounded-[var(--radius-container)] border border-rule bg-surface-raised p-1.5">
           <Skeleton width="100%" height={44} radius={3} index={0} />
           <Skeleton width="100%" height={44} radius={3} index={1} />

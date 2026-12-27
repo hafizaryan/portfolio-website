@@ -10,6 +10,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { Text } from "@astryxdesign/core/Text";
 import { AstryxProvider } from "./astryx-provider";
 import icon from "../app/icon.png";
+import pkg from "../../package.json";
 
 const EMAIL = "hi@hafizaryan.cv";
 
@@ -141,8 +142,8 @@ export function Footer() {
                   <Image src={icon} alt="" width={28} height={28} className="size-7 rounded-full md:size-8" />
                   <Text type="label" color="primary">{hero("name")}</Text>
                 </a>
-                <Text as="p" type="supporting" color="secondary">
-                  © 2026 {hero("name")}. {t("rights")}
+                <Text as="p" type="supporting" color="secondary" hasTabularNumbers>
+                  © 2026 {hero("name")}. {t("rights")} · v{pkg.version}
                 </Text>
               </div>
             </div>

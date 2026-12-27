@@ -80,29 +80,13 @@ export function Recommendations() {
                       &ldquo;{person.quote}&rdquo;
                     </Text>
                   </blockquote>
-                  <figcaption className="flex items-center gap-3 border-t border-rule pt-4">
-                    <span
-                      aria-hidden="true"
-                      className="grid size-9 shrink-0 place-items-end justify-items-center overflow-hidden rounded-full bg-surface text-muted"
-                    >
-                      <svg
-                        width="32"
-                        height="32"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                      >
-                        <circle cx="12" cy="8.5" r="4" />
-                        <path d="M4 22c.6-4.2 3.8-7 8-7s7.4 2.8 8 7Z" />
-                      </svg>
-                    </span>
-                    <div className="flex min-w-0 flex-col">
-                      <Text type="label" color="primary">
-                        {person.name}
-                      </Text>
-                      <Text type="supporting" color="secondary" hasTabularNumbers>
-                        {person.date}
-                      </Text>
-                    </div>
+                  <figcaption className="flex flex-col border-t border-rule pt-4">
+                    <Text type="label" color="primary">
+                      {person.name}
+                    </Text>
+                    <Text type="supporting" color="secondary" hasTabularNumbers>
+                      {person.date}
+                    </Text>
                   </figcaption>
                 </figure>
               </Card>
