@@ -212,6 +212,25 @@ body {
   align-items: stretch;
 }
 
+#recommendations .recommendations-carousel-pill {
+  --_button-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background-popover);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-med);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+#recommendations .recommendations-carousel-pill-start {
+  margin-inline-start: calc(var(--focus-outline-offset) + var(--focus-outline-width));
+}
+
+#recommendations .recommendations-carousel-pill-end {
+  margin-inline-end: calc(var(--focus-outline-offset) + var(--focus-outline-width));
+}
+
 .projects-section {
   width: 100%;
   position: relative;

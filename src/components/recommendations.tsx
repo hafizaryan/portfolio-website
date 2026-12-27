@@ -1,9 +1,12 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
-import { Carousel } from "@astryxdesign/core/Carousel";
+import { Carousel, type CarouselHandle } from "@astryxdesign/core/Carousel";
 import { Heading } from "@astryxdesign/core/Heading";
+import { Icon } from "@astryxdesign/core/Icon";
 import { Text } from "@astryxdesign/core/Text";
 import { MotionReveal } from "./motion-reveal";
 
@@ -42,6 +45,69 @@ const RECOMMENDERS: Recommender[] = [
 export function Recommendations() {
   const t = useTranslations("recommendations");
   const locale = useLocale();
+  const carouselRef = useRef<CarouselHandle>(null);
+  const carouselRootRef = useRef<HTMLDivElement>(null);
+  const startButtonRef = useRef<HTMLButtonElement>(null);
+  const endButtonRef = useRef<HTMLButtonElement>(null);
+  const focusedNavRef = useRef<"start" | "end" | null>(null);
+  const prevCanScrollRef = useRef<{ start: boolean; end: boolean } | null>(null);
+  const [canScrollStart, setCanScrollStart] = useState(false);
+  const [canScrollEnd, setCanScrollEnd] = useState(false);
+
+  useEffect(() => {
+    const scroller = carouselRootRef.current?.querySelector<HTMLElement>(
+      ".astryx-carousel-scroller",
+    );
+    if (!scroller) return;
+
+    const measure = () => {
+      const tolerance = 1;
+      const offset = Math.abs(scroller.scrollLeft);
+      const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+      setCanScrollStart(offset > tolerance);
+      setCanScrollEnd(offset < maxScroll - tolerance);
+    };
+
+    measure();
+    scroller.addEventListener("scroll", measure, { passive: true });
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroller);
+    for (const child of scroller.children) {
+      observer.observe(child);
+    }
+
+    return () => {
+      scroller.removeEventListener("scroll", measure);
+      observer.disconnect();
+    };
+  }, []);
+
+  // Preserve keyboard focus hand-off when a focused edge button disables.
+  useEffect(() => {
+    const previous = prevCanScrollRef.current;
+    prevCanScrollRef.current = { start: canScrollStart, end: canScrollEnd };
+    const side = focusedNavRef.current;
+    if (previous == null || side == null) return;
+
+    const wasEnabled = side === "start" ? previous.start : previous.end;
+    const isEnabled = side === "start" ? canScrollStart : canScrollEnd;
+    if (!wasEnabled || isEnabled) return;
+
+    const pressed =
+      side === "start" ? startButtonRef.current : endButtonRef.current;
+    if (pressed == null) return;
+
+    const active = pressed.ownerDocument.activeElement;
+    if (active !== pressed && active !== pressed.ownerDocument.body) return;
+
+    const receiver = carouselRootRef.current?.querySelector<HTMLElement>(
+      ".astryx-carousel-scroller",
+    );
+    if (receiver == null) return;
+
+    focusedNavRef.current = null;
+    receiver.focus({ preventScroll: true });
+  }, [canScrollStart, canScrollEnd]);
 
   return (
     <section
@@ -57,12 +123,14 @@ export function Recommendations() {
         </div>
       </MotionReveal>
 
-      <div className="mt-8 md:mt-10">
+      <div className="relative mt-8 md:mt-10">
         <Carousel
+          ref={carouselRootRef}
+          handleRef={carouselRef}
           label={t("title")}
           gap={3}
           hasSnap
-          hasButtons
+          hasButtons={false}
           hasEdgeFade
         >
           {RECOMMENDERS.map((person) => (
@@ -93,6 +161,66 @@ export function Recommendations() {
             </div>
           ))}
         </Carousel>
+
+        {/* Render arrows in normal DOM stacking order so fixed/sticky navbars stay above them. */}
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-between">
+          <div
+            inert={!canScrollStart || undefined}
+            className={
+              "recommendations-carousel-pill recommendations-carousel-pill-start " +
+              (canScrollStart
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0")
+            }
+          >
+            <Button
+              ref={startButtonRef}
+              icon={<Icon icon="chevronLeft" size="xsm" />}
+              label={t("scrollLeft")}
+              variant="ghost"
+              size="sm"
+              isIconOnly
+              isDisabled={!canScrollStart}
+              onFocus={() => {
+                focusedNavRef.current = "start";
+              }}
+              onBlur={(event) => {
+                if (event.currentTarget.getAttribute("aria-disabled") !== "true") {
+                  focusedNavRef.current = null;
+                }
+              }}
+              onClick={() => carouselRef.current?.scrollPrev()}
+            />
+          </div>
+          <div
+            inert={!canScrollEnd || undefined}
+            className={
+              "recommendations-carousel-pill recommendations-carousel-pill-end " +
+              (canScrollEnd
+                ? "pointer-events-auto opacity-100"
+                : "pointer-events-none opacity-0")
+            }
+          >
+            <Button
+              ref={endButtonRef}
+              icon={<Icon icon="chevronRight" size="xsm" />}
+              label={t("scrollRight")}
+              variant="ghost"
+              size="sm"
+              isIconOnly
+              isDisabled={!canScrollEnd}
+              onFocus={() => {
+                focusedNavRef.current = "end";
+              }}
+              onBlur={(event) => {
+                if (event.currentTarget.getAttribute("aria-disabled") !== "true") {
+                  focusedNavRef.current = null;
+                }
+              }}
+              onClick={() => carouselRef.current?.scrollNext()}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

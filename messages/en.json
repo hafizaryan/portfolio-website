@@ -62,7 +62,9 @@
     "lead": "A few words from people who worked with me closely.",
     "showFrom": "Show recommendation from {name}",
     "pause": "Pause rotating recommendations",
-    "resume": "Resume rotating recommendations"
+    "resume": "Resume rotating recommendations",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right"
   },
   "projects": {
     "title": "Projects",
