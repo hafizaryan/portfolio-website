@@ -62,7 +62,9 @@
     "lead": "Beberapa kata dari orang yang pernah bekerja sama dengan saya.",
     "showFrom": "Tampilkan rekomendasi dari {name}",
     "pause": "Jeda pergantian rekomendasi",
-    "resume": "Lanjutkan pergantian rekomendasi"
+    "resume": "Lanjutkan pergantian rekomendasi",
+    "scrollLeft": "Geser ke kiri",
+    "scrollRight": "Geser ke kanan"
   },
   "projects": {
     "title": "Proyek",
