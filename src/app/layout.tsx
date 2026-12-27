@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Schibsted_Grotesk, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
 import { LocalizedHtml } from "@/components/localized-html";
+import { AstryxProvider } from "@/components/astryx-provider";
 import { SiteSkeleton } from "@/components/site-skeleton";
 import { GithubIoRedirect } from "@/components/github-io-redirect";
 import { PROFILE_NAME, SITE_ORIGIN } from "@/lib/site";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "devicon/devicon.min.css";
-import "./globals.css";
 
 // GitHub Pages tidak bisa mengirim header HTTP, jadi CSP lewat meta.
 // frame-ancestors tidak didukung lewat meta, jadi tidak disertakan.
@@ -30,21 +30,9 @@ export const metadata: Metadata = {
   creator: PROFILE_NAME,
 };
 
-const schibsted = Schibsted_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-schibsted",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <LocalizedHtml className={`${schibsted.variable} ${jetbrains.variable}`}>
+    <LocalizedHtml>
       <head>
         {process.env.NODE_ENV === "production" && (
           <meta httpEquiv="Content-Security-Policy" content={CSP} />
@@ -52,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
       <body>
-        {children}
+        <AstryxProvider>{children}</AstryxProvider>
         <SiteSkeleton />
         <GithubIoRedirect />
         <noscript>

@@ -5,6 +5,9 @@ import { useTranslations } from "next-intl";
 import { m } from "motion/react";
 import { useSiteReady } from "@/lib/use-site-ready";
 import { useMarqueeStuck, useNavbarHidden } from "@/lib/use-navbar-hidden";
+import { Button } from "@astryxdesign/core/Button";
+import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
+import { AstryxProvider } from "./astryx-provider";
 import { LocaleSwitch } from "./locale-switch";
 import icon from "../app/icon.png";
 
@@ -61,47 +64,42 @@ export function Navbar() {
         (hidden ? " pointer-events-none" : "")
       }
     >
-      <nav className="navbar-glass mx-auto flex h-[50px] max-w-[1120px] items-center justify-between px-4 text-ink-invert">
-        <a href="#top" className="shrink-0" aria-label="Hafiz Aryan Siregar">
-          <img
-            src={icon.src}
-            alt="Hafiz Aryan Siregar"
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-full object-cover"
-          />
-        </a>
-
-        <div className="flex items-center gap-5">
-          {links.map((l) => {
-            const isActive = active === l.href.slice(1);
-            return (
-              <a
+      <div className="navbar-glass mx-auto max-w-[1120px] overflow-hidden !rounded-[var(--radius-container)]">
+        <AstryxProvider mode="dark">
+          <TopNav
+            label={t("sectionNavigation")}
+            heading={
+              <TopNavHeading
+                headingHref="#top"
+                logoLabel="Hafiz Aryan Siregar"
+                logo={
+                  <img
+                    src={icon.src}
+                    alt="Hafiz Aryan Siregar"
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 rounded-full object-cover"
+                  />
+                }
+              />
+            }
+            centerContent={links.map((l) => (
+              <TopNavItem
                 key={l.href}
                 href={l.href}
-                aria-current={isActive ? "true" : undefined}
-                className={
-                  "inline-flex min-h-6 items-center py-1.5 text-xs transition-colors " +
-                  (isActive
-                    ? "font-semibold text-ink-invert"
-                    : "text-ink-invert/65 hover:text-accent")
-                }
-              >
-                {l.label}
-              </a>
-            );
-          })}
-          <div className="flex items-center gap-2 border-l border-ink-invert/15 pl-3">
-            <LocaleSwitch />
-            <a
-              href="#contact"
-              className="rounded-control bg-ink-invert px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-accent hover:text-ink-invert"
-            >
-              {t("contact")}
-            </a>
-          </div>
-        </div>
-      </nav>
+                label={l.label}
+                isSelected={active === l.href.slice(1)}
+              />
+            ))}
+            endContent={
+              <div className="flex items-center gap-2">
+                <LocaleSwitch />
+                <Button variant="primary" size="sm" href="#contact" label={t("contact")} />
+              </div>
+            }
+          />
+        </AstryxProvider>
+      </div>
     </m.header>
   );
 }

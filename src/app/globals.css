@@ -1,27 +1,29 @@
-@import "tailwindcss";
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
 
 :root {
-  --base: #fafafa;
-  --surface: #c7eeff;
+  --base: #f1f1f1;
+  --surface: #e8e8e8;
   --surface-raised: #ffffff;
-  --rule: #9fd3ee;
-  --rule-subtle: #e0f4fd;
-  --muted: #46525d;
-  --ink: #1d242b;
-  --ink-invert: #fafafa;
+  --rule: #e2e2e2;
+  --rule-subtle: #ededed;
+  --muted: #474747;
+  --ink: #111111;
+  --ink-invert: #ffffff;
 
-  --accent: #0077c0;
-  --accent-glow: rgba(0, 119, 192, 0.18);
-  --accent-subtle: rgba(0, 119, 192, 0.10);
+  --accent: #1b1b1b;
+  --accent-glow: rgba(27, 27, 27, 0.14);
+  --accent-subtle: rgba(0, 0, 0, 0.06);
 
   /* Success */
-  --success: #1d242b;
-  --success-glow: rgba(29, 36, 43, 0.18);
+  --success: #1b1b1b;
+  --success-glow: rgba(27, 27, 27, 0.14);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-
-  --sk-base: #c7eeff;
-  --sk-highlight: #fafafa;
 }
 
 @theme inline {
@@ -43,8 +45,9 @@
   --color-success: var(--success);
   --color-success-glow: var(--success-glow);
 
-  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 html {
@@ -63,6 +66,7 @@ body {
   background-color: var(--base);
   color: var(--ink);
   font-family: var(--font-sans);
+  line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -75,6 +79,12 @@ body {
   background-color: var(--base);
 }
 
+/* Curtain: sections slide up over the sticky Hero with an opaque backing. */
+.hero-curtain {
+  position: relative;
+  z-index: 10;
+  background-color: var(--base);
+}
 
 /* Paper folds frame the portrait and fade into the next section. */
 .hero-poster {
@@ -97,16 +107,16 @@ body {
 
 .hero-paper::before {
   background:
-    linear-gradient(118deg, transparent 18%, rgba(0, 119, 192, 0.055) 35%, rgba(255, 255, 255, 0.55) 35.3%, transparent 54%),
-    linear-gradient(156deg, transparent 40%, rgba(29, 36, 43, 0.045) 57%, rgba(255, 255, 255, 0.65) 57.3%, transparent 76%),
-    radial-gradient(ellipse at 90% 12%, rgba(199, 238, 255, 0.28), transparent 65%);
+    linear-gradient(118deg, transparent 18%, rgba(0, 0, 0, 0.055) 35%, rgba(255, 255, 255, 0.55) 35.3%, transparent 54%),
+    linear-gradient(156deg, transparent 40%, rgba(0, 0, 0, 0.045) 57%, rgba(255, 255, 255, 0.65) 57.3%, transparent 76%),
+    radial-gradient(ellipse at 90% 12%, rgba(0, 0, 0, 0.05), transparent 65%);
 }
 
 .hero-paper::after {
   opacity: 0.35;
   background-image:
-    repeating-linear-gradient(0deg, rgba(29, 36, 43, 0.035) 0, rgba(29, 36, 43, 0.035) 1px, transparent 1px, transparent 3px),
-    repeating-linear-gradient(93deg, transparent 0, transparent 4px, rgba(0, 119, 192, 0.04) 4px, transparent 5px);
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0, rgba(0, 0, 0, 0.035) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(93deg, transparent 0, transparent 4px, rgba(0, 0, 0, 0.04) 4px, transparent 5px);
 }
 
 .hero-silhouette {
@@ -128,7 +138,7 @@ body {
 
 /* Offset light and shade give the lettering a shallow paper-embossed edge. */
 .hero-outline-accent {
-  text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.85), 0 1px 1px rgba(29, 36, 43, 0.16);
+  text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.85), 0 1px 1px rgba(0, 0, 0, 0.16);
 }
 
 @media (min-width: 768px) {
@@ -138,33 +148,16 @@ body {
     text-shadow: none;
     filter:
       drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.9))
-      drop-shadow(0 1px 1px rgba(29, 36, 43, 0.22));
+      drop-shadow(0 1px 1px rgba(0, 0, 0, 0.22));
   }
 }
 
 
-.contact-card {
-  background: #1d242b;
-  color: var(--ink-invert);
-}
-
-.contact-card .text-muted {
-  color: rgba(250, 250, 250, 0.8);
-}
-
-.contact-card .border-rule {
-  border-color: rgba(250, 250, 250, 0.24);
-}
-
-.contact-card a:hover,
-.site-footer a:hover,
-.navbar-glass a:hover {
-  color: #c7eeff;
-}
-
-.navbar-glass a.bg-ink-invert:hover {
-  background-color: #c7eeff;
-  color: var(--ink);
+@media (hover: hover) {
+  .site-footer a:not(.astryx-button):hover,
+  .navbar-glass a:not(.astryx-button, .astryx-top-nav-item):hover {
+    color: #e8e8e8;
+  }
 }
 
 .site-footer {
@@ -176,15 +169,8 @@ body {
   position: static;
 }
 
-.site-footer .footer-contact:hover,
-.site-footer .footer-contact:focus-visible {
-  border-color: var(--surface);
-  background-color: var(--surface);
-  color: var(--ink);
-}
-
 .site-footer .text-muted {
-  color: rgba(250, 250, 250, 0.8);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .site-footer button:hover {
@@ -195,20 +181,20 @@ body {
   border-radius: var(--radius-panel);
   position: relative;
   isolation: isolate;
-  border: 1px solid rgba(250, 250, 250, 0.14);
-  background: rgba(29, 36, 43, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(17, 17, 17, 0.94);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
   box-shadow:
-    0 20px 50px rgba(29, 36, 43, 0.28),
-    0 2px 8px rgba(29, 36, 43, 0.16);
+    0 20px 50px rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.16);
 }
 
 .navbar-glass::before {
   position: absolute;
   inset: 1px;
   border-radius: inherit;
-  background: rgba(250, 250, 250, 0.06);
+  background: rgba(255, 255, 255, 0.06);
   content: "";
   opacity: 1;
   pointer-events: none;
@@ -226,6 +212,9 @@ body {
 
 .projects-section {
   width: 100%;
+  position: relative;
+  z-index: 10;
+  background-color: var(--base);
 }
 
 .project-header {
@@ -239,6 +228,42 @@ body {
   margin-bottom: clamp(1rem, 4svh, 2.5rem);
 }
 
+/* Functional progress indicator: quiet counter over a 1px neutral rail. */
+.project-progress {
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex: none;
+}
+
+.project-progress-rail {
+  display: block;
+  width: 7rem;
+  height: 1px;
+  background-color: var(--rule);
+  overflow: hidden;
+}
+
+.project-progress-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-progress-fill {
+    transition: none;
+  }
+}
+
+/* Quiet index sits above the title, not boxed. */
+.project-card-index {
+  line-height: 1;
+}
+
 .project-viewport {
   width: calc(100% - 2.5rem);
   max-width: 1056px;
@@ -250,113 +275,48 @@ body {
   gap: 1rem;
 }
 
+/* Mobile fallback (JS horizontal mode off): native scroll-snap carousel. */
+@media (max-width: 767px) {
+  .project-track {
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 22rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+  }
+
+  .project-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-card {
+    scroll-snap-align: center;
+    aspect-ratio: auto;
+  }
+
+  .project-card-inner {
+    height: 100%;
+  }
+
+  .astryx-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .project-card .astryx-button {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}
+
 .project-card {
   display: grid;
-  aspect-ratio: 4 / 5;
   min-height: 0;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  border: 1px solid var(--rule);
-  background-color: var(--surface-raised);
-  color: var(--ink);
-}
-
-.project-gallery[data-horizontal]::after {
-  content: "";
-  display: block;
-  height: var(--project-travel, 0px);
-}
-
-.project-gallery[data-horizontal] .project-stage {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100svh;
-  /* Room for the fixed navbar (top) and the mobile dock (bottom). */
-  padding-block: 72px 100px;
-  overflow: clip;
-}
-
-.project-gallery[data-horizontal] .project-header {
-  margin-bottom: clamp(0.75rem, 2.5svh, 1.75rem);
-}
-
-.project-gallery[data-horizontal] .project-viewport {
-  flex: none;
-}
-
-.project-gallery[data-horizontal] .project-track {
-  position: relative;
-  display: flex;
-  /* Every card grows to the tallest content, so the row stays even. */
-  align-items: stretch;
-  width: max-content;
-  will-change: transform;
-}
-
-.project-gallery[data-horizontal] .project-card {
-  --p: 0;
-  --ap: 0;
-  flex: 0 0 auto;
-  width: min(25rem, calc(100vw - 3.5rem));
-  aspect-ratio: auto;
-  transform-origin: center;
-  transform:
-    perspective(1400px)
-    translate3d(0, calc(var(--ap) * 14px), calc(var(--ap) * -60px))
-    rotateY(calc(var(--p) * -16deg))
-    scale(calc(1 - var(--ap) * 0.05));
-  opacity: max(0.45, calc(1 - var(--ap) * 0.3));
-  transition: border-color 300ms var(--ease-out);
-  will-change: transform, opacity;
-}
-
-.project-gallery[data-horizontal] .project-card[data-active] {
-  border-color: var(--accent);
-}
-
-.project-gallery[data-horizontal] .project-card-inner {
-  height: 100%;
-  gap: 1rem;
-}
-
-.project-gallery[data-horizontal] .project-card-content {
-  justify-content: flex-start;
-  gap: 1rem;
-}
-
-.project-gallery[data-horizontal] .project-card-header {
-  gap: 0.75rem;
-}
-
-/* Text follows the title; tags sit on the bottom edge of every card. */
-.project-gallery[data-horizontal] .project-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-.project-gallery[data-horizontal] .project-card-body > div {
-  margin-top: auto;
-  padding-top: 1.25rem;
-}
-
-/* Image drifts against the card movement for a subtle parallax feel. */
-.project-gallery[data-horizontal] .project-card-media img {
-  object-position: center top;
-  transform-origin: center top;
-  transform: translate3d(calc(var(--p) * -3%), 0, 0) scale(1.08);
-  will-change: transform;
-}
-
-.project-gallery[data-horizontal] .project-card--github {
-  transform:
-    perspective(1400px)
-    translate3d(0, calc(var(--ap) * 14px), calc(var(--ap) * -60px))
-    rotateY(calc(var(--p) * -16deg))
-    scale(calc(1 - var(--ap) * 0.05));
+  border-radius: var(--radius-container);
 }
 
 .project-card-inner {
@@ -385,7 +345,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: var(--radius-inset);
+  border-radius: var(--radius-inner);
   aspect-ratio: 16 / 9;
   border: 1px solid var(--rule);
   background-color: var(--surface);
@@ -406,81 +366,25 @@ body {
 .project-card-title {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.025em;
+}
+
+.project-card-footer {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--rule);
 }
 
 .project-card-body p {
   max-width: 56ch;
 }
 
-.project-card a {
-  border-color: var(--rule);
-  background-color: var(--base);
-  color: var(--ink);
-}
-
-.project-card a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.project-card--github {
-  place-content: center;
-  justify-items: center;
-  gap: 1.25rem;
-  padding: 1.25rem;
-  text-align: center;
-  text-decoration: none;
-  transition:
-    border-color 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.project-card--github:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.project-card-github-icon {
-  display: grid;
-  width: 4rem;
-  height: 4rem;
-  place-items: center;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--base);
-  font-size: 2rem;
-}
-
-.project-card-github-label {
-  max-width: 18ch;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-}
-
-.project-card-github-arrow {
-  font-size: 1rem;
-  transition: transform 160ms ease;
-}
-
-.project-card--github:hover .project-card-github-arrow {
-  transform: translateX(4px);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .project-card--github,
-  .project-card-github-arrow {
-    transition: none;
-  }
-
-  .project-card--github:hover {
-    transform: none;
+  .project-card {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
 
@@ -490,20 +394,37 @@ body {
     width: calc(100% - 4rem);
   }
 
+  .project-progress {
+    display: flex;
+  }
+
   .project-track {
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
   }
 
-  .project-gallery[data-horizontal] .project-stage {
-    padding-block: 80px 24px;
+  .project-card {
+    position: sticky;
+    top: calc(5.5rem + var(--stack-index, 0) * 14px);
+    aspect-ratio: auto;
+    transform-origin: center top;
+    transform: scale(calc(1 - var(--stack-depth, 0) * 0.03));
+    filter: brightness(calc(1 - min(0.12, var(--stack-depth, 0) * 0.04)));
+    will-change: transform, filter;
   }
 
-  .project-gallery[data-horizontal] .project-track {
-    gap: 1.75rem;
+  .project-card-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+    align-items: stretch;
   }
 
-  .project-gallery[data-horizontal] .project-card {
-    width: 26rem;
+  .project-card-media {
+    order: 0;
+    align-self: center;
   }
 
   .project-card-title {
@@ -530,8 +451,8 @@ body {
 }
 
 ::selection {
-  background: #0077c0;
-  color: #fafafa;
+  background: #1b1b1b;
+  color: #ffffff;
 }
 
 /* Visible keyboard focus everywhere */
@@ -557,31 +478,6 @@ body {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-}
-
-@layer components {
-  .sk-block {
-    overflow: hidden;
-    border-radius: var(--radius-control);
-    background-color: var(--sk-base);
-    background-image: linear-gradient(
-      90deg,
-      var(--sk-base) 0%,
-      var(--sk-highlight) 50%,
-      var(--sk-base) 100%
-    );
-    background-size: 200% 100%;
-    animation: sk-shimmer 1.4s ease-in-out infinite;
-  }
-}
-
-@keyframes sk-shimmer {
-  0% {
-    background-position: 150% 0;
-  }
-  100% {
-    background-position: -50% 0;
-  }
 }
 
 .marquee-mask {
@@ -630,7 +526,6 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .sk-block,
   .marquee-track {
     animation: none !important;
   }

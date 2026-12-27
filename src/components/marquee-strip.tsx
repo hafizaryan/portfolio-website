@@ -60,7 +60,7 @@ export function MarqueeStrip() {
       <div
         role="region"
         aria-label={t("title")}
-        className="sticky top-0 z-50 border-y border-rule-subtle bg-surface/85 backdrop-blur-md select-none"
+        className="sticky top-0 z-50 border-y border-rule-subtle bg-surface select-none"
       >
         <div className="marquee-mask relative overflow-hidden py-3.5">
           <div className="marquee-track flex w-max">

@@ -1,4 +1,6 @@
 import { useTranslations } from "next-intl";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
 import { MotionReveal } from "./motion-reveal";
 import { NameHighlight } from "./name-highlight";
 import { CountUp } from "./count-up";
@@ -15,24 +17,20 @@ export function About() {
     >
       <div className="grid gap-10 md:grid-cols-[0.25fr_0.75fr] md:items-start md:gap-16">
         <MotionReveal>
-          <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-            {t("title")}
-          </h2>
+          <Heading level={2}>{t("title")}</Heading>
         </MotionReveal>
 
         <div>
-          <MotionReveal
-            as="p"
-            delay={0.08}
-            className="text-base font-medium leading-7 text-ink md:text-lg"
-          >
-            {t.rich("intro", {
-              name: (chunks) => <NameHighlight>{chunks}</NameHighlight>,
-            })}
+          <MotionReveal delay={0.08}>
+            <Text as="p" type="large" color="primary">
+              {t.rich("intro", {
+                name: (chunks) => <NameHighlight>{chunks}</NameHighlight>,
+              })}
+            </Text>
           </MotionReveal>
-          <p className="mt-4 text-base leading-7 text-muted">
+          <Text as="p" type="body" color="secondary" className="mt-4">
             {t("focus")}
-          </p>
+          </Text>
 
           <dl className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
             {HIGHLIGHT_KEYS.map((key, i) => (
@@ -41,13 +39,17 @@ export function About() {
                 delay={0.16 + i * 0.06}
                 className="border-t border-rule pt-4"
               >
-                <dt className="text-base font-semibold tracking-tight text-ink md:text-lg">
-                  {key === "scope" ? t(`highlights.${key}.value`) : (
-                    <CountUp value={t(`highlights.${key}.value`)} />
-                  )}
+                <dt>
+                  <Text type="large">
+                    {key === "scope" ? t(`highlights.${key}.value`) : (
+                      <CountUp value={t(`highlights.${key}.value`)} />
+                    )}
+                  </Text>
                 </dt>
-                <dd className="mt-1 text-xs text-muted md:text-sm">
-                  {t(`highlights.${key}.label`)}
+                <dd className="mt-1">
+                  <Text type="supporting" color="secondary">
+                    {t(`highlights.${key}.label`)}
+                  </Text>
                 </dd>
               </MotionReveal>
             ))}

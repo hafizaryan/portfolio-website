@@ -67,8 +67,10 @@
   "projects": {
     "title": "Projects",
     "lead": "A few things I've built, from idea to production.",
-    "repo": "Repo",
-    "demo": "Demo",
+    "repo": "Source code",
+    "demo": "Live demo",
+    "internalSystem": "Internal system",
+    "privateRepo": "Private repository",
     "viewMoreGithub": "View More Projects on GitHub",
     "foodinary": {
       "name": "Foodinary",

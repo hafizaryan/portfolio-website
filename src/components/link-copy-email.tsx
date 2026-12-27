@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { IconButton } from "@astryxdesign/core/IconButton";
 
 export function LinkCopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -30,18 +31,20 @@ export function LinkCopyEmail({ email }: { email: string }) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={handleCopy}
-        data-copied={copied ? "true" : "false"}
-        aria-label="Copy email address"
-        className="link-copy-btn"
-      >
-        <i
-          className={copied ? "fa-solid fa-check" : "fa-regular fa-copy"}
-          aria-hidden="true"
+      <span className="link-copy-btn">
+        <IconButton
+          variant="ghost"
+          size="sm"
+          onClick={handleCopy}
+          label="Copy email address"
+          icon={
+            <i
+              className={copied ? "fa-solid fa-check" : "fa-regular fa-copy"}
+              aria-hidden="true"
+            />
+          }
         />
-      </button>
+      </span>
       <div
         className="link-toast"
         role="status"

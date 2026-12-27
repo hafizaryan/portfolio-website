@@ -10,7 +10,10 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@astryxdesign/core": "0.7.36",
+    "@astryxdesign/theme-neutral": "0.7.36",
     "@fortawesome/fontawesome-free": "6.7.2",
+    "@stylexjs/stylex": "0.19.2",
     "devicon": "2.18.0",
     "motion": "^14.14.0",
     "next": "^15.5.4",
@@ -19,6 +22,7 @@
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.36",
     "@tailwindcss/postcss": "^4.1.13",
     "@types/node": "^22.10.0",
     "@types/react": "^19.1.0",
