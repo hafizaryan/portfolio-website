@@ -120,19 +120,17 @@ body {
 }
 
 .hero-silhouette {
-  /* The visible portrait begins 12.06% down the square PNG. */
-  width: calc((95svh - var(--hero-nav-bottom)) / 0.879375);
+  /* Mobile-first: scale portrait to fill the lower poster below the text block without dead space or CTA overlap. */
+  width: min(132vw, max(19rem, calc((100svh - 19.5rem) / 0.879375)));
 }
 
 @media (min-width: 768px) {
   .hero-poster {
     --hero-nav-bottom: calc(1rem + 50px);
   }
-}
 
-@media (max-width: 767px) {
-  .hero-silhouette-wrap {
-    left: 12%;
+  .hero-silhouette {
+    width: calc((95svh - var(--hero-nav-bottom)) / 0.879375);
   }
 }
 
@@ -210,6 +208,10 @@ body {
   color: var(--ink);
 }
 
+#recommendations .astryx-carousel-scroller {
+  align-items: stretch;
+}
+
 .projects-section {
   width: 100%;
   position: relative;
@@ -226,37 +228,6 @@ body {
   max-width: 1056px;
   margin-inline: auto;
   margin-bottom: clamp(1rem, 4svh, 2.5rem);
-}
-
-/* Functional progress indicator: quiet counter over a 1px neutral rail. */
-.project-progress {
-  display: none;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  flex: none;
-}
-
-.project-progress-rail {
-  display: block;
-  width: 7rem;
-  height: 1px;
-  background-color: var(--rule);
-  overflow: hidden;
-}
-
-.project-progress-fill {
-  display: block;
-  height: 100%;
-  background-color: var(--accent);
-  transform-origin: left center;
-  transition: transform 300ms var(--ease-out);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-progress-fill {
-    transition: none;
-  }
 }
 
 /* Quiet index sits above the title, not boxed. */
@@ -392,10 +363,6 @@ body {
   .project-header,
   .project-viewport {
     width: calc(100% - 4rem);
-  }
-
-  .project-progress {
-    display: flex;
   }
 
   .project-track {

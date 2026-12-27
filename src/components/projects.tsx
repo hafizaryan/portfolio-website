@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
@@ -167,8 +167,6 @@ const projects: Project[] = [
 export function Projects() {
   const t = useTranslations("projects");
   const galleryRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const gallery = galleryRef.current;
@@ -180,35 +178,16 @@ export function Projects() {
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const mobileQuery = window.matchMedia("(max-width: 767px)");
-    let active = -1;
-    let lastProgress = -1;
     let frame = 0;
-
-    const reportProgress = (ratio: number) => {
-      const rounded = Math.round(ratio * 200) / 200;
-      if (rounded === lastProgress) return;
-      lastProgress = rounded;
-      setProgress(rounded);
-    };
-
-    const setActive = (next: number) => {
-      if (next === active) return;
-      active = next;
-      setActiveIndex(next);
-      cards.forEach((card, i) => card.toggleAttribute("data-active", i === next));
-    };
 
     const updateStack = () => {
       frame = 0;
       if (mobileQuery.matches) return;
 
       const allowMotion = motionQuery.matches;
-      let front = 0;
 
       cards.forEach((card, i) => {
         const rect = card.getBoundingClientRect();
-        const stickyTop = Number.parseFloat(getComputedStyle(card).top) || 88;
-        if (rect.top <= stickyTop + 40) front = i;
 
         if (!allowMotion) {
           card.style.setProperty("--stack-depth", "0");
@@ -230,10 +209,6 @@ export function Projects() {
         }
         card.style.setProperty("--stack-depth", Math.min(3, depth).toFixed(3));
       });
-
-      const clampedFront = Math.min(front, projects.length - 1);
-      setActive(front);
-      reportProgress(projects.length > 1 ? clampedFront / (projects.length - 1) : 0);
     };
 
     const scheduleStack = () => {
@@ -241,40 +216,25 @@ export function Projects() {
       frame = window.requestAnimationFrame(updateStack);
     };
 
-    const trackMobileActive = () => {
+    const clearMobileStack = () => {
       if (!mobileQuery.matches) return;
-      const center = viewport.getBoundingClientRect().left + viewport.clientWidth / 2;
-      let nearest = 0;
-      let best = Infinity;
-      cards.forEach((card, i) => {
-        card.style.removeProperty("--stack-depth");
-        const bounds = card.getBoundingClientRect();
-        const distance = Math.abs(bounds.left + bounds.width / 2 - center);
-        if (distance < best) {
-          best = distance;
-          nearest = i;
-        }
-      });
-      setActive(nearest);
-      reportProgress(cards.length > 1 ? nearest / (cards.length - 1) : 0);
+      cards.forEach((card) => card.style.removeProperty("--stack-depth"));
     };
 
     const onResize = () => {
-      if (mobileQuery.matches) trackMobileActive();
+      if (mobileQuery.matches) clearMobileStack();
       else updateStack();
     };
 
     window.addEventListener("scroll", scheduleStack, { passive: true });
     window.addEventListener("resize", onResize);
     motionQuery.addEventListener("change", onResize);
-    track.addEventListener("scroll", trackMobileActive, { passive: true });
     onResize();
 
     return () => {
       window.removeEventListener("scroll", scheduleStack);
       window.removeEventListener("resize", onResize);
       motionQuery.removeEventListener("change", onResize);
-      track.removeEventListener("scroll", trackMobileActive);
       window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -282,7 +242,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="projects-section scroll-mt-0 py-10 md:py-20"
+      className="projects-section scroll-mt-0 pt-10 pb-6 md:pt-16 md:pb-8"
     >
       <div ref={galleryRef} className="project-gallery">
         <div className="project-stage">
@@ -292,18 +252,6 @@ export function Projects() {
               <Text as="p" type="body" color="secondary">
                 {t("lead")}
               </Text>
-            </div>
-
-            <div className="project-progress" aria-hidden="true">
-              <Text type="supporting" color="secondary" hasTabularNumbers>
-                {pad2(Math.min(activeIndex, projects.length - 1) + 1)} / {pad2(projects.length)}
-              </Text>
-              <span className="project-progress-rail">
-                <span
-                  className="project-progress-fill"
-                  style={{ transform: `scaleX(${Math.max(0.0001, progress)})` }}
-                />
-              </span>
             </div>
           </div>
 
