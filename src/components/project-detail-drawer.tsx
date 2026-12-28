@@ -13,12 +13,12 @@ export type ProjectKey = "aurora" | "foodinary" | "daisy" | "lab" | "sitaris";
 export type ProjectItem = {
   key: ProjectKey;
   year: string;
-  featured?: boolean;
   browserFrame?: boolean;
   repo?: string;
   demo?: string;
   accessNote?: "internalSystem" | "privateRepo";
   image?: string;
+  mockupImage?: string;
   tags: string[];
 };
 

@@ -2,9 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { MotionReveal } from "./motion-reveal";
@@ -120,15 +118,14 @@ const tagIcons: Record<string, ReactNode> = {
   ),
 };
 
-// Ordered to spotlight flagship visual & live-demo work first.
 const PROJECTS: ProjectItem[] = [
   {
     key: "aurora",
     year: "2025",
-    featured: true,
     browserFrame: true,
     accessNote: "internalSystem",
     image: "/projects/aurora.webp",
+    mockupImage: "/projects/aurora-mockup.webp",
     tags: ["Vue 3", "FastAPI", "MediaPipe", "Docker"],
   },
   {
@@ -137,6 +134,7 @@ const PROJECTS: ProjectItem[] = [
     repo: "https://github.com/foodinary-project",
     demo: "https://foodinary.vercel.app/",
     image: "/projects/foodinary.webp",
+    mockupImage: "/projects/foodinary-mockup.webp",
     tags: ["React", "FastAPI", "TensorFlow", "Cloud Run"],
   },
   {
@@ -145,6 +143,7 @@ const PROJECTS: ProjectItem[] = [
     repo: "https://github.com/daisy-team",
     demo: "https://daisy-ai-system.vercel.app/",
     image: "/projects/daisy.webp",
+    mockupImage: "/projects/daisy-mockup.webp",
     tags: ["Mobile", "TFLite", "FastAPI", "Computer Vision"],
   },
   {
@@ -153,6 +152,7 @@ const PROJECTS: ProjectItem[] = [
     browserFrame: true,
     accessNote: "privateRepo",
     image: "/projects/ilmis-sso.webp",
+    mockupImage: "/projects/ilmis-sso-mockup.webp",
     tags: ["PHP", "CodeIgniter", "MySQL", "RBAC Architecture"],
   },
   {
@@ -161,19 +161,80 @@ const PROJECTS: ProjectItem[] = [
     browserFrame: true,
     repo: "https://github.com/hafizaryan/sistem-informasi-inventaris-laboratorium",
     image: "/projects/sitaris.webp",
+    mockupImage: "/projects/sitaris-mockup.webp",
     tags: ["PHP", "CodeIgniter 4", "MySQL"],
   },
 ];
 
+const CaseStudyIcon = () => (
+  <svg
+    width={17}
+    height={17}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0"
+    aria-hidden="true"
+  >
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5" />
+    <path d="M9 13h6" />
+    <path d="M9 17h4" />
+  </svg>
+);
+
 const ArrowUpRightIcon = () => (
-  <svg {...svgProps} width={14} height={14}>
+  <svg
+    width={15}
+    height={15}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.9}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0 transition-transform duration-200 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5"
+    aria-hidden="true"
+  >
     <path d="M7 17 17 7M9 7h8v8" />
   </svg>
 );
 
-const GitHubIcon = () => (
-  <svg {...svgProps} width={15} height={15}>
-    <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C5.3 1.6 4.1 2 4.1 2a5 5 0 0 0-.1 3.7 5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22" />
+const GitHubMarkIcon = () => (
+  <svg
+    width={17}
+    height={17}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="shrink-0"
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+    />
+  </svg>
+);
+
+const LockIcon = () => (
+  <svg
+    width={14}
+    height={14}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.8}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0"
+    aria-hidden="true"
+  >
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
   </svg>
 );
 
@@ -189,191 +250,97 @@ export function Projects() {
       <MotionReveal>
         <div className="flex flex-col gap-2">
           <Heading level={2}>{t("title")}</Heading>
-          <Text as="p" type="body" color="secondary" className="max-w-[54ch]">
+          <Text as="p" display="block" type="body" color="secondary" className="max-w-[54ch]">
             {t("lead")}
           </Text>
         </div>
       </MotionReveal>
 
       <div className="project-grid mt-8 md:mt-10">
-        {PROJECTS.map((project, index) => {
-          const isFeatured = Boolean(project.featured);
-          const highlights = t.raw(`${project.key}.highlights`) as string[];
-
-          return (
-            <MotionReveal
-              key={project.key}
-              delay={Math.min(index * 0.05, 0.2)}
-              className={isFeatured ? "project-grid-featured" : ""}
-            >
-              <article
-                className={`project-card group h-full ${
-                  isFeatured ? "project-card--featured" : ""
-                }`}
+        {PROJECTS.map((project, index) => (
+          <MotionReveal
+            key={project.key}
+            delay={Math.min(index * 0.05, 0.2)}
+            className="h-full"
+          >
+            <article className="project-card group h-full">
+              <button
+                type="button"
+                onClick={() => setSelected(project)}
+                aria-label={`${t(`${project.key}.name`)} — ${t("viewDetails")}`}
+                className="project-media-stage"
               >
-                <Card padding={0} width="100%" className="h-full">
-                  <div
-                    className={`project-card-shell ${
-                      isFeatured ? "project-card-shell--featured" : ""
-                    }`}
+                <img
+                  src={project.mockupImage ?? project.image}
+                  alt={t(`${project.key}.name`)}
+                  width={1152}
+                  height={864}
+                  loading="eager"
+                  decoding="async"
+                  className="project-media-img h-full w-full object-cover"
+                />
+              </button>
+
+              <div className="project-card-body">
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="group/title block w-fit cursor-pointer text-left"
+                >
+                  <h3 className="project-card-heading transition-colors group-hover/title:text-muted">
+                    {t(`${project.key}.name`)}
+                  </h3>
+                </button>
+                <p className="project-card-desc">
+                  {t(`${project.key}.desc`)}
+                </p>
+              </div>
+
+              <div className="project-action-bar">
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="project-action-link group/action"
+                >
+                  <CaseStudyIcon />
+                  <span>{t("viewDetails")}</span>
+                </button>
+
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-action-link project-action-link--emphasis group/action"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setSelected(project)}
-                      aria-label={`${t(`${project.key}.name`)} — ${t("viewDetails")}`}
-                      className={`project-media-trigger ${
-                        project.browserFrame ? "project-media-frame--browser" : ""
-                      }`}
-                    >
-                      {project.browserFrame && (
-                        <div className="project-browser-bar" aria-hidden="true">
-                          <span className="project-browser-dot" />
-                          <span className="project-browser-dot" />
-                          <span className="project-browser-dot" />
-                        </div>
-                      )}
-                      <div className="project-media-viewport">
-                        {project.image ? (
-                          <img
-                            src={project.image}
-                            alt={t(`${project.key}.name`)}
-                            width={1280}
-                            height={720}
-                            loading="eager"
-                            decoding="async"
-                            className="project-media-img h-full w-full object-cover"
-                          />
-                        ) : (
-                          <i
-                            className="fa-regular fa-image text-3xl opacity-50"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </div>
-                    </button>
+                    <span>{t("demo")}</span>
+                    <ArrowUpRightIcon />
+                  </a>
+                )}
 
-                    <div className="project-card-content">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {isFeatured && (
-                            <span className="inline-flex items-center rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-medium tracking-[0.02em] text-ink-invert">
-                              {t("featured")}
-                            </span>
-                          )}
-                          <Text type="supporting" color="secondary">
-                            {t(`${project.key}.category`)}
-                          </Text>
-                        </div>
-                        <Text
-                          type="supporting"
-                          color="secondary"
-                          hasTabularNumbers
-                        >
-                          {project.year}
-                        </Text>
-                      </div>
-
-                      <div className="mt-3 flex flex-col gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelected(project)}
-                          className="group/title block w-fit cursor-pointer text-left"
-                        >
-                          <Heading
-                            level={3}
-                            className="transition-colors group-hover/title:text-muted"
-                          >
-                            {t(`${project.key}.name`)}
-                          </Heading>
-                        </button>
-                        <Text
-                          as="p"
-                          display="block"
-                          type="body"
-                          color="secondary"
-                        >
-                          {t(`${project.key}.desc`)}
-                        </Text>
-                      </div>
-
-                      {isFeatured && highlights.length > 0 && (
-                        <ul className="mt-4 flex flex-col gap-1.5 border-l-2 border-rule pl-3.5">
-                          {highlights.slice(0, 2).map((point) => (
-                            <li key={point}>
-                              <Text type="supporting" color="secondary">
-                                {point}
-                              </Text>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                          <Badge
-                            key={tag}
-                            variant="neutral"
-                            icon={tagIcons[tag]}
-                            label={tag}
-                          />
-                        ))}
-                      </div>
-
-                      <div className="project-card-footer mt-5 flex flex-wrap items-center justify-between gap-2 pt-4">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Button
-                            variant={project.demo ? "secondary" : "primary"}
-                            size="sm"
-                            onClick={() => setSelected(project)}
-                            label={t("viewDetails")}
-                            icon={<ArrowUpRightIcon />}
-                          />
-                          {project.demo && (
-                            <Button
-                              variant="primary"
-                              size="sm"
-                              href={project.demo}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              label={t("demo")}
-                              icon={<ArrowUpRightIcon />}
-                            />
-                          )}
-                          {project.repo && (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              href={project.repo}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              label={t("repo")}
-                              icon={<GitHubIcon />}
-                            />
-                          )}
-                        </div>
-
-                        {!project.repo && !project.demo && (
-                          <span className="inline-flex items-center gap-1.5 text-muted">
-                            <svg {...svgProps} width={12} height={12}>
-                              <rect x="5" y="11" width="14" height="10" rx="2" />
-                              <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
-                            </svg>
-                            <Text type="supporting" color="secondary">
-                              {t(project.accessNote ?? "privateRepo")}
-                            </Text>
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </article>
-            </MotionReveal>
-          );
-        })}
+                {project.repo ? (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-action-link group/action"
+                  >
+                    <GitHubMarkIcon />
+                    <span>{t("repo")}</span>
+                  </a>
+                ) : (
+                  <span className="project-action-muted">
+                    <LockIcon />
+                    <span>{t(project.accessNote ?? "privateRepo")}</span>
+                  </span>
+                )}
+              </div>
+            </article>
+          </MotionReveal>
+        ))}
       </div>
 
-      <div className="mt-8 flex justify-center md:mt-10">
+      <div className="mt-10 flex justify-center md:mt-12">
         <Button
           variant="secondary"
           size="md"
@@ -381,7 +348,7 @@ export function Projects() {
           target="_blank"
           rel="noopener noreferrer"
           label={t("viewMoreGithub")}
-          icon={<GitHubIcon />}
+          icon={<GitHubMarkIcon />}
         />
       </div>
 
