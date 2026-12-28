@@ -72,6 +72,10 @@ export function SmoothScroll() {
         lerp: 0.16,
         smoothWheel: true,
         wheelMultiplier: 1.2,
+        syncTouch: true,
+        syncTouchLerp: 0.1,
+        touchMultiplier: 1.1,
+        gestureOrientation: "vertical",
         allowNestedScroll: true,
       });
       document.addEventListener("click", handleAnchorClick);
