@@ -48,9 +48,6 @@ export async function LocaleHome({ locale }: { locale: string }) {
             <Projects />
             <Skills />
             <Recommendations />
-            {/* Anchor sentinel: #contact can't live on the fixed footer, so
-                scrolling here reveals the unified Contact + Footer curtain. */}
-            <div id="contact" className="h-px" aria-hidden="true" />
           </div>
         </main>
         <Footer />

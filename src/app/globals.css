@@ -79,7 +79,6 @@ body {
 .site-content {
   position: relative;
   z-index: 20;
-  margin-bottom: var(--footer-height, 0px);
   background-color: var(--base);
 }
 
@@ -165,11 +164,6 @@ body {
 .site-footer {
   background-color: var(--ink);
   color: var(--ink-invert);
-}
-
-.site-footer[data-footer-in-flow] {
-  position: static;
-  z-index: auto;
 }
 
 .site-footer .text-muted {
