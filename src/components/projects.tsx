@@ -8,8 +8,6 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Badge } from "@astryxdesign/core/Badge";
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
-
 const svgProps = {
   width: 13,
   height: 13,
@@ -178,64 +176,99 @@ export function Projects() {
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const mobileQuery = window.matchMedia("(max-width: 767px)");
-    let frame = 0;
+    let stickyTops: number[] = [];
+    let cardHeights: number[] = [];
+    const lastDepths = cards.map(() => "");
+
+    const readLayout = () => {
+      stickyTops = cards.map(
+        (card) => Number.parseFloat(getComputedStyle(card).top) || 88,
+      );
+      // offsetHeight is unaffected by CSS transform: scale(), preventing
+      // getBoundingClientRect() height/bottom feedback oscillation.
+      cardHeights = cards.map((card) => card.offsetHeight || 400);
+    };
 
     const updateStack = () => {
-      frame = 0;
       if (mobileQuery.matches) return;
 
       const allowMotion = motionQuery.matches;
+      if (!allowMotion) {
+        cards.forEach((card, i) => {
+          if (lastDepths[i] !== "0") {
+            lastDepths[i] = "0";
+            card.style.setProperty("--stack-depth", "0");
+          }
+        });
+        return;
+      }
+
+      // Skip work when the gallery is far outside the viewport.
+      const galleryRect = gallery.getBoundingClientRect();
+      if (galleryRect.bottom < -200 || galleryRect.top > window.innerHeight + 200) {
+        return;
+      }
+
+      // Batch all top reads (immune to scale because transform-origin is top).
+      const tops = cards.map((card) => card.getBoundingClientRect().top);
+      const depths = cards.map((_, i) => {
+        const nextTop = tops[i + 1];
+        if (nextTop === undefined) return 0;
+
+        const height = cardHeights[i] || 400;
+        const unscaledBottom = tops[i] + height;
+        const span = Math.max(1, height * 0.85);
+        let depth = Math.max(0, Math.min(1, (unscaledBottom - nextTop) / span));
+
+        // Continuous ramp for deeper cards (avoids abrupt step jumps).
+        for (let j = i + 2; j < cards.length; j++) {
+          const laterSpan = Math.max(1, (cardHeights[j] || 400) * 0.85);
+          const laterSticky = stickyTops[j] ?? 88;
+          const laterProgress = Math.max(
+            0,
+            Math.min(1, (laterSticky + laterSpan - tops[j]) / laterSpan),
+          );
+          depth += laterProgress * 0.6;
+        }
+
+        return Math.min(3, depth);
+      });
 
       cards.forEach((card, i) => {
-        const rect = card.getBoundingClientRect();
-
-        if (!allowMotion) {
-          card.style.setProperty("--stack-depth", "0");
-          return;
+        const next = depths[i].toFixed(3);
+        if (lastDepths[i] !== next) {
+          lastDepths[i] = next;
+          card.style.setProperty("--stack-depth", next);
         }
-
-        let depth = 0;
-        const nextCard = cards[i + 1];
-        if (nextCard) {
-          const nextTop = nextCard.getBoundingClientRect().top;
-          const span = Math.max(1, rect.height * 0.85);
-          const cover = Math.max(0, Math.min(1, (rect.bottom - nextTop) / span));
-          depth = cover;
-          for (let j = i + 2; j < cards.length; j++) {
-            const laterTop = cards[j].getBoundingClientRect().top;
-            const laterSticky = Number.parseFloat(getComputedStyle(cards[j]).top) || 88;
-            if (laterTop <= laterSticky + 40) depth += 0.6;
-          }
-        }
-        card.style.setProperty("--stack-depth", Math.min(3, depth).toFixed(3));
       });
-    };
-
-    const scheduleStack = () => {
-      if (frame || mobileQuery.matches) return;
-      frame = window.requestAnimationFrame(updateStack);
     };
 
     const clearMobileStack = () => {
       if (!mobileQuery.matches) return;
-      cards.forEach((card) => card.style.removeProperty("--stack-depth"));
+      cards.forEach((card, i) => {
+        lastDepths[i] = "";
+        card.style.removeProperty("--stack-depth");
+      });
     };
 
     const onResize = () => {
-      if (mobileQuery.matches) clearMobileStack();
-      else updateStack();
+      if (mobileQuery.matches) {
+        clearMobileStack();
+      } else {
+        readLayout();
+        updateStack();
+      }
     };
 
-    window.addEventListener("scroll", scheduleStack, { passive: true });
+    window.addEventListener("scroll", updateStack, { passive: true });
     window.addEventListener("resize", onResize);
     motionQuery.addEventListener("change", onResize);
     onResize();
 
     return () => {
-      window.removeEventListener("scroll", scheduleStack);
+      window.removeEventListener("scroll", updateStack);
       window.removeEventListener("resize", onResize);
       motionQuery.removeEventListener("change", onResize);
-      window.cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -267,9 +300,6 @@ export function Projects() {
                     <div className="project-card-inner">
                       <div className="project-card-content">
                         <div className="project-card-header">
-                          <Text type="supporting" color="secondary" hasTabularNumbers>
-                            {pad2(i + 1)}
-                          </Text>
                           <Heading level={3}>{t(`${p.key}.name`)}</Heading>
                         </div>
 
@@ -325,7 +355,7 @@ export function Projects() {
                             alt={t(`${p.key}.name`)}
                             width={1280}
                             height={720}
-                            loading="lazy"
+                            loading="eager"
                             decoding="async"
                             className="h-full w-full object-cover"
                           />

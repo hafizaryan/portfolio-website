@@ -25,10 +25,10 @@ export function MarqueeStrip() {
       { threshold: 0 },
     );
     observer.observe(sentinel);
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
       setMarqueeStuck(false);
     };
   }, []);

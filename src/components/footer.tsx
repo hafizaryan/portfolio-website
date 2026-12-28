@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, m } from "motion/react";
@@ -19,64 +19,35 @@ export function Footer() {
   const hero = useTranslations("hero");
   const contact = useTranslations("contact");
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const footerRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const footer = footerRef.current;
-    if (!footer) return;
-
-    const updateHeight = () => {
-      const height = Math.ceil(footer.getBoundingClientRect().height);
-      const fits = height <= window.innerHeight;
-      footer.toggleAttribute("data-footer-in-flow", !fits);
-      document.documentElement.style.setProperty(
-        "--footer-height",
-        fits ? `${height}px` : "0px",
-      );
-    };
-
-    updateHeight();
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(footer);
-    window.addEventListener("resize", updateHeight);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateHeight);
-      document.documentElement.style.removeProperty("--footer-height");
-    };
-  }, []);
 
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>("#top");
     if (!hero) return;
 
-    const updateVisibility = () => {
-      setShowBackToTop(window.scrollY > hero.offsetTop + hero.offsetHeight);
+    let heroBottom = 0;
+    const measure = () => {
+      heroBottom = hero.offsetTop + hero.offsetHeight;
+      setShowBackToTop(window.scrollY > heroBottom);
     };
 
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility);
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > heroBottom);
+    };
+
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
     return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 
   return (
     <>
       <footer
-        ref={footerRef}
-        className="site-footer fixed inset-x-0 bottom-0 z-10 w-full border-t border-ink-invert/15"
-        onFocus={(event) => {
-          const footer = event.currentTarget;
-          if (!event.target.matches(":focus-visible") || footer.hasAttribute("data-footer-in-flow")) return;
-          const content = footer.previousElementSibling;
-          if (content && content.getBoundingClientRect().bottom > event.target.getBoundingClientRect().top) {
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
-          }
-        }}
+        id="contact"
+        className="site-footer relative z-20 w-full border-t border-ink-invert/15"
       >
         <AstryxProvider mode="dark">
           <div className="mx-auto max-w-[1120px] px-5 pt-8 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:px-8 md:pt-12 md:pb-8">

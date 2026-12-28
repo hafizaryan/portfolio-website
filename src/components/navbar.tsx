@@ -29,7 +29,9 @@ export function Navbar() {
   // Scroll-spy: tandai link yang section-nya sedang lewat garis navbar.
   useEffect(() => {
     const ids = links.map((l) => l.href.slice(1));
-    const onScroll = () => {
+    let rafId = 0;
+    const measure = () => {
+      rafId = 0;
       const y = 140; // posisi garis navbar + scroll offset
       let current = "";
       for (const id of ids) {
@@ -38,12 +40,17 @@ export function Navbar() {
       }
       setActive(current);
     };
-    onScroll();
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(measure);
+    };
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.cancelAnimationFrame(rafId);
     };
   }, []);
 

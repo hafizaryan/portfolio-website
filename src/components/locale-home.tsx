@@ -11,6 +11,7 @@ import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Recommendations } from "@/components/recommendations";
 import { Footer } from "@/components/footer";
+import { FooterGlow } from "@/components/footer-glow";
 import { MobileDock } from "@/components/mobile-dock";
 import { MotionProvider } from "@/components/motion-provider";
 import { buildProfileJsonLd } from "@/i18n/metadata";
@@ -48,12 +49,10 @@ export async function LocaleHome({ locale }: { locale: string }) {
             <Projects />
             <Skills />
             <Recommendations />
-            {/* Anchor sentinel: #contact can't live on the fixed footer, so
-                scrolling here reveals the unified Contact + Footer curtain. */}
-            <div id="contact" className="h-px" aria-hidden="true" />
           </div>
         </main>
         <Footer />
+        <FooterGlow />
         <MobileDock />
       </MotionProvider>
     </NextIntlClientProvider>

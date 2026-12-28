@@ -7,6 +7,7 @@ const SHOW_SCROLL_THRESHOLD = 120;
 
 let hidden = false;
 let marqueeStuck = false;
+let scrollLocked = false;
 let lastY = 0;
 let delta = 0;
 const listeners = new Set<() => void>();
@@ -32,8 +33,22 @@ export function setMarqueeStuck(next: boolean) {
   notifyStuck();
 }
 
+export function setNavbarScrollLock(locked: boolean) {
+  scrollLocked = locked;
+  if (typeof window !== "undefined") {
+    lastY = Math.max(window.scrollY, 0);
+    delta = 0;
+  }
+}
+
 function onScroll() {
   const currentY = Math.max(window.scrollY, 0);
+
+  if (scrollLocked) {
+    lastY = currentY;
+    delta = 0;
+    return;
+  }
 
   if (currentY <= 0) {
     delta = 0;
