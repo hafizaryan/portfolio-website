@@ -51,16 +51,22 @@ export function Footer() {
     const hero = document.querySelector<HTMLElement>("#top");
     if (!hero) return;
 
-    const updateVisibility = () => {
-      setShowBackToTop(window.scrollY > hero.offsetTop + hero.offsetHeight);
+    let heroBottom = 0;
+    const measure = () => {
+      heroBottom = hero.offsetTop + hero.offsetHeight;
+      setShowBackToTop(window.scrollY > heroBottom);
     };
 
-    updateVisibility();
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility);
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > heroBottom);
+    };
+
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
     return () => {
-      window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 

@@ -180,6 +180,7 @@ export function Projects() {
     const mobileQuery = window.matchMedia("(max-width: 767px)");
     let frame = 0;
     let stickyTops: number[] = [];
+    const lastDepths = cards.map(() => "");
 
     const readStickyTops = () => {
       stickyTops = cards.map(
@@ -193,7 +194,18 @@ export function Projects() {
 
       const allowMotion = motionQuery.matches;
       if (!allowMotion) {
-        cards.forEach((card) => card.style.setProperty("--stack-depth", "0"));
+        cards.forEach((card, i) => {
+          if (lastDepths[i] !== "0") {
+            lastDepths[i] = "0";
+            card.style.setProperty("--stack-depth", "0");
+          }
+        });
+        return;
+      }
+
+      // Skip work when the gallery is far outside the viewport.
+      const galleryRect = gallery.getBoundingClientRect();
+      if (galleryRect.bottom < -200 || galleryRect.top > window.innerHeight + 200) {
         return;
       }
 
@@ -213,7 +225,11 @@ export function Projects() {
       });
 
       cards.forEach((card, i) => {
-        card.style.setProperty("--stack-depth", depths[i].toFixed(3));
+        const next = depths[i].toFixed(3);
+        if (lastDepths[i] !== next) {
+          lastDepths[i] = next;
+          card.style.setProperty("--stack-depth", next);
+        }
       });
     };
 

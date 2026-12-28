@@ -62,7 +62,9 @@ export function MobileDock() {
   // Scroll-spy: section aktif = section terakhir yang top-nya sudah melewati
   // ~40% tinggi layar. Di dasar halaman, Contact selalu aktif.
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+    const measure = () => {
+      rafId = 0;
       const line = Math.min(180, window.innerHeight * 0.22);
       let current = "";
       for (const id of ids) {
@@ -77,12 +79,17 @@ export function MobileDock() {
       if (atBottom) current = "contact";
       setActive(current);
     };
-    onScroll();
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(measure);
+    };
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.cancelAnimationFrame(rafId);
     };
   }, []);
 
