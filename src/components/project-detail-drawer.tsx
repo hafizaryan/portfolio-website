@@ -9,11 +9,9 @@ import { Layout, LayoutContent, LayoutFooter } from "@astryxdesign/core/Layout";
 import { Text } from "@astryxdesign/core/Text";
 
 export type ProjectKey = "aurora" | "foodinary" | "daisy" | "lab" | "sitaris";
-export type ProjectCategory = "ai" | "web";
 
 export type ProjectItem = {
   key: ProjectKey;
-  category: ProjectCategory;
   year: string;
   featured?: boolean;
   browserFrame?: boolean;

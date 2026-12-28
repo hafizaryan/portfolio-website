@@ -6,15 +6,10 @@ import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
 import { Heading } from "@astryxdesign/core/Heading";
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@astryxdesign/core/SegmentedControl";
 import { Text } from "@astryxdesign/core/Text";
 import { MotionReveal } from "./motion-reveal";
 import {
   ProjectDetailDrawer,
-  type ProjectCategory,
   type ProjectItem,
 } from "./project-detail-drawer";
 
@@ -129,7 +124,6 @@ const tagIcons: Record<string, ReactNode> = {
 const PROJECTS: ProjectItem[] = [
   {
     key: "aurora",
-    category: "ai",
     year: "2025",
     featured: true,
     browserFrame: true,
@@ -139,7 +133,6 @@ const PROJECTS: ProjectItem[] = [
   },
   {
     key: "foodinary",
-    category: "ai",
     year: "2025",
     repo: "https://github.com/foodinary-project",
     demo: "https://foodinary.vercel.app/",
@@ -148,7 +141,6 @@ const PROJECTS: ProjectItem[] = [
   },
   {
     key: "daisy",
-    category: "ai",
     year: "2024",
     repo: "https://github.com/daisy-team",
     demo: "https://daisy-ai-system.vercel.app/",
@@ -157,7 +149,6 @@ const PROJECTS: ProjectItem[] = [
   },
   {
     key: "lab",
-    category: "web",
     year: "2025",
     browserFrame: true,
     accessNote: "privateRepo",
@@ -166,7 +157,6 @@ const PROJECTS: ProjectItem[] = [
   },
   {
     key: "sitaris",
-    category: "web",
     year: "2023",
     browserFrame: true,
     repo: "https://github.com/hafizaryan/sistem-informasi-inventaris-laboratorium",
@@ -174,8 +164,6 @@ const PROJECTS: ProjectItem[] = [
     tags: ["PHP", "CodeIgniter 4", "MySQL"],
   },
 ];
-
-type FilterValue = "all" | ProjectCategory;
 
 const ArrowUpRightIcon = () => (
   <svg {...svgProps} width={14} height={14}>
@@ -191,42 +179,25 @@ const GitHubIcon = () => (
 
 export function Projects() {
   const t = useTranslations("projects");
-  const [filter, setFilter] = useState<FilterValue>("all");
   const [selected, setSelected] = useState<ProjectItem | null>(null);
-
-  const visibleProjects =
-    filter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === filter);
 
   return (
     <section
       id="projects"
       className="projects-section mx-auto max-w-[1120px] scroll-mt-0 px-5 py-10 md:px-8 md:py-16"
     >
-      <MotionReveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <MotionReveal>
         <div className="flex flex-col gap-2">
           <Heading level={2}>{t("title")}</Heading>
           <Text as="p" type="body" color="secondary" className="max-w-[54ch]">
             {t("lead")}
           </Text>
         </div>
-
-        <SegmentedControl
-          value={filter}
-          onChange={(next) => setFilter(next as FilterValue)}
-          label={t("filterLabel")}
-          size="sm"
-        >
-          <SegmentedControlItem value="all" label={t("filters.all")} />
-          <SegmentedControlItem value="ai" label={t("filters.ai")} />
-          <SegmentedControlItem value="web" label={t("filters.web")} />
-        </SegmentedControl>
       </MotionReveal>
 
       <div className="project-grid mt-8 md:mt-10">
-        {visibleProjects.map((project, index) => {
-          const isFeatured = Boolean(project.featured && filter === "all");
+        {PROJECTS.map((project, index) => {
+          const isFeatured = Boolean(project.featured);
           const highlights = t.raw(`${project.key}.highlights`) as string[];
 
           return (

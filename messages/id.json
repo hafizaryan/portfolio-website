@@ -76,12 +76,6 @@
     "internalSystem": "Sistem internal",
     "privateRepo": "Repositori privat",
     "viewMoreGithub": "Lihat Proyek Lainnya di GitHub",
-    "filterLabel": "Filter proyek berdasarkan kategori",
-    "filters": {
-      "all": "Semua",
-      "ai": "AI & CV",
-      "web": "Sistem Web"
-    },
     "drawer": {
       "role": "Peran",
       "context": "Konteks",

@@ -76,12 +76,6 @@
     "internalSystem": "Internal system",
     "privateRepo": "Private repository",
     "viewMoreGithub": "View More Projects on GitHub",
-    "filterLabel": "Filter projects by category",
-    "filters": {
-      "all": "All",
-      "ai": "AI & CV",
-      "web": "Web Systems"
-    },
     "drawer": {
       "role": "Role",
       "context": "Context",
