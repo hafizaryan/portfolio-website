@@ -43,10 +43,10 @@ export async function LocaleHome({ locale }: { locale: string }) {
           <MarqueeStrip />
           <div className="hero-curtain">
             <About />
+            <Projects />
             <Experience />
             <Education />
             <Bootcamp />
-            <Projects />
             <Skills />
             <Recommendations />
           </div>

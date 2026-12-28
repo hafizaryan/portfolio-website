@@ -53,7 +53,7 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-const ids = ["about", "experience", "education", "projects", "contact"];
+const ids = ["about", "projects", "experience", "education", "contact"];
 
 export function MobileDock() {
   const t = useTranslations("nav");

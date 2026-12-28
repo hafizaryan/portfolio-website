@@ -68,31 +68,90 @@
   },
   "projects": {
     "title": "Proyek",
-    "lead": "Beberapa yang pernah saya bangun, dari ide sampai produksi.",
+    "lead": "Pilihan aplikasi web, cloud, dan computer vision yang saya bangun dari konsep hingga produksi.",
+    "featured": "Unggulan",
     "repo": "Kode sumber",
     "demo": "Demo langsung",
+    "viewDetails": "Studi kasus",
     "internalSystem": "Sistem internal",
     "privateRepo": "Repositori privat",
     "viewMoreGithub": "Lihat Proyek Lainnya di GitHub",
-    "foodinary": {
-      "name": "Foodinary",
-      "desc": "Aplikasi web yang mengenali masakan dari foto dan memandu Anda memasak makanan Indonesia di rumah."
-    },
-    "daisy": {
-      "name": "Daisy",
-      "desc": "Aplikasi mobile yang mengenali masalah kulit umum dari foto dan memberi saran perawatan."
-    },
-    "lab": {
-      "name": "Sistem Manajemen Laboratorium",
-      "desc": "Aplikasi web, dibuat sebagai proyek tesis, yang membuat administrasi dan penjadwalan laboratorium akademik lebih mudah dijalankan."
+    "drawer": {
+      "role": "Peran",
+      "context": "Konteks",
+      "year": "Tahun",
+      "access": "Akses",
+      "accessLive": "Live & Open Source",
+      "accessPublic": "Open Source",
+      "problemTitle": "Tantangan",
+      "highlightsTitle": "Sorotan Teknis",
+      "techStack": "Teknologi",
+      "privateNote": "Kode sumber dan deployment langsung dibatasi untuk privasi organisasi."
     },
     "aurora": {
       "name": "Aurora Liveness Detection",
-      "desc": "Aplikasi web yang memastikan ada orang sungguhan di depan kamera, bukan foto atau video, dengan analisis liveness wajah yang berjalan sepenuhnya di browser."
+      "category": "AI & Computer Vision",
+      "role": "Full-Stack Developer",
+      "context": "Sistem Verifikasi Internal",
+      "desc": "Aplikasi web yang memastikan ada orang sungguhan di depan kamera, bukan foto atau video, dengan analisis liveness wajah yang berjalan sepenuhnya di browser.",
+      "problem": "Verifikasi identitas jarak jauh rentan terhadap spoofing menggunakan foto atau rekaman video, sedangkan pengiriman stream kamera mentah ke server menambah latensi dan risiko privasi.",
+      "highlights": [
+        "Menjalankan deteksi landmark dan liveness wajah secara real-time langsung di browser menggunakan MediaPipe.",
+        "Alur pemindaian terpandu dengan panduan oval serta pengecekan kacamata dan masker untuk menjaga akurasi verifikasi.",
+        "Backend verifikasi FastAPI yang dikemas dalam Docker agar deployment internal konsisten dan terisolasi."
+      ]
+    },
+    "foodinary": {
+      "name": "Foodinary",
+      "category": "Aplikasi Web AI",
+      "role": "Full-Stack & Cloud Developer",
+      "context": "Proyek Capstone",
+      "desc": "Aplikasi web yang mengenali masakan dari foto dan memandu Anda memasak makanan Indonesia di rumah.",
+      "problem": "Banyak orang ingin memasak hidangan tradisional Indonesia dari foto yang dilihat, tetapi tidak mengetahui nama masakan maupun resep autentiknya.",
+      "highlights": [
+        "Pengenalan hidangan dari foto berbasis model TensorFlow yang disajikan melalui API inferensi FastAPI.",
+        "Antarmuka React responsif yang menghubungkan hasil prediksi ke daftar bahan terstruktur dan panduan memasak.",
+        "Di-deploy sebagai container stateless di Google Cloud Run untuk skalabilitas otomatis dan akses demo publik."
+      ]
+    },
+    "daisy": {
+      "name": "Daisy",
+      "category": "Mobile AI & Cloud",
+      "role": "Team Lead & Cloud Engineer",
+      "context": "Capstone Bangkit Academy",
+      "desc": "Aplikasi mobile yang mengenali masalah kulit umum dari foto dan memberi saran perawatan.",
+      "problem": "Skrining awal kondisi kulit umum sering tertunda karena pengguna belum memiliki panduan cepat yang mudah diakses sebelum berkonsultasi ke dokter.",
+      "highlights": [
+        "Memimpin tim lintas disiplin (mobile, machine learning, cloud) dari perancangan arsitektur hingga peluncuran.",
+        "Mengintegrasikan inferensi computer vision TFLite dengan backend FastAPI untuk rekomendasi perawatan.",
+        "Merancang dan mengelola infrastruktur cloud agar respons API tetap cepat dan stabil."
+      ]
+    },
+    "lab": {
+      "name": "Sistem Manajemen Laboratorium",
+      "category": "Sistem Web · SSO",
+      "role": "Full-Stack Developer",
+      "context": "Skripsi · UIN Suska Riau",
+      "desc": "Aplikasi web, dibuat sebagai proyek skripsi, yang membuat administrasi dan penjadwalan laboratorium akademik lebih mudah dijalankan.",
+      "problem": "Berbagai aplikasi laboratorium kampus sebelumnya memiliki akun terpisah dan penjadwalan manual, sehingga kontrol akses terpecah dan menyulitkan administrasi.",
+      "highlights": [
+        "Membangun ILMIS SSO agar mahasiswa, asisten, dan dosen cukup satu kali login untuk seluruh aplikasi laboratorium.",
+        "Menerapkan Role-Based Access Control (RBAC) granular untuk memisahkan hak akses mahasiswa, asisten, dan admin.",
+        "Memusatkan administrasi serta penjadwalan praktikum di atas arsitektur PHP CodeIgniter dan MySQL."
+      ]
     },
     "sitaris": {
       "name": "Sitaris",
-      "desc": "Aplikasi web untuk mengelola inventaris laboratorium, termasuk peminjaman barang dan pelacakan stok, yang dibangun untuk laboratorium Sistem Informasi UIN Suska Riau."
+      "category": "Sistem Web · Inventaris",
+      "role": "Full-Stack Developer",
+      "context": "Lab Sistem Informasi · UIN Suska Riau",
+      "desc": "Aplikasi web untuk mengelola inventaris laboratorium, termasuk peminjaman barang dan pelacakan stok, yang dibangun untuk laboratorium Sistem Informasi UIN Suska Riau.",
+      "problem": "Pencatatan peralatan secara manual membuat asisten lab kesulitan melacak perangkat yang dipinjam, ketersediaan stok, dan riwayat pengembalian.",
+      "highlights": [
+        "Mendigitalisasi alur peminjaman, pengembalian, serta pemantauan stok aset laboratorium secara real-time.",
+        "Merancang kategorisasi aset dan log riwayat terstruktur menggunakan CodeIgniter 4 dan basis data MySQL.",
+        "Mempercepat kerja harian asisten laboratorium untuk mengecek status barang dalam hitungan detik."
+      ]
     }
   },
   "experience": {

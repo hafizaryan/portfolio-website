@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
-import { Badge } from "@astryxdesign/core/Badge";
+import { MotionReveal } from "./motion-reveal";
+import {
+  ProjectDetailDrawer,
+  type ProjectItem,
+} from "./project-detail-drawer";
 
 const svgProps = {
   width: 13,
@@ -115,285 +118,245 @@ const tagIcons: Record<string, ReactNode> = {
   ),
 };
 
-type ProjectKey = "foodinary" | "daisy" | "lab" | "aurora" | "sitaris";
-
-type Project = {
-  key: ProjectKey;
-  repo?: string;
-  demo?: string;
-  accessNote?: "internalSystem" | "privateRepo";
-  image?: string;
-  tags: string[];
-};
-
-// Ordered newest to oldest.
-const projects: Project[] = [
+const PROJECTS: ProjectItem[] = [
   {
     key: "aurora",
+    year: "2025",
+    browserFrame: true,
     accessNote: "internalSystem",
     image: "/projects/aurora.webp",
+    mockupImage: "/projects/aurora-mockup.webp",
     tags: ["Vue 3", "FastAPI", "MediaPipe", "Docker"],
   },
   {
     key: "foodinary",
+    year: "2025",
     repo: "https://github.com/foodinary-project",
     demo: "https://foodinary.vercel.app/",
     image: "/projects/foodinary.webp",
+    mockupImage: "/projects/foodinary-mockup.webp",
     tags: ["React", "FastAPI", "TensorFlow", "Cloud Run"],
   },
   {
-    key: "lab",
-    accessNote: "privateRepo",
-    image: "/projects/ilmis-sso.webp",
-    tags: ["PHP", "CodeIgniter", "MySQL", "RBAC Architecture"],
-  },
-  {
     key: "daisy",
+    year: "2024",
     repo: "https://github.com/daisy-team",
     demo: "https://daisy-ai-system.vercel.app/",
     image: "/projects/daisy.webp",
+    mockupImage: "/projects/daisy-mockup.webp",
     tags: ["Mobile", "TFLite", "FastAPI", "Computer Vision"],
   },
   {
+    key: "lab",
+    year: "2025",
+    browserFrame: true,
+    accessNote: "privateRepo",
+    image: "/projects/ilmis-sso.webp",
+    mockupImage: "/projects/ilmis-sso-mockup.webp",
+    tags: ["PHP", "CodeIgniter", "MySQL", "RBAC Architecture"],
+  },
+  {
     key: "sitaris",
+    year: "2023",
+    browserFrame: true,
     repo: "https://github.com/hafizaryan/sistem-informasi-inventaris-laboratorium",
     image: "/projects/sitaris.webp",
+    mockupImage: "/projects/sitaris-mockup.webp",
     tags: ["PHP", "CodeIgniter 4", "MySQL"],
   },
 ];
 
+const CaseStudyIcon = () => (
+  <svg
+    width={17}
+    height={17}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0"
+    aria-hidden="true"
+  >
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5" />
+    <path d="M9 13h6" />
+    <path d="M9 17h4" />
+  </svg>
+);
+
+const ArrowUpRightIcon = () => (
+  <svg
+    width={15}
+    height={15}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.9}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0 transition-transform duration-200 group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5"
+    aria-hidden="true"
+  >
+    <path d="M7 17 17 7M9 7h8v8" />
+  </svg>
+);
+
+const GitHubMarkIcon = () => (
+  <svg
+    width={17}
+    height={17}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className="shrink-0"
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+    />
+  </svg>
+);
+
+const LockIcon = () => (
+  <svg
+    width={14}
+    height={14}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.8}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0"
+    aria-hidden="true"
+  >
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+  </svg>
+);
+
 export function Projects() {
   const t = useTranslations("projects");
-  const galleryRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const gallery = galleryRef.current;
-    const viewport = gallery?.querySelector<HTMLElement>(".project-viewport");
-    const track = gallery?.querySelector<HTMLElement>(".project-track");
-    if (!gallery || !viewport || !track) return;
-    const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-card"));
-    if (!cards.length) return;
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    let stickyTops: number[] = [];
-    let cardHeights: number[] = [];
-    const lastDepths = cards.map(() => "");
-
-    const readLayout = () => {
-      stickyTops = cards.map(
-        (card) => Number.parseFloat(getComputedStyle(card).top) || 88,
-      );
-      // offsetHeight is unaffected by CSS transform: scale(), preventing
-      // getBoundingClientRect() height/bottom feedback oscillation.
-      cardHeights = cards.map((card) => card.offsetHeight || 400);
-    };
-
-    const updateStack = () => {
-      if (mobileQuery.matches) return;
-
-      const allowMotion = motionQuery.matches;
-      if (!allowMotion) {
-        cards.forEach((card, i) => {
-          if (lastDepths[i] !== "0") {
-            lastDepths[i] = "0";
-            card.style.setProperty("--stack-depth", "0");
-          }
-        });
-        return;
-      }
-
-      // Skip work when the gallery is far outside the viewport.
-      const galleryRect = gallery.getBoundingClientRect();
-      if (galleryRect.bottom < -200 || galleryRect.top > window.innerHeight + 200) {
-        return;
-      }
-
-      // Batch all top reads (immune to scale because transform-origin is top).
-      const tops = cards.map((card) => card.getBoundingClientRect().top);
-      const depths = cards.map((_, i) => {
-        const nextTop = tops[i + 1];
-        if (nextTop === undefined) return 0;
-
-        const height = cardHeights[i] || 400;
-        const unscaledBottom = tops[i] + height;
-        const span = Math.max(1, height * 0.85);
-        let depth = Math.max(0, Math.min(1, (unscaledBottom - nextTop) / span));
-
-        // Continuous ramp for deeper cards (avoids abrupt step jumps).
-        for (let j = i + 2; j < cards.length; j++) {
-          const laterSpan = Math.max(1, (cardHeights[j] || 400) * 0.85);
-          const laterSticky = stickyTops[j] ?? 88;
-          const laterProgress = Math.max(
-            0,
-            Math.min(1, (laterSticky + laterSpan - tops[j]) / laterSpan),
-          );
-          depth += laterProgress * 0.6;
-        }
-
-        return Math.min(3, depth);
-      });
-
-      cards.forEach((card, i) => {
-        const next = depths[i].toFixed(3);
-        if (lastDepths[i] !== next) {
-          lastDepths[i] = next;
-          card.style.setProperty("--stack-depth", next);
-        }
-      });
-    };
-
-    const clearMobileStack = () => {
-      if (!mobileQuery.matches) return;
-      cards.forEach((card, i) => {
-        lastDepths[i] = "";
-        card.style.removeProperty("--stack-depth");
-      });
-    };
-
-    const onResize = () => {
-      if (mobileQuery.matches) {
-        clearMobileStack();
-      } else {
-        readLayout();
-        updateStack();
-      }
-    };
-
-    window.addEventListener("scroll", updateStack, { passive: true });
-    window.addEventListener("resize", onResize);
-    motionQuery.addEventListener("change", onResize);
-    onResize();
-
-    return () => {
-      window.removeEventListener("scroll", updateStack);
-      window.removeEventListener("resize", onResize);
-      motionQuery.removeEventListener("change", onResize);
-    };
-  }, []);
+  const [selected, setSelected] = useState<ProjectItem | null>(null);
 
   return (
     <section
       id="projects"
-      className="projects-section scroll-mt-0 pt-10 pb-6 md:pt-16 md:pb-8"
+      className="projects-section mx-auto max-w-[1120px] scroll-mt-0 px-5 py-10 md:px-8 md:py-16"
     >
-      <div ref={galleryRef} className="project-gallery">
-        <div className="project-stage">
-          <div className="project-header">
-            <div className="flex flex-col gap-2">
-              <Heading level={2}>{t("title")}</Heading>
-              <Text as="p" type="body" color="secondary">
-                {t("lead")}
-              </Text>
-            </div>
-          </div>
-
-          <div className="project-viewport">
-            <div className="project-track">
-              {projects.map((p, i) => (
-                <article
-                  key={p.key}
-                  style={{ "--stack-index": i } as CSSProperties}
-                  className={`project-card project-card--${p.key}`}
-                >
-                  <Card padding={0} width="100%">
-                    <div className="project-card-inner">
-                      <div className="project-card-content">
-                        <div className="project-card-header">
-                          <Heading level={3}>{t(`${p.key}.name`)}</Heading>
-                        </div>
-
-                        <div className="project-card-body">
-                          <Text as="p" type="body" color="secondary">
-                            {t(`${p.key}.desc`)}
-                          </Text>
-                          <div className="mt-5 flex flex-wrap gap-1.5">
-                            {p.tags.map((tag) => (
-                              <Badge
-                                key={tag}
-                                variant="neutral"
-                                icon={tagIcons[tag]}
-                                label={tag}
-                              />
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="project-card-footer">
-                          {p.repo ? (
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              href={p.repo}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              label={t("repo")}
-                              icon={
-                                <svg {...svgProps} width={15} height={15}>
-                                  <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C5.3 1.6 4.1 2 4.1 2a5 5 0 0 0-.1 3.7 5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22" />
-                                </svg>
-                              }
-                            />
-                          ) : (
-                            <span className="inline-flex min-h-[32px] items-center gap-2 text-muted">
-                              <svg {...svgProps} width={13} height={13}>
-                                <rect x="5" y="11" width="14" height="10" rx="2" />
-                                <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
-                              </svg>
-                              <Text type="supporting" color="secondary">
-                                {t(p.accessNote ?? "privateRepo")}
-                              </Text>
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="project-card-media">
-                        {p.image ? (
-                          <img
-                            src={p.image}
-                            alt={t(`${p.key}.name`)}
-                            width={1280}
-                            height={720}
-                            loading="eager"
-                            decoding="async"
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <i
-                            className="fa-regular fa-image text-3xl opacity-50"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </div>
-                    </div>
-                  </Card>
-                </article>
-              ))}
-            </div>
-            <div className="mt-6 flex justify-center md:mt-8">
-              <Button
-                variant="secondary"
-                size="md"
-                href="https://github.com/hafizaryan?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
-                label={t("viewMoreGithub")}
-                icon={
-                  <svg {...svgProps} width={15} height={15}>
-                    <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C5.3 1.6 4.1 2 4.1 2a5 5 0 0 0-.1 3.7 5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22" />
-                  </svg>
-                }
-                endContent={
-                  <svg {...svgProps} width={13} height={13}>
-                    <path d="M7 17 17 7M9 7h8v8" />
-                  </svg>
-                }
-              />
-            </div>
-          </div>
+      <MotionReveal>
+        <div className="flex flex-col gap-2">
+          <Heading level={2}>{t("title")}</Heading>
+          <Text as="p" display="block" type="body" color="secondary" className="max-w-[54ch]">
+            {t("lead")}
+          </Text>
         </div>
+      </MotionReveal>
+
+      <div className="project-grid mt-8 md:mt-10">
+        {PROJECTS.map((project, index) => (
+          <MotionReveal
+            key={project.key}
+            delay={Math.min(index * 0.05, 0.2)}
+            className="h-full"
+          >
+            <article className="project-card group h-full">
+              <button
+                type="button"
+                onClick={() => setSelected(project)}
+                aria-label={`${t(`${project.key}.name`)} — ${t("viewDetails")}`}
+                className="project-media-stage"
+              >
+                <img
+                  src={project.mockupImage ?? project.image}
+                  alt={t(`${project.key}.name`)}
+                  width={1152}
+                  height={864}
+                  loading="eager"
+                  decoding="async"
+                  className="project-media-img h-full w-full object-cover"
+                />
+              </button>
+
+              <div className="project-card-body">
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="group/title block w-fit cursor-pointer text-left"
+                >
+                  <h3 className="project-card-heading transition-colors group-hover/title:text-muted">
+                    {t(`${project.key}.name`)}
+                  </h3>
+                </button>
+                <p className="project-card-desc">
+                  {t(`${project.key}.desc`)}
+                </p>
+              </div>
+
+              <div className="project-action-bar">
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="project-action-link group/action"
+                >
+                  <CaseStudyIcon />
+                  <span>{t("viewDetails")}</span>
+                </button>
+
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-action-link project-action-link--emphasis group/action"
+                  >
+                    <span>{t("demo")}</span>
+                    <ArrowUpRightIcon />
+                  </a>
+                )}
+
+                {project.repo ? (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-action-link group/action"
+                  >
+                    <GitHubMarkIcon />
+                    <span>{t("repo")}</span>
+                  </a>
+                ) : (
+                  <span className="project-action-muted">
+                    <LockIcon />
+                    <span>{t(project.accessNote ?? "privateRepo")}</span>
+                  </span>
+                )}
+              </div>
+            </article>
+          </MotionReveal>
+        ))}
       </div>
+
+      <div className="mt-10 flex justify-center md:mt-12">
+        <Button
+          variant="secondary"
+          size="md"
+          href="https://github.com/hafizaryan?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          label={t("viewMoreGithub")}
+          icon={<GitHubMarkIcon />}
+        />
+      </div>
+
+      <ProjectDetailDrawer
+        project={selected}
+        onClose={() => setSelected(null)}
+        tagIcons={tagIcons}
+      />
     </section>
   );
 }
