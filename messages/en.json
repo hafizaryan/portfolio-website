@@ -68,31 +68,96 @@
   },
   "projects": {
     "title": "Projects",
-    "lead": "A few things I've built, from idea to production.",
+    "lead": "Selected web, cloud, and computer vision products built from concept to production.",
+    "featured": "Featured",
     "repo": "Source code",
     "demo": "Live demo",
+    "viewDetails": "Case study",
     "internalSystem": "Internal system",
     "privateRepo": "Private repository",
     "viewMoreGithub": "View More Projects on GitHub",
-    "foodinary": {
-      "name": "Foodinary",
-      "desc": "A web app that recognises a dish from a photo and guides you to cook Indonesian food at home."
+    "filterLabel": "Filter projects by category",
+    "filters": {
+      "all": "All",
+      "ai": "AI & CV",
+      "web": "Web Systems"
     },
-    "daisy": {
-      "name": "Daisy",
-      "desc": "A mobile app that identifies common skin conditions from a photo and suggests care."
-    },
-    "lab": {
-      "name": "Laboratory Management System",
-      "desc": "A web application, built as an undergraduate thesis, that makes academic lab administration and scheduling easier to run."
+    "drawer": {
+      "role": "Role",
+      "context": "Context",
+      "year": "Year",
+      "access": "Access",
+      "accessLive": "Live & Open Source",
+      "accessPublic": "Open Source",
+      "problemTitle": "The Challenge",
+      "highlightsTitle": "Key Engineering Highlights",
+      "techStack": "Tech Stack",
+      "privateNote": "Source code and live deployment are restricted for organizational privacy."
     },
     "aurora": {
       "name": "Aurora Liveness Detection",
-      "desc": "A web app that verifies a real person is in front of the camera, not a photo or video, with face liveness analysis running entirely in the browser."
+      "category": "AI & Computer Vision",
+      "role": "Full-Stack Developer",
+      "context": "Internal Verification System",
+      "desc": "A web app that verifies a real person is in front of the camera, not a photo or video, with face liveness analysis running entirely in the browser.",
+      "problem": "Remote identity verification is vulnerable to spoofing attacks using printed photos or replayed videos, while streaming raw camera feeds to a server adds latency and privacy risk.",
+      "highlights": [
+        "Runs real-time face landmark and liveness checks directly in the browser with MediaPipe for low-latency feedback.",
+        "Guided capture flow with live oval alignment and occlusion checks (glasses and masks) to keep verification accuracy high.",
+        "Containerized FastAPI verification backend packaged with Docker for consistent internal deployment."
+      ]
+    },
+    "foodinary": {
+      "name": "Foodinary",
+      "category": "AI Web App",
+      "role": "Full-Stack & Cloud Developer",
+      "context": "Capstone Project",
+      "desc": "A web app that recognises a dish from a photo and guides you to cook Indonesian food at home.",
+      "problem": "Discovering recipes for traditional Indonesian dishes often starts with seeing a dish without knowing its exact name or authentic ingredients.",
+      "highlights": [
+        "Image-based dish recognition powered by a TensorFlow model served behind a FastAPI inference API.",
+        "Responsive React interface that pairs predicted dishes with structured ingredients and step-by-step cooking guides.",
+        "Deployed as a stateless container on Google Cloud Run for automatic scaling and reliable public demos."
+      ]
+    },
+    "daisy": {
+      "name": "Daisy",
+      "category": "Mobile AI & Cloud",
+      "role": "Team Lead & Cloud Engineer",
+      "context": "Bangkit Academy Capstone",
+      "desc": "A mobile app that identifies common skin conditions from a photo and suggests care.",
+      "problem": "Early screening for common skin conditions is often delayed when users lack accessible, quick guidance before consulting a dermatologist.",
+      "highlights": [
+        "Led a multidisciplinary mobile, machine learning, and cloud team from architecture design through final delivery.",
+        "Integrated on-device TFLite computer vision inference alongside a FastAPI backend for care recommendations.",
+        "Designed and managed cloud deployment infrastructure to keep API responses fast and reliable."
+      ]
+    },
+    "lab": {
+      "name": "Laboratory Management System",
+      "category": "Web Systems · SSO",
+      "role": "Full-Stack Developer",
+      "context": "Undergraduate Thesis · UIN Suska Riau",
+      "desc": "A web application, built as an undergraduate thesis, that makes academic lab administration and scheduling easier to run.",
+      "problem": "Multiple university laboratory apps maintained separate user accounts and manual schedules, causing fragmented access control and administrative overhead.",
+      "highlights": [
+        "Built ILMIS SSO so students, assistants, and lecturers sign in once across Information Systems laboratory applications.",
+        "Implemented granular Role-Based Access Control (RBAC) to separate student, assistant, and administrator permissions.",
+        "Centralized lab administration and practicum scheduling on a structured PHP CodeIgniter and MySQL stack."
+      ]
     },
     "sitaris": {
       "name": "Sitaris",
-      "desc": "A web app for managing laboratory inventory, including borrowing items and tracking stock, built for the Information Systems laboratory at UIN Suska Riau."
+      "category": "Web Systems · Inventory",
+      "role": "Full-Stack Developer",
+      "context": "Information Systems Lab · UIN Suska Riau",
+      "desc": "A web app for managing laboratory inventory, including borrowing items and tracking stock, built for the Information Systems laboratory at UIN Suska Riau.",
+      "problem": "Paper-based equipment logs made it difficult for lab assistants to track borrowed hardware, stock availability, and return history accurately.",
+      "highlights": [
+        "Digitized end-to-end equipment borrowing, returns, and real-time stock tracking for laboratory assets.",
+        "Built structured asset categorization and audit logs with CodeIgniter 4 and relational MySQL schemas.",
+        "Streamlined daily lab assistant workflows so item status and borrowing history can be checked in seconds."
+      ]
     }
   },
   "experience": {

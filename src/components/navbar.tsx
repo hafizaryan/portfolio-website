@@ -20,10 +20,10 @@ export function Navbar() {
 
   const links = [
     { href: "#about", label: t("about") },
+    { href: "#projects", label: t("projects") },
     { href: "#experience", label: t("experience") },
     { href: "#education", label: t("education") },
     { href: "#bootcamp", label: t("bootcamp") },
-    { href: "#projects", label: t("projects") },
   ];
 
   // Scroll-spy: tandai link yang section-nya sedang lewat garis navbar.
