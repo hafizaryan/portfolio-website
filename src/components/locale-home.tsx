@@ -11,6 +11,7 @@ import { Projects } from "@/components/projects";
 import { Skills } from "@/components/skills";
 import { Recommendations } from "@/components/recommendations";
 import { Footer } from "@/components/footer";
+import { FooterGlow } from "@/components/footer-glow";
 import { MobileDock } from "@/components/mobile-dock";
 import { MotionProvider } from "@/components/motion-provider";
 import { buildProfileJsonLd } from "@/i18n/metadata";
@@ -51,6 +52,7 @@ export async function LocaleHome({ locale }: { locale: string }) {
           </div>
         </main>
         <Footer />
+        <FooterGlow />
         <MobileDock />
       </MotionProvider>
     </NextIntlClientProvider>

@@ -73,9 +73,11 @@ export function MobileDock() {
         const { top, bottom } = el.getBoundingClientRect();
         if (top <= line && bottom > line) current = id;
       }
-      const atBottom =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 2;
+      const contactEl = document.getElementById("contact");
+      const atBottom = contactEl
+        ? contactEl.getBoundingClientRect().bottom <= window.innerHeight + 2
+        : window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2;
       if (atBottom) current = "contact";
       setActive(current);
     };
