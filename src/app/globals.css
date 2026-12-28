@@ -56,8 +56,8 @@ html {
   overflow-x: clip;
 }
 
-html.lenis.lenis-smooth {
-  scroll-behavior: auto;
+html.lenis {
+  scroll-behavior: auto !important;
 }
 
 @media (min-width: 768px) {

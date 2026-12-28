@@ -179,35 +179,41 @@ export function Projects() {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const mobileQuery = window.matchMedia("(max-width: 767px)");
     let frame = 0;
+    let stickyTops: number[] = [];
+
+    const readStickyTops = () => {
+      stickyTops = cards.map(
+        (card) => Number.parseFloat(getComputedStyle(card).top) || 88,
+      );
+    };
 
     const updateStack = () => {
       frame = 0;
       if (mobileQuery.matches) return;
 
       const allowMotion = motionQuery.matches;
+      if (!allowMotion) {
+        cards.forEach((card) => card.style.setProperty("--stack-depth", "0"));
+        return;
+      }
+
+      // Batch all layout reads before writing CSS variables to avoid layout thrashing.
+      const rects = cards.map((card) => card.getBoundingClientRect());
+      const depths = cards.map((_, i) => {
+        const rect = rects[i];
+        const nextRect = rects[i + 1];
+        if (!nextRect) return 0;
+
+        const span = Math.max(1, rect.height * 0.85);
+        let depth = Math.max(0, Math.min(1, (rect.bottom - nextRect.top) / span));
+        for (let j = i + 2; j < cards.length; j++) {
+          if (rects[j].top <= (stickyTops[j] ?? 88) + 40) depth += 0.6;
+        }
+        return Math.min(3, depth);
+      });
 
       cards.forEach((card, i) => {
-        const rect = card.getBoundingClientRect();
-
-        if (!allowMotion) {
-          card.style.setProperty("--stack-depth", "0");
-          return;
-        }
-
-        let depth = 0;
-        const nextCard = cards[i + 1];
-        if (nextCard) {
-          const nextTop = nextCard.getBoundingClientRect().top;
-          const span = Math.max(1, rect.height * 0.85);
-          const cover = Math.max(0, Math.min(1, (rect.bottom - nextTop) / span));
-          depth = cover;
-          for (let j = i + 2; j < cards.length; j++) {
-            const laterTop = cards[j].getBoundingClientRect().top;
-            const laterSticky = Number.parseFloat(getComputedStyle(cards[j]).top) || 88;
-            if (laterTop <= laterSticky + 40) depth += 0.6;
-          }
-        }
-        card.style.setProperty("--stack-depth", Math.min(3, depth).toFixed(3));
+        card.style.setProperty("--stack-depth", depths[i].toFixed(3));
       });
     };
 
@@ -222,8 +228,12 @@ export function Projects() {
     };
 
     const onResize = () => {
-      if (mobileQuery.matches) clearMobileStack();
-      else updateStack();
+      if (mobileQuery.matches) {
+        clearMobileStack();
+      } else {
+        readStickyTops();
+        updateStack();
+      }
     };
 
     window.addEventListener("scroll", scheduleStack, { passive: true });
