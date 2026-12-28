@@ -8,8 +8,6 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { Badge } from "@astryxdesign/core/Badge";
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
-
 const svgProps = {
   width: 13,
   height: 13,
@@ -302,9 +300,6 @@ export function Projects() {
                     <div className="project-card-inner">
                       <div className="project-card-content">
                         <div className="project-card-header">
-                          <Text type="supporting" color="secondary" hasTabularNumbers>
-                            {pad2(i + 1)}
-                          </Text>
                           <Heading level={3}>{t(`${p.key}.name`)}</Heading>
                         </div>
 
