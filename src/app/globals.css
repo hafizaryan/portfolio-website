@@ -56,10 +56,6 @@ html {
   overflow-x: clip;
 }
 
-html.lenis {
-  scroll-behavior: auto !important;
-}
-
 @media (min-width: 768px) {
   html {
     scroll-padding-top: 100px; /* navbar fixed 50px + jarak top-4/offset */

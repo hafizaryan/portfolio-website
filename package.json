@@ -15,7 +15,6 @@
     "@fortawesome/fontawesome-free": "6.7.2",
     "@stylexjs/stylex": "0.19.2",
     "devicon": "2.18.0",
-    "lenis": "^1.3.32",
     "motion": "^14.14.0",
     "next": "^15.5.4",
     "next-intl": "^4.3.4",

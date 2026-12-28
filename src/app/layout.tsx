@@ -4,10 +4,8 @@ import "./globals.css";
 import { LocalizedHtml } from "@/components/localized-html";
 import { AstryxProvider } from "@/components/astryx-provider";
 import { SiteSkeleton } from "@/components/site-skeleton";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { GithubIoRedirect } from "@/components/github-io-redirect";
 import { PROFILE_NAME, SITE_ORIGIN } from "@/lib/site";
-import "lenis/dist/lenis.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "devicon/devicon.min.css";
 
@@ -43,7 +41,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <AstryxProvider>{children}</AstryxProvider>
-        <SmoothScroll />
         <SiteSkeleton />
         <GithubIoRedirect />
         <noscript>
