@@ -26,8 +26,10 @@ export function Footer() {
     if (!footer) return;
 
     const updateHeight = () => {
-      const height = Math.ceil(footer.getBoundingClientRect().height);
-      const fits = height <= window.innerHeight;
+      const rectHeight = footer.getBoundingClientRect().height;
+      const height = Math.floor(rectHeight);
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const fits = rectHeight <= viewportHeight * 0.8;
       footer.toggleAttribute("data-footer-in-flow", !fits);
       document.documentElement.style.setProperty(
         "--footer-height",
@@ -39,10 +41,12 @@ export function Footer() {
     const observer = new ResizeObserver(updateHeight);
     observer.observe(footer);
     window.addEventListener("resize", updateHeight);
+    window.visualViewport?.addEventListener("resize", updateHeight);
 
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", updateHeight);
+      window.visualViewport?.removeEventListener("resize", updateHeight);
       document.documentElement.style.removeProperty("--footer-height");
     };
   }, []);

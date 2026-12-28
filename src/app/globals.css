@@ -169,6 +169,7 @@ body {
 
 .site-footer[data-footer-in-flow] {
   position: static;
+  z-index: auto;
 }
 
 .site-footer .text-muted {
