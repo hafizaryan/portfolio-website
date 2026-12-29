@@ -75,6 +75,7 @@
     "viewDetails": "Case study",
     "internalSystem": "Internal system",
     "privateRepo": "Private repository",
+    "privateRepoShort": "Private repo",
     "viewMoreGithub": "View More Projects on GitHub",
     "drawer": {
       "role": "Role",
@@ -82,11 +83,25 @@
       "year": "Year",
       "access": "Access",
       "accessLive": "Live & Open Source",
+      "accessLivePrivate": "Live · Private Repository",
       "accessPublic": "Open Source",
       "problemTitle": "The Challenge",
       "highlightsTitle": "Key Engineering Highlights",
       "techStack": "Tech Stack",
       "privateNote": "Source code and live deployment are restricted for organizational privacy."
+    },
+    "koshafizikpos": {
+      "name": "Kos Hafiz Ikpos",
+      "category": "Local Property Web App",
+      "role": "Full-Stack Developer",
+      "context": "Live Production · Sibuhuan",
+      "desc": "A property showcase website for monthly boarding rooms and rental houses in Sibuhuan, with an interactive route map, photo gallery, and direct WhatsApp inquiries.",
+      "problem": "Prospective tenants looking for boarding rooms in Sibuhuan often rely on word of mouth without clear room photos, exact proximity to schools or offices, or verified owner contacts.",
+      "highlights": [
+        "Built an interactive Leaflet and OpenStreetMap route explorer plotting driving paths, distances, and times to 7 nearby Sibuhuan landmarks with direct Google Maps links.",
+        "Crafted a fast Vue 3 SSR/SSG storefront featuring an 11-photo lightbox gallery, expandable FAQ accordion, and pre-filled WhatsApp booking flows.",
+        "Engineered local SEO and AI discoverability using structured JSON-LD (@graph LodgingBusiness & FAQPage), WebP media, web manifest, and /llms.txt."
+      ]
     },
     "aurora": {
       "name": "Aurora Liveness Detection",

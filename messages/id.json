@@ -75,6 +75,7 @@
     "viewDetails": "Studi kasus",
     "internalSystem": "Sistem internal",
     "privateRepo": "Repositori privat",
+    "privateRepoShort": "Repo privat",
     "viewMoreGithub": "Lihat Proyek Lainnya di GitHub",
     "drawer": {
       "role": "Peran",
@@ -82,11 +83,25 @@
       "year": "Tahun",
       "access": "Akses",
       "accessLive": "Live & Open Source",
+      "accessLivePrivate": "Live · Repositori Privat",
       "accessPublic": "Open Source",
       "problemTitle": "Tantangan",
       "highlightsTitle": "Sorotan Teknis",
       "techStack": "Teknologi",
       "privateNote": "Kode sumber dan deployment langsung dibatasi untuk privasi organisasi."
+    },
+    "koshafizikpos": {
+      "name": "Kos Hafiz Ikpos",
+      "category": "Website Properti Lokal",
+      "role": "Full-Stack Developer",
+      "context": "Produksi Langsung · Sibuhuan",
+      "desc": "Website profil kos bulanan dan kontrakan di Sibuhuan dengan peta rute interaktif ke lokasi sekitar, galeri foto kamar, serta cek ketersediaan langsung via WhatsApp.",
+      "problem": "Calon penyewa kos di Sibuhuan sebelumnya kesulitan melihat foto kamar secara transparan, jarak tempuh ke sekolah atau kantor sekitar, serta kontak resmi pemilik tanpa datang langsung.",
+      "highlights": [
+        "Membangun peta rute interaktif berbasis Leaflet dan OpenStreetMap yang menampilkan jalur, jarak, dan waktu tempuh ke 7 titik penting sekitar Sibuhuan lengkap dengan tautan Google Maps.",
+        "Merancang antarmuka Vue 3 SSR/SSG yang cepat dengan galeri lightbox 11 foto, akordeon FAQ, serta tombol WhatsApp otomatis untuk cek harga dan jadwal survei.",
+        "Mengoptimalkan SEO lokal dan keterbacaan AI melalui JSON-LD terstruktur (@graph LodgingBusiness & FAQPage), aset WebP, web manifest, dan endpoint /llms.txt."
+      ]
     },
     "aurora": {
       "name": "Aurora Liveness Detection",

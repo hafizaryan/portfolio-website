@@ -116,9 +116,35 @@ const tagIcons: Record<string, ReactNode> = {
       <circle cx="12" cy="12" r="2.5" />
     </svg>
   ),
+  Leaflet: (
+    <svg {...svgProps}>
+      <path d="M12 21s-6.5-5.3-6.5-11a6.5 6.5 0 1 1 13 0c0 5.7-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </svg>
+  ),
+  Vite: (
+    <svg {...svgProps}>
+      <path d="M13 3 5.5 13.5h5.5L9.5 21 18.5 10.5H13L13 3Z" />
+    </svg>
+  ),
+  "SEO & JSON-LD": (
+    <svg {...svgProps}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.8-3.8" />
+    </svg>
+  ),
 };
 
 const PROJECTS: ProjectItem[] = [
+  {
+    key: "koshafizikpos",
+    year: "2026",
+    demo: "https://koshafizikpos.biz.id/",
+    accessNote: "privateRepo",
+    image: "/projects/koshafizikpos.webp",
+    mockupImage: "/projects/koshafizikpos-mockup.webp",
+    tags: ["Vue 3", "Vite", "Leaflet", "SEO & JSON-LD"],
+  },
   {
     key: "aurora",
     year: "2025",
@@ -138,15 +164,6 @@ const PROJECTS: ProjectItem[] = [
     tags: ["React", "FastAPI", "TensorFlow", "Cloud Run"],
   },
   {
-    key: "daisy",
-    year: "2024",
-    repo: "https://github.com/daisy-team",
-    demo: "https://daisy-ai-system.vercel.app/",
-    image: "/projects/daisy.webp",
-    mockupImage: "/projects/daisy-mockup.webp",
-    tags: ["Mobile", "TFLite", "FastAPI", "Computer Vision"],
-  },
-  {
     key: "lab",
     year: "2025",
     browserFrame: true,
@@ -154,6 +171,15 @@ const PROJECTS: ProjectItem[] = [
     image: "/projects/ilmis-sso.webp",
     mockupImage: "/projects/ilmis-sso-mockup.webp",
     tags: ["PHP", "CodeIgniter", "MySQL", "RBAC Architecture"],
+  },
+  {
+    key: "daisy",
+    year: "2024",
+    repo: "https://github.com/daisy-team",
+    demo: "https://daisy-ai-system.vercel.app/",
+    image: "/projects/daisy.webp",
+    mockupImage: "/projects/daisy-mockup.webp",
+    tags: ["Mobile", "TFLite", "FastAPI", "Computer Vision"],
   },
   {
     key: "sitaris",
@@ -331,7 +357,11 @@ export function Projects() {
                 ) : (
                   <span className="project-action-muted">
                     <LockIcon />
-                    <span>{t(project.accessNote ?? "privateRepo")}</span>
+                    <span>
+                      {project.demo
+                        ? t("privateRepoShort")
+                        : t(project.accessNote ?? "privateRepo")}
+                    </span>
                   </span>
                 )}
               </div>

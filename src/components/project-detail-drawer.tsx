@@ -8,7 +8,13 @@ import { Drawer, DrawerHeader } from "@astryxdesign/core/Drawer";
 import { Layout, LayoutContent, LayoutFooter } from "@astryxdesign/core/Layout";
 import { Text } from "@astryxdesign/core/Text";
 
-export type ProjectKey = "aurora" | "foodinary" | "daisy" | "lab" | "sitaris";
+export type ProjectKey =
+  | "koshafizikpos"
+  | "aurora"
+  | "foodinary"
+  | "daisy"
+  | "lab"
+  | "sitaris";
 
 export type ProjectItem = {
   key: ProjectKey;
@@ -59,9 +65,11 @@ export function ProjectDetailDrawer({
   const accessLabel = project
     ? project.demo && project.repo
       ? t("drawer.accessLive")
-      : project.repo
-        ? t("drawer.accessPublic")
-        : t(project.accessNote ?? "privateRepo")
+      : project.demo
+        ? t("drawer.accessLivePrivate")
+        : project.repo
+          ? t("drawer.accessPublic")
+          : t(project.accessNote ?? "privateRepo")
     : "";
 
   const highlights = project
@@ -246,6 +254,17 @@ export function ProjectDetailDrawer({
                       </svg>
                     }
                   />
+                )}
+                {!project.repo && project.demo && (
+                  <div className="flex items-center gap-1.5 text-muted">
+                    <svg {...iconProps} width={14} height={14}>
+                      <rect x="5" y="11" width="14" height="10" rx="2" />
+                      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+                    </svg>
+                    <Text type="supporting" color="secondary">
+                      {t(project.accessNote ?? "privateRepo")}
+                    </Text>
+                  </div>
                 )}
                 {!project.demo && !project.repo && (
                   <div className="flex items-center gap-2 text-muted">
